@@ -25,3 +25,10 @@
 
 # CxxTest
 * http://cxxtest.com/
+
+# Troubleshooting
+
+## Troubleshooting cxxtest
+
+####  expected initializer before ‘suite_ParserTestSuite’
+There was a ';' missing at the end of the 'Class' definition in the .h file.
