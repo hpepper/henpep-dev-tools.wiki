@@ -30,6 +30,7 @@
 # gcov
 * https://gcc.gnu.org/onlinedocs/gcc/Invoking-Gcov.html
 * http://gcovr.com/
+* http://gcovr.com/guide.html
 
 gcovr -r . --xml-pretty
 
