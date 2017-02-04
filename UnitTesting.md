@@ -29,6 +29,9 @@
 
 # gcov
 * https://gcc.gnu.org/onlinedocs/gcc/Invoking-Gcov.html
+* http://gcovr.com/
+
+gcovr -r . --xml-pretty
 
 # Troubleshooting
 
