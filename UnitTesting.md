@@ -5,9 +5,14 @@
 * https://en.wikipedia.org/wiki/List_of_unit_testing_frameworks#C.2B.2B
 * https://github.com/google/googletest
 * http://cxxtest.com/
+* http://gamesfromwithin.com/exploring-the-c-unit-testing-framework-jungle#cxxtest
+* http://www.testdriven.com/
 * QuickCheck
   * https://github.com/grogers0/CppQuickCheck
   * https://github.com/emil-e/rapidcheck
+* Static analysis
+  * https://en.wikipedia.org/wiki/List_of_tools_for_static_code_analysis
+    * https://en.wikipedia.org/wiki/Coccinelle_%28software%29
 
 ## Tools
 * Unit test
