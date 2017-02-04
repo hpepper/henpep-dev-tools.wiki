@@ -33,6 +33,9 @@
 
 gcovr -r . --xml-pretty
 
+gcovr -r . -s --exclude *.h --exclude runner.cpp
+
+
 # Troubleshooting
 
 ## Troubleshooting cxxtest
