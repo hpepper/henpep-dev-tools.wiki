@@ -1,0 +1,1 @@
+std::list<MyClass> : The add operation will instantiate a new MyClass, then copy in the data from the class instance that was to be added.
