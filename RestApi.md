@@ -15,3 +15,11 @@ PERL REST Client
 * https://stackoverflow.com/questions/670333/which-perl-modules-are-good-for-writing-a-restful-web-api-client
 * https://stackoverflow.com/questions/31516238/perl-rest-client-authentication-issue
 * http://wiki.servicenow.com/index.php?title=Table_API_Perl_Examples#gsc.tab=0
+
+
+# Wt as REST API
+* https://www.webtoolkit.eu/wt/doc/reference/html/classWt_1_1WServer.html
+* https://www.webtoolkit.eu/wt/doc/reference/html/classWt_1_1Http_1_1Request.html
+* https://github.com/emweb/wt/blob/master/examples/blog/BlogRSSFeed.C
+
+Logging in Wt
