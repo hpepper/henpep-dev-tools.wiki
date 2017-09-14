@@ -12,6 +12,19 @@ cFile.close();
 ```
 
 
+## XML File
+
+### Tiny XML
+
+```
+#include <tinyxml2.h>
+
+int nStatus = m_xmlDoc.LoadFile(sXmlFileNAme.c_str());
+if (nStatus == 0) {
+  m_xmlRoot = m_xmlDoc.RootElement();
+}
+```
+
 # Troubleshooting
 
 #### error: aggregate ‘std::ofstream cFile’ has incomplete type and cannot be defined
