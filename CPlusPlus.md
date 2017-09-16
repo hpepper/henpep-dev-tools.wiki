@@ -25,6 +25,31 @@ if (nStatus == 0) {
 }
 ```
 
+#### TinyXml Generate list of SubElement content
+
+```
+	std::list<std::string> lDataList;
+
+	tinyxml2::XMLElement *xmlChildElement = NULL;
+
+	if (xmlElement != NULL) {
+		xmlChildElement = xmlElement->FirstChildElement(sTagName.c_str());
+	}
+	// From https://stackoverflow.com/questions/7942191/how-to-handle-tinyxml-null-pointer-returned-on-gettext
+	while (xmlChildElement != NULL) {
+
+		// This is here to make sure there is valid data in the child element
+		if (xmlChildElement->GetText() != NULL) {
+			lDataList.push_back(xmlChildElement->GetText());
+		} else {
+			lDataList.push_back("");
+		}
+		xmlChildElement = xmlChildElement->NextSiblingElement(sTagName.c_str());
+	}
+
+	return (lDataList);
+```
+
 # Troubleshooting
 
 #### error: aggregate ‘std::ofstream cFile’ has incomplete type and cannot be defined
