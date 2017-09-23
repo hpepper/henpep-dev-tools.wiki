@@ -1,4 +1,20 @@
-std::list<MyClass> : The add operation will instantiate a new MyClass, then copy in the data from the class instance that was to be added.
+# Introduction
+
+## References
+* https://isocpp.org/get-started
+* http://www.cplusplus.com
+* https://en.wikibooks.org/wiki/C%2B%2B_Programming/Code/Design_Patterns
+
+* http://www.boost.org/doc/libs/1_65_1/libs/graph/doc/index.html
+
+* https://www.codeproject.com/Articles/438922/Design-Patterns-of-Structural-Design-Patterns
+
+std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then copy in the data from the class instance that was to be added.
+
+
+## Inline code documentation
+* https://www.stack.nl/~dimitri/doxygen/manual/autolink.html
+
 
 # File operations
 
@@ -15,6 +31,7 @@ cFile.close();
 ## XML File
 
 ### Tiny XML
+* http://www.grinninglizard.com/tinyxmldocs/tutorial0.html
 
 ```
 #include <tinyxml2.h>
