@@ -67,6 +67,18 @@ if (nStatus == 0) {
 	return (lDataList);
 ```
 
+
+# Protocol decoding
+
+## Hex decoding
+
+* https://stackoverflow.com/questions/18310952/convert-strings-between-hex-format-and-binary-format
+* http://www.cplusplus.com/forum/beginner/41657/
+* https://codescracker.com/cpp/program/cpp-program-convert-hexadecimal-to-binary.htm
+* https://www.reddit.com/r/shittyprogramming/comments/2sv2ow/had_to_convert_a_hex_char_to_binary_in_c_this_was/
+* https://www.reddit.com/r/shittyprogramming/comments/2sv2ow/had_to_convert_a_hex_char_to_binary_in_c_this_was/cnt63dz/
+
+
 # Troubleshooting
 
 #### error: aggregate ‘std::ofstream cFile’ has incomplete type and cannot be defined
