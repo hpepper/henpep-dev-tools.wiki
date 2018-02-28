@@ -29,6 +29,12 @@
 
 Unable to list target platforms. Please make sure the android sdk path is correct. See the Console for details.
 
+Set JAVA_HOME
+https://www.mkyong.com/java/how-to-set-java_home-on-windows-10/
+
+C:/Program Files/Android/Android Studio/jre
+as defined in the Android studio and Unity preference
+
 #### NDK 16.1.4479499 is incompatible with IL2CPP.
 NDK 16.1.4479499 is incompatible with IL2CPP.
 IL2CPP requires r13b(64-bit)(13.1.3345770)
