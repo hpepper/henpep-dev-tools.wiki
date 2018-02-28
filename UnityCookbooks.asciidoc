@@ -8,3 +8,15 @@
 ## set up Xbox dev end:
 * https://docs.microsoft.com/en-us/windows/uwp/xbox-apps/getting-started
 * https://docs.microsoft.com/en-us/windows/uwp/xbox-apps/development-environment-setup
+
+
+
+## Set-up Android studio
+
+* http://abhiandroid.com/androidstudio/change-api-sdk-level-android-studio.html
+
+# Troubleshooting
+
+#### Unable to list target platforms.
+
+Unable to list target platforms. Please make sure the android sdk path is correct. See the Console for details.
