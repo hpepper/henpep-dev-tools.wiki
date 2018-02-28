@@ -19,8 +19,16 @@
 * SDK location: You can find the path going into Android Studio -> Configure -> SDK Manager -> On the top left it should say SDK Path.
 * NDK location: go to "File" menu, than "Project Structure->SDK Location" and set the Android NDK Location (it is at the bottom of the window).
 
+
+## Xbox one dev
+* https://support.unity3d.com/hc/en-us/articles/115005327866-How-do-I-develop-deploy-to-Xbox-platforms-
+
 # Troubleshooting
 
 #### Unable to list target platforms.
 
 Unable to list target platforms. Please make sure the android sdk path is correct. See the Console for details.
+
+#### NDK 16.1.4479499 is incompatible with IL2CPP.
+NDK 16.1.4479499 is incompatible with IL2CPP.
+IL2CPP requires r13b(64-bit)(13.1.3345770)
