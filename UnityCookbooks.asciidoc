@@ -1,3 +1,10 @@
 
 
 * cmd+' : Load help page for function
+
+
+# Setingup
+
+## set up Xbox dev end:
+* https://docs.microsoft.com/en-us/windows/uwp/xbox-apps/getting-started
+* https://docs.microsoft.com/en-us/windows/uwp/xbox-apps/development-environment-setup
