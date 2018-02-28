@@ -14,6 +14,9 @@
 ## Set-up Android studio
 
 * http://abhiandroid.com/androidstudio/change-api-sdk-level-android-studio.html
+* https://docs.unity3d.com/Manual/android-sdksetup.html
+
+* You can find the path going into Android Studio -> Configure -> SDK Manager -> On the top left it should say SDK Path.
 
 # Troubleshooting
 
