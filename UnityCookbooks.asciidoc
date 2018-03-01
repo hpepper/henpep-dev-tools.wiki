@@ -39,6 +39,9 @@
 
 * https://unity3d.com/learn/tutorials/s/2d-game-creation
 
+* Update: Every frame
+* LateUpdate: Every frame, but after all items has been processed in update
+
 # Troubleshooting
 
 #### Unable to list target platforms.
