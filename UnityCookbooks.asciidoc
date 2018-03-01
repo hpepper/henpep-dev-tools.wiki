@@ -24,6 +24,13 @@
 ## Xbox one dev
 * https://support.unity3d.com/hc/en-us/articles/115005327866-How-do-I-develop-deploy-to-Xbox-platforms-
 
+
+# Game training
+
+## 2D
+
+* https://unity3d.com/learn/tutorials/s/2d-game-creation
+
 # Troubleshooting
 
 #### Unable to list target platforms.
