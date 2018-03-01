@@ -19,6 +19,7 @@
 * SDK location: You can find the path going into Android Studio -> Configure -> SDK Manager -> On the top left it should say SDK Path.
 * NDK location: go to "File" menu, than "Project Structure->SDK Location" and set the Android NDK Location (it is at the bottom of the window).
 
+* https://unity3d.com/learn/tutorials/topics/mobile-touch/building-your-unity-game-android-device-testing
 
 ## Xbox one dev
 * https://support.unity3d.com/hc/en-us/articles/115005327866-How-do-I-develop-deploy-to-Xbox-platforms-
