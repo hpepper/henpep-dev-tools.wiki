@@ -25,6 +25,14 @@
 * https://support.unity3d.com/hc/en-us/articles/115005327866-How-do-I-develop-deploy-to-Xbox-platforms-
 
 
+# Target platforms
+
+## Devloping for Xbox one
+* https://forum.unity.com/threads/your-unity-games-and-xaml-how-many-of-you-actually-use-it.369950/
+* http://www.ign.com/wikis/xbox-one/PS4_vs._Xbox_One_Native_Resolutions_and_Framerates
+
+* Resolution: 1920x1080p
+
 # Game training
 
 ## 2D
