@@ -42,6 +42,13 @@
 * Update: Every frame
 * LateUpdate: Every frame, but after all items has been processed in update
 
+
+## 2D Components
+
+### Sprites
+
+* https://docs.unity3d.com/Manual/Sprites.html
+
 # Troubleshooting
 
 #### Unable to list target platforms.
