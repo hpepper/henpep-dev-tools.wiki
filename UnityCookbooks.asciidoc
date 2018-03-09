@@ -49,6 +49,8 @@
 
 * https://docs.unity3d.com/Manual/Sprites.html
 
+* The order in layer property: As with sorting layers, the rule is that lower numbers are rendered first and can be obscured by the higher numbers rendered later. https://docs.unity3d.com/Manual/class-SpriteRenderer.html
+
 # Troubleshooting
 
 #### Unable to list target platforms.
