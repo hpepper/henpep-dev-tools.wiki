@@ -1,6 +1,7 @@
 
 ## References
 * http://doc.qt.io/qt-5/qtwidgets-tutorials-notepad-example.html
+* http://doc.qt.io/qt-5/examples-widgets.html
 
 
 Source: https://forum.qt.io/topic/47930/main-window-class-vs-widget-class/4
