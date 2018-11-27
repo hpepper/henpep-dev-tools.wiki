@@ -1,5 +1,6 @@
 
 ## References
+* http://doc.qt.io/qt-5/qtwidgets-mainwindows-application-example.html
 * http://doc.qt.io/qt-5/qtwidgets-tutorials-notepad-example.html
 * http://doc.qt.io/qt-5/examples-widgets.html
 * http://doc.qt.io/qt-5/mainwindow.html
@@ -15,6 +16,22 @@ QMainWindow has features for building a main app experience. It has built-in spe
 QWidget is the generic choice when you don't need any of the above capabilities. This is often true for various tool windows, widgets meant to be embedded in the QDockWidgets and all the windows types that don't have rich widget-based UI eg. games or visualization windows.
 
 Depending on an app type there's usually a single QMainWidget used for the main app window, several smaller QWidget based windows as docks, visualization and tool windows and occasional QDialogs for "talking" to the user.
+
+# Area
+
+### QMainWindow
+* http://doc.qt.io/qt-5/qtwidgets-mainwindows-application-example.html
+* https://forum.qt.io/topic/53814/qlayout-attempting-to-add-qlayout-to-mainwindow-which-already-has-a-layout-solved/4
+  * setCentralWidget(central);
+
+
+## Layout 
+### QGridLayout
+* https://www.bogotobogo.com/Qt/Qt5_GridLayout.php
+* http://doc.qt.io/qt-5/qgridlayout.html#details
+
+* I seems that grid layout need to be in a QWidget.
+* By default items will be arranged according to the flow property. The default value of the flow property is GridLayout.LeftToRight.
 
 
 # Troubleshooting
