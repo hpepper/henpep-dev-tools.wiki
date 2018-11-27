@@ -15,3 +15,11 @@ QMainWindow has features for building a main app experience. It has built-in spe
 QWidget is the generic choice when you don't need any of the above capabilities. This is often true for various tool windows, widgets meant to be embedded in the QDockWidgets and all the windows types that don't have rich widget-based UI eg. games or visualization windows.
 
 Depending on an app type there's usually a single QMainWidget used for the main app window, several smaller QWidget based windows as docks, visualization and tool windows and occasional QDialogs for "talking" to the user.
+
+
+# Troubleshooting
+
+#### invalid use of incomplete type 'class QStatusBar'
+See: https://forum.qt.io/topic/58057/solved-invalid-use-of-incomplete-type-class-ui-mainwindow/2
+
+Was missing: #include <QStatusBar>
