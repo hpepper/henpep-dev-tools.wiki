@@ -1,0 +1,15 @@
+
+## References
+* http://doc.qt.io/qt-5/qtwidgets-tutorials-notepad-example.html
+
+
+Source: https://forum.qt.io/topic/47930/main-window-class-vs-widget-class/4
+When working with widgets the practical choice is between QMainWindow, QWidget and QDialog.
+
+The QDialog choice is obvious for, well, dialogs. It includes and exec() method to start a local loop and has methods to standard dialog actions - accept and reject (ok/cancel).
+
+QMainWindow has features for building a main app experience. It has built-in specialized layout for housing status and tool bars. It also has a powerful docking capabilities for creating dynamic app layouts using QDockWidgets.
+
+QWidget is the generic choice when you don't need any of the above capabilities. This is often true for various tool windows, widgets meant to be embedded in the QDockWidgets and all the windows types that don't have rich widget-based UI eg. games or visualization windows.
+
+Depending on an app type there's usually a single QMainWidget used for the main app window, several smaller QWidget based windows as docks, visualization and tool windows and occasional QDialogs for "talking" to the user.
