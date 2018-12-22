@@ -22,6 +22,8 @@ Depending on an app type there's usually a single QMainWidget used for the main 
 * http://doc.qt.io/qt-5/qdoc-guide-writing.html
 
 #### qdoc: could not exec '/usr/lib/x86_64-linux-gnu/qt4/bin/qdoc': No such file or directory
+A: You have to run the local install instead of the system install
+ ~/Qt/5.11.2/gcc_64/bin/qdoc project.qdocconf
 
 
 
