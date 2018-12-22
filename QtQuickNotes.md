@@ -17,6 +17,14 @@ QWidget is the generic choice when you don't need any of the above capabilities.
 
 Depending on an app type there's usually a single QMainWidget used for the main app window, several smaller QWidget based windows as docks, visualization and tool windows and occasional QDialogs for "talking" to the user.
 
+# Code Documentation
+
+* http://doc.qt.io/qt-5/qdoc-guide-writing.html
+
+#### qdoc: could not exec '/usr/lib/x86_64-linux-gnu/qt4/bin/qdoc': No such file or directory
+
+
+
 # Area
 
 ### QMainWindow
