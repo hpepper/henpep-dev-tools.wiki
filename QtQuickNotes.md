@@ -30,7 +30,7 @@ properly handle your signals and slots.
 
 ### qmake project file .pro
 
-* # : comment line
+* '#' : comment line
 * = : This operator sets the variable to the value.
 * += : This operator adds the value to a list of values.
 * -= : This operator removes the value from the list.
@@ -60,6 +60,11 @@ windows|unix {
 * exists(filename) : This function tests the existence of the filename . qmake also provides the ! operator, which means you can write !exist(myfile)
 * include(filename) : This function includes the content of another .pro file.
 
+### qmake cli
+
+* qmake -makefile -o Makefile project.pro
+  * -makefile: generate a 'Makefile' based on your project.pro file.
+
 ## Model View Controller
 
 My personal take on how to decide if it goes in view on controller:
@@ -71,7 +76,8 @@ If the same code would have to be implemented(the same way) between two views(de
 * The Controller interacts with both the Model and the View.
   * It is responsible for feeding the View with the correct data and sending commands to the Model based on the user interaction received from the View.
 
-# Code Documentation
+
+## Code Documentation
 
 * http://doc.qt.io/qt-5/qdoc-guide-writing.html
 
