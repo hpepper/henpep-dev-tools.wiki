@@ -88,6 +88,7 @@ A: You have to run the local install instead of the system install
 ## QTest
 
 * https://forum.qt.io/topic/89038/how-to-properly-structure-qttest-project/3
+* https://github.com/qt/qtbase/tree/5.11/tests/auto
 
 ## Area
 
