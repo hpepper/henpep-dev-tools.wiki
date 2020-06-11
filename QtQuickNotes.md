@@ -85,9 +85,11 @@ If the same code would have to be implemented(the same way) between two views(de
 A: You have to run the local install instead of the system install
  ~/Qt/5.11.2/gcc_64/bin/qdoc project.qdocconf
 
+## QTest
 
+* https://forum.qt.io/topic/89038/how-to-properly-structure-qttest-project/3
 
-# Area
+## Area
 
 ### QMainWindow
 * http://doc.qt.io/qt-5/qtwidgets-mainwindows-application-example.html
