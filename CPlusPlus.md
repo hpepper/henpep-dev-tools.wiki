@@ -20,6 +20,9 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 ### Inheritance
 
 * https://stackoverflow.com/questions/860339/difference-between-private-public-and-protected-inheritance
+* https://www.tutorialspoint.com/cplusplus/cpp_inheritance.htm
+
+## Unit Testing
 
 # File operations
 
