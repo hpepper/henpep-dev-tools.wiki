@@ -15,6 +15,11 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 ## Inline code documentation
 * https://www.stack.nl/~dimitri/doxygen/manual/autolink.html
 
+# Generel info
+
+### Inheritance
+
+* https://stackoverflow.com/questions/860339/difference-between-private-public-and-protected-inheritance
 
 # File operations
 
