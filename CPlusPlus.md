@@ -98,7 +98,17 @@ if (nStatus == 0) {
 * In order to call it, the compiler needs to instantiate an object of the class.
 * The object instantiated from a lambda expression is called a lambda closure.
 
-
+### Syntax 
+* [ captures ] <tparams> ( params ) specifiers exception attr -> ret requires { body }
+  * captures: aka  lambda-introducer. makes sourounding vars available inside the body, either as references or value. From C++14 captures and also introduce new variables.
+    * '&varname' by reference.
+    * 'varname' by value.
+    * '&' alone means default is to reference all non mentioned vars as reference.
+    * '=' default get all by value.
+    * Only variables that are mentioned in the lambda are captured when a capture-default is used.
+      * If a capture clause includes a capture-default &, then no identifier in a capture of that capture clause can have the form & identifier.
+      * Likewise, if the capture clause includes a capture-default =, then no capture of that capture clause can have the form = identifier.      
+      * An identifier or this cannot appear more than once in a capture clause.
 
 
 # Troubleshooting
