@@ -91,8 +91,9 @@ if (nStatus == 0) {
 
 ## Lambda expressions
 
-* https://en.cppreference.com/w/cpp/language/lambda
 * https://docs.microsoft.com/en-us/cpp/cpp/lambda-expressions-in-cpp?view=vs-2019
+  * Good/thorough explanation
+* https://en.cppreference.com/w/cpp/language/lambda
 
 * the lambda expression is actually a class.
 * In order to call it, the compiler needs to instantiate an object of the class.
@@ -109,6 +110,7 @@ if (nStatus == 0) {
       * If a capture clause includes a capture-default &, then no identifier in a capture of that capture clause can have the form & identifier.
       * Likewise, if the capture clause includes a capture-default =, then no capture of that capture clause can have the form = identifier.      
       * An identifier or this cannot appear more than once in a capture clause.
+  * A capture followed by an ellipsis is a pack expansion
 
 
 # Troubleshooting
