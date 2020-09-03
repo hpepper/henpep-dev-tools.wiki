@@ -92,6 +92,7 @@ if (nStatus == 0) {
 ## Lambda expressions
 
 * https://en.cppreference.com/w/cpp/language/lambda
+* https://docs.microsoft.com/en-us/cpp/cpp/lambda-expressions-in-cpp?view=vs-2019
 
 * the lambda expression is actually a class.
 * In order to call it, the compiler needs to instantiate an object of the class.
