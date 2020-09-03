@@ -87,6 +87,19 @@ if (nStatus == 0) {
 * https://www.reddit.com/r/shittyprogramming/comments/2sv2ow/had_to_convert_a_hex_char_to_binary_in_c_this_was/cnt63dz/
 
 
+# C++ features
+
+## Lambda expressions
+
+* https://en.cppreference.com/w/cpp/language/lambda
+
+* the lambda expression is actually a class.
+* In order to call it, the compiler needs to instantiate an object of the class.
+* The object instantiated from a lambda expression is called a lambda closure.
+
+
+
+
 # Troubleshooting
 
 #### error: aggregate ‘std::ofstream cFile’ has incomplete type and cannot be defined
