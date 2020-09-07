@@ -120,6 +120,15 @@ if (nStatus == 0) {
 * -> ret: trailing-return-type Optional. define the return type, can be auto.
   * The return type of a lambda expression is automatically deduced. You don't have to use the auto keyword unless you specify a trailing-return-type. 
 * requires: ?
+* body:
+  * The body of both an ordinary function and a lambda expression can access these kinds of variables:
+    * Captured variables from the enclosing scope, as described previously.
+    * Parameters
+    * Locally-declared variables
+    * Class data members, when declared inside a class and this is captured
+    * Any variable that has static storage duration—for example, global variables
+
+
 
 # Troubleshooting
 
