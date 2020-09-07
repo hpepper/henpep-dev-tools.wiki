@@ -113,9 +113,12 @@ if (nStatus == 0) {
     * A capture followed by an ellipsis is a pack expansion
 * params: A parameter list (lambda declarator in the Standard syntax) is optional and in most aspects resembles the parameter list for a function(MS).
 * specifiers: mutable specification Optional.
+  * The mutable specification enables the body of a lambda expression to modify variables that are captured by value.
 * exception: optional 'throw()'
+  * You can use the noexcept exception specification to indicate that the lambda expression does not throw any exceptions.
 * attr: ?
 * -> ret: trailing-return-type Optional. define the return type, can be auto.
+  * The return type of a lambda expression is automatically deduced. You don't have to use the auto keyword unless you specify a trailing-return-type. 
 * requires: ?
 
 # Troubleshooting
