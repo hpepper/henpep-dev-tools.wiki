@@ -112,7 +112,11 @@ if (nStatus == 0) {
       * An identifier or this cannot appear more than once in a capture clause.
     * A capture followed by an ellipsis is a pack expansion
 * params: A parameter list (lambda declarator in the Standard syntax) is optional and in most aspects resembles the parameter list for a function(MS).
-
+* specifiers: mutable specification Optional.
+* exception: optional 'throw()'
+* attr: ?
+* -> ret: trailing-return-type Optional. define the return type, can be auto.
+* requires: ?
 
 # Troubleshooting
 
