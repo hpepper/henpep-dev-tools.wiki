@@ -110,7 +110,8 @@ if (nStatus == 0) {
       * If a capture clause includes a capture-default &, then no identifier in a capture of that capture clause can have the form & identifier.
       * Likewise, if the capture clause includes a capture-default =, then no capture of that capture clause can have the form = identifier.      
       * An identifier or this cannot appear more than once in a capture clause.
-  * A capture followed by an ellipsis is a pack expansion
+    * A capture followed by an ellipsis is a pack expansion
+* params: A parameter list (lambda declarator in the Standard syntax) is optional and in most aspects resembles the parameter list for a function(MS).
 
 
 # Troubleshooting
