@@ -114,6 +114,7 @@ if (nStatus == 0) {
 * params: A parameter list (lambda declarator in the Standard syntax) is optional and in most aspects resembles the parameter list for a function(MS).
 * specifiers: mutable specification Optional.
   * The mutable specification enables the body of a lambda expression to modify variables that are captured by value.
+  * if n is param(copy by value). The mutable specification allows n to be modified within the lambda.
 * exception: optional 'throw()'
   * You can use the noexcept exception specification to indicate that the lambda expression does not throw any exceptions.
 * attr: ?
