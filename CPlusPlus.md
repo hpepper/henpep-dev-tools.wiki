@@ -100,7 +100,9 @@ if (nStatus == 0) {
 
 ## Creating a binary protocol
 
-See: https://gafferongames.com/post/reading_and_writing_packets/
+See: 
+* https://gafferongames.com/post/reading_and_writing_packets/
+* Src code: https://github.com/gafferongames/protocol2
 
 * Text: takes up too much bandwith at 60pkgs per second
 * Structure serialization:
