@@ -107,6 +107,8 @@ See: https://gafferongames.com/post/reading_and_writing_packets/
   * Endian conversion
   * Can't transfer pointers
   * Is a security risk if you just trust the package comming in on the network.
+    * You must, at minimum do some sort of per-field checking that values are in range vs. blindly accepting what is sent to you.
+      * This is why the memcpy struct approach is rarely used in professional games.
 
 
 
