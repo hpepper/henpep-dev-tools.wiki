@@ -86,6 +86,29 @@ if (nStatus == 0) {
 * https://www.reddit.com/r/shittyprogramming/comments/2sv2ow/had_to_convert_a_hex_char_to_binary_in_c_this_was/
 * https://www.reddit.com/r/shittyprogramming/comments/2sv2ow/had_to_convert_a_hex_char_to_binary_in_c_this_was/cnt63dz/
 
+# Network communication
+
+## UDP
+
+### Secure UDP communication
+
+#### Secure UDP server
+
+#### Secure UDP client
+
+## Websocket network communication
+
+## Creating a binary protocol
+
+See: https://gafferongames.com/post/reading_and_writing_packets/
+
+* Text: takes up too much bandwith at 60pkgs per second
+* Structure serialization:
+  * Endian conversion
+  * Can't transfer pointers
+  * Is a security risk if you just trust the package comming in on the network.
+
+
 
 # C++ features
 
