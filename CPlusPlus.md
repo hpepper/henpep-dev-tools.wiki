@@ -112,6 +112,12 @@ See:
     * You must, at minimum do some sort of per-field checking that values are in range vs. blindly accepting what is sent to you.
       * This is why the memcpy struct approach is rarely used in professional games.
 
+## protobuf
+
+* https://en.wikipedia.org/wiki/Protocol_Buffers
+
+1. mkdir OUT_DIR
+2. protoc --cpp_out=OUT_DIR polyline.proto
 
 
 # C++ features
