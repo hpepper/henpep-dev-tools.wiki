@@ -163,6 +163,7 @@ See:
     * Any variable that has static storage duration—for example, global variables
 
 
+### protobuff
 
 # Troubleshooting
 
@@ -170,3 +171,9 @@ See:
 https://stackoverflow.com/questions/1057287/ofstream-error-in-c
 
 Use: #include <fstream>
+
+### Protobuf
+
+#### google/protobuf/descriptor.proto: File not found.
+
+Possibly missing protobuf-c or protobuf-dev
