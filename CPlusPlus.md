@@ -43,12 +43,20 @@ cFile.close();
 
 ```
 #include <tinyxml2.h>
+#include <string>
 
-int nStatus = m_xmlDoc.LoadFile(sXmlFileNAme.c_str());
-if (nStatus == 0) {
-  m_xmlRoot = m_xmlDoc.RootElement();
+int main()
+{
+    std::string fileNameXml = "series.xml";
+    tinyxml2::XMLDocument *xmlDoc = new tinyxml2::XMLDocument();
+    int nStatus = xmlDoc->LoadFile(fileNameXml.c_str());
+    if (nStatus == 0)
+    {
+        tinyxml2::XMLElement *xmlRoot = xmlDoc->RootElement();
+    }
 }
 ```
+* g++     storystatus.cpp   -o storystatus -ltinyxml2
 
 #### TinyXml Generate list of SubElement content
 
