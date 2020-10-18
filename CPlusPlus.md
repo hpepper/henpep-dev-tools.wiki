@@ -24,6 +24,12 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 
 ## Unit Testing
 
+# Uncategorized operations
+
+#### Command line parameters
+
+* https://codeyarns.com/tech/2015-01-30-how-to-parse-program-options-in-c-using-getopt_long.html
+
 # File operations
 
 #### Open file for write
