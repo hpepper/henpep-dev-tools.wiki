@@ -30,6 +30,31 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 
 * https://codeyarns.com/tech/2015-01-30-how-to-parse-program-options-in-c-using-getopt_long.html
 
+```
+std::string fileNameXml = "series.xml";
+
+    const char *const short_opts = "hi:";
+    const option long_opts[] = {
+        {"seriesfile", required_argument, nullptr, 'i'},
+        {"help", no_argument, nullptr, 'h'},
+        {nullptr, no_argument, nullptr, 0}};
+
+    int index;
+    int opt = 0;
+    while (opt != -1)
+    {
+
+        opt = getopt_long(argc, argv, short_opts, long_opts, &index);
+
+        switch (opt)
+        {
+        case 'i':
+            fileNameXml = optarg;
+            break;
+        }
+    }
+```
+
 # File operations
 
 #### Open file for write
