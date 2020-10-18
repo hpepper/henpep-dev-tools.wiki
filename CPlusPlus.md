@@ -57,6 +57,8 @@ std::string fileNameXml = "series.xml";
 
 # File operations
 
+
+
 #### Open file for write
 
 ```
@@ -66,6 +68,20 @@ cFile << "Test text line" << std::endl;
 cFile.close();
 ```
 
+#### Get base path
+See: https://en.cppreference.com/w/cpp/filesystem/path
+
+```
+  std::filesystem::path pathForSeriesFile{fileNameXml};
+  std::string directoryPathToSeriesFile = "./";
+  if (pathForSeriesFile.has_parent_path())
+  {
+      directoryPathToSeriesFile = pathForSeriesFile.parent_path().string();
+  }
+  std::cout << "DDD path: " << directoryPathToSeriesFile << std::endl;
+```
+
+* g++   -std=c++17  storystatus.cpp   -o storystatus
 
 ## XML File
 
