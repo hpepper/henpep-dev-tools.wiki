@@ -179,6 +179,13 @@ See:
 1. mkdir OUT_DIR
 2. protoc --cpp_out=OUT_DIR polyline.proto
 
+## TCP
+
+### SSL
+
+## WebSocket++
+
+See: https://github.com/zaphoyd/websocketpp/issues/631
 
 # C++ features
 
