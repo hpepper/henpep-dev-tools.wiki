@@ -188,7 +188,10 @@ See:
 See: https://github.com/zaphoyd/websocketpp/issues/631
 
 WebSocket++ includes two major object types. The endpoint and the connection.
+
 #### The WebSocket++ endpoint
+See: https://docs.websocketpp.org/md_tutorials_utility_client_utility_client.html
+
 * creates and launches new connections
 * maintains default settings for those connections.
 * manage any shared network resources.
@@ -198,6 +201,17 @@ WebSocket++ endpoints are built by combining an endpoint role with an endpoint c
 There are two different types of endpoint roles, 
 * the client
 * server roles in a WebSocket session. 
+
+
+Endpoint Config:
+
+WebSocket++ endpoints have a group of settings that may be configured at compile time via the config template parameter.
+
+* A config is a struct that contains types and static constants that are used to produce an endpoint with specific properties.
+* Depending on which config is being used the endpoint will have different methods available and may have additional third party dependencies. 
+* Combine a config with an endpoint role to produce a fully configured endpoint. This type will be used frequently so I would recommend a typedef here.
+
+typedef websocketpp::client<websocketpp::config::asio_client> client
 
 #### The WebSocket++ connection 
 * stores information specific to each WebSocket session.
