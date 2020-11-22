@@ -187,6 +187,25 @@ See:
 
 See: https://github.com/zaphoyd/websocketpp/issues/631
 
+WebSocket++ includes two major object types. The endpoint and the connection.
+#### The WebSocket++ endpoint
+* creates and launches new connections
+* maintains default settings for those connections.
+* manage any shared network resources.
+
+WebSocket++ endpoints are built by combining an endpoint role with an endpoint config.
+
+There are two different types of endpoint roles, 
+* the client
+* server roles in a WebSocket session. 
+
+#### The WebSocket++ connection 
+* stores information specific to each WebSocket session.
+
+Once a connection is launched, there is no link between the endpoint and the connection. 
+* All default settings are copied into the new connection by the endpoint. 
+* Changing default settings on an endpoint will only affect future connections. 
+
 # C++ features
 
 ## Lambda expressions
