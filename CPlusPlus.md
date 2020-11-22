@@ -151,8 +151,6 @@ int main()
 
 #### Secure UDP client
 
-## Websocket network communication
-
 ## Creating a binary protocol
 
 See: 
@@ -219,6 +217,20 @@ typedef websocketpp::client<websocketpp::config::asio_client> client
 Once a connection is launched, there is no link between the endpoint and the connection. 
 * All default settings are copied into the new connection by the endpoint. 
 * Changing default settings on an endpoint will only affect future connections. 
+
+A new WebSocket connection is initiated via a three step process. 
+1. a connection request is created by endpoint::get_connection(uri). 
+2. the connection request is configured.
+3. the connection request is submitted back to the endpoint via endpoint::connect() which adds it to the queue of new connections to make.
+
+WARNING: A connection_ptr allows direct access to information about the connection and allows changing connection settings. Because of this direct access and their internal resource management role within the library it is not safe for end applications to use connection_ptr except in the specific circumstances. See: https://docs.websocketpp.org/md_tutorials_utility_client_utility_client.html
+
+#### WebSocket handlers
+See:
+* https://docs.websocketpp.org/md_tutorials_utility_client_utility_client.html
+* https://docs.websocketpp.org/reference_8handlers.html
+
+Handlers can be registered at the endpoint level and at the connection level. Endpoint handlers are copied into new connections as they are created.
 
 # C++ features
 
