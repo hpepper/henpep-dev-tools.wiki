@@ -15,6 +15,10 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 ## Inline code documentation
 * https://www.stack.nl/~dimitri/doxygen/manual/autolink.html
 
+## Debugging with VS Code
+
+* https://code.visualstudio.com/docs/cpp/config-linux
+
 # Generel info
 
 ### Inheritance
@@ -56,8 +60,6 @@ std::string fileNameXml = "series.xml";
 ```
 
 # File operations
-
-
 
 #### Open file for write
 
