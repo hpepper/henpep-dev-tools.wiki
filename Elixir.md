@@ -21,3 +21,24 @@
   * For strict comparison of integers and floats, use ===:
     * 2 == 2.0 - true
     * 2 === 2.0 - false
+* Sort order: number < atom < reference < function < port < pid < tuple < map < list < bitstring
+
+### String
+
+#### String Interpolation
+
+```
+iex> name = "Sean"
+iex> "Hello #{name}"
+"Hello Sean"
+```
+
+#### String Concatenation
+
+```
+iex> name = "Sean"
+iex> "Hello " <> name
+"Hello Sean"
+```
+
+
