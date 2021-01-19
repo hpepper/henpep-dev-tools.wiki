@@ -23,6 +23,10 @@
     * 2 === 2.0 - false
 * Sort order: number < atom < reference < function < port < pid < tuple < map < list < bitstring
 
+* [] - list
+* {} - tuple
+* %{} - Map
+
 ### String
 
 #### String Interpolation
