@@ -282,11 +282,14 @@ Handlers can be registered at the endpoint level and at the connection level. En
 
 ## Templates
 
+This is a compiler abstraction.
+
 See: 'C++ Templates and the STL' in LinkedIn learning.
 
 * use 'typename' or 'class' to define the 'TYPE' thingy
   * template <typename T>
   * template <class> T>
+  * 'T' is an alias
 
 # Troubleshooting
 
