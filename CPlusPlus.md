@@ -279,6 +279,15 @@ Handlers can be registered at the endpoint level and at the connection level. En
 
 ### protobuff
 
+
+## Templates
+
+See: 'C++ Templates and the STL' in LinkedIn learning.
+
+* use 'typename' or 'class' to define the 'TYPE' thingy
+  * template <typename T>
+  * template <class> T>
+
 # Troubleshooting
 
 #### error: aggregate ‘std::ofstream cFile’ has incomplete type and cannot be defined
