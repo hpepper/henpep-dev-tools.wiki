@@ -279,10 +279,22 @@ Handlers can be registered at the endpoint level and at the connection level. En
 
 ### protobuff
 
+## auto (this should probably go into a deeper sub section)
+
+These are my personal takes on 'auto'
+
+* Use auto for throw away things, like iterators.
+  * Where it is a derived thing.
+* Do not use auto for primary definitions, it makes it harder for newcomers to read the code
 
 ## Templates
 
-This is a compiler abstraction.
+* This is a compiler abstraction.
+* When you invoke a template with a specific type the compiler creates a specialization of the template with that specific type.
+  * Basically the compilers writes the templated code with the typenames replaced, e.g. replace 'T' with 'int'.
+* Using templates incur overhead both at compile time and run time.
+* Template classes er generally entirely defined in header files.
+  * You can't have the definition and implementation of templates in separate .h and .cpp files, the linker wont be able to link them correctly.
 
 See: 'C++ Templates and the STL' in LinkedIn learning.
 
