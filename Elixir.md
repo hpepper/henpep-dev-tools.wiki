@@ -67,6 +67,28 @@ iex> "Hello " <> name
 "Hello Sean"
 ```
 
+###  pipeline operator |>
+
+The pipeline operator |> takes the result of the previous expression and feeds it to the next one as the first argument. 
+
+```
+def process_xml(model, xml) do
+  model
+  |> update(xml)
+  |> process_changes
+  |> persist
+end
+```
+
+Does the same as:
+```
+process_xml(Model, Xml) ->
+  Model1 = update(Model, Xml),
+  Model2 = process_changes(Model1),
+  persist(Model2).
+```
+
+
 ### Macro
 
 A macro is Elixir code that runs at compile time.
