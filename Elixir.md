@@ -61,7 +61,7 @@
 * [] - list
   * Values can be of any type, and can be mixed.
     * e.g. [1, 2, true, 3]
-  * lists can be concatenated or subtracted using '++/2' and '--/2'
+  * '++/2' and '--/2' are used for concatenated or subtracted of lists.
   * head of the list 'hd/1' is the first element.
   * tail of the list 'tl/1' is the remainder.
   * Getting head or tail of an empty list throws an error.
