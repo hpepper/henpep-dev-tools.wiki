@@ -69,10 +69,11 @@
     * This means accessing the length of a list is a linear operation: we need to traverse the whole list in order to figure out its size.
 * {} - tuple
   * used to store multiple items in a single variable
-  *  Every operation on a tuple returns a new tuple, it never changes the given one.
+  * Every operation on a tuple returns a new tuple, it never changes the given one.
   * Tuples are stored contiguously in memory. 
     * This means getting the tuple size or accessing an element by index is fast. 
     * However, updating or adding elements to tuples is expensive because it requires creating a new tuple in memory.
+  * elem(tuple,x) is zero based.
 * %{} - Map
 * #{} - ? can be used in a string as '${}' in bash.
 
