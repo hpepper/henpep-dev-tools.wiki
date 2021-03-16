@@ -30,6 +30,8 @@
   * Because the execution window is small, a single long-running process can’t block the rest of the system.
   * I/O operations are internally delegated to separate threads, or a kernel-poll service of the underlying OS is used if available.
     * This means any process that waits for an I/O operation to finish won’t block the execution of other processes.
+* Garbage collection is specifically tuned to promote system responsiveness. 
+  * per-process garbage collection: instead of stopping the entire system, each process is individually collected as needed.
 
 ### Basic
 
@@ -65,4 +67,10 @@ iex> "Hello " <> name
 "Hello Sean"
 ```
 
+### Macro
+
+A macro is Elixir code that runs at compile time.
+A macro takes an internal representation of your source code as input and can create alternative output.
+
+Elixir macros are inspired by LISP and should not be confused with C-style macros. Unlike C/C++ macros, which work with pure text, Elixir macros work on abstract syntax tree (AST) structure, which makes it easier to perform nontrivial manipulations of the input code to obtain alternative output. Of course, Elixir provides helper constructs to simplify this transformation.
 
