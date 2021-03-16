@@ -43,8 +43,9 @@
 
 ### Basic
 
-* Atom - ':foo' - An atom is a constant whose name is its value.
+* Atom - ':foo' - An atom is a constant whose value is its name.
   * Names of modules in Elixir are also atoms. MyApp.MyModule is a valid atom, even if no such module has been declared yet.
+  * :true is the boolean true.
 * Strings in Elixir are UTF-8 encoded and are wrapped in double quotes
 * boolean operators: ||, &&, and !
 * comparison: Elixir comes with all the comparison operators we’re used to: ==, !=, ===, !==, <=, >=, <, and >.
