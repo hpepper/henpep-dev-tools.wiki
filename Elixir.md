@@ -64,8 +64,15 @@
   * lists can be concatenated or subtracted using '++/2' and '--/2'
   * head of the list 'hd/1' is the first element.
   * tail of the list 'tl/1' is the remainder.
-  * Getting head or tail of an emptyu list throws an error.
+  * Getting head or tail of an empty list throws an error.
+  * Lists are stored in memory as linked lists, meaning that each element in a list holds its value and points to the following element until the end of the list is reached. 
+    * This means accessing the length of a list is a linear operation: we need to traverse the whole list in order to figure out its size.
 * {} - tuple
+  * used to store multiple items in a single variable
+  *  Every operation on a tuple returns a new tuple, it never changes the given one.
+  * Tuples are stored contiguously in memory. 
+    * This means getting the tuple size or accessing an element by index is fast. 
+    * However, updating or adding elements to tuples is expensive because it requires creating a new tuple in memory.
 * %{} - Map
 * #{} - ? can be used in a string as '${}' in bash.
 
@@ -78,6 +85,8 @@
 
 * Internally represented as an contiguous sequence of bytes.
 * 'byte_size' of a string will count bytes not characters, non-ascii characters are two bytes.
+* double quotes delimit strings.
+* single quotes delimit charlists.
 
 #### String Interpolation
 
