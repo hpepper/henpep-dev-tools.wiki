@@ -8,6 +8,13 @@
 * https://serokell.io/blog/learn-elixir
 * https://elixir-lang.org/learning.html
 
+### Vocabulary
+
+* BEAM - Bogdan/Björn’s Erlang Abstract Machine.
+ * The Erlang Virtual machine.
+ * BEAM is a single OS process.
+ * Can contain millions of Erlang processes.
+ * BEAM can straddle multiple logical CPUs
 
 ## Overview
 
