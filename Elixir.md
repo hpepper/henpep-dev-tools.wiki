@@ -7,6 +7,9 @@
 * https://livebook.manning.com/book/elixir-in-action/chapter-1/
 * https://serokell.io/blog/learn-elixir
 * https://elixir-lang.org/learning.html
+* http://elixirkoans.io/
+* http://www.elixircards.co.uk/
+  * https://github.com/cleverbunny/elixir-flashcards
 
 ### Vocabulary
 
@@ -33,6 +36,11 @@
 * Garbage collection is specifically tuned to promote system responsiveness. 
   * per-process garbage collection: instead of stopping the entire system, each process is individually collected as needed.
 
+### Tools
+
+* mix - make/deploy tool
+* hex - packaging thing
+
 ### Basic
 
 * Atom - ':foo' - An atom is a constant whose name is its value.
@@ -45,9 +53,16 @@
     * 2 === 2.0 - false
 * Sort order: number < atom < reference < function < port < pid < tuple < map < list < bitstring
 
+* float - 64 bit
+
 * [] - list
 * {} - tuple
 * %{} - Map
+
+* binary - 0b1010
+* octal -0o777
+* hexadecimal - 0x1F
+
 
 ### String
 
