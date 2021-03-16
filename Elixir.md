@@ -18,6 +18,19 @@
 
 ## Overview
 
+### Erlang
+
+* BEAM
+* Erlang processes are completely isolated from each other. They share no memory, and a crash of one process doesn’t cause a crash of other processes.
+* Sharing no memory, processes communicate via asynchronous messages.
+* Communication between processes works the same way regardless of whether these processes reside in the same BEAM instance or on two different instances on two separate, remote computers.
+* Runtime is specifically tuned to promote overall responsiveness of the system. 
+  * dedicated schedulers that interchangeably execute many Erlang processes.
+  * A scheduler is preemptive - it gives a small execution window to each process and then pauses it and runs another process.
+  * Because the execution window is small, a single long-running process can’t block the rest of the system.
+  * I/O operations are internally delegated to separate threads, or a kernel-poll service of the underlying OS is used if available.
+    * This means any process that waits for an I/O operation to finish won’t block the execution of other processes.
+
 ### Basic
 
 * Atom - ':foo' - An atom is a constant whose name is its value.
