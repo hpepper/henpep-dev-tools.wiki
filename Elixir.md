@@ -61,6 +61,7 @@
 * [] - list
 * {} - tuple
 * %{} - Map
+* #{} - ? can be used in a string as '${}' in bash.
 
 * binary - 0b1010
 * octal -0o777
@@ -68,6 +69,9 @@
 
 
 ### String
+
+* Internally represented as an contiguous sequence of bytes.
+* 'byte_size' of a string will count bytes not characters, non-ascii characters are two bytes.
 
 #### String Interpolation
 
@@ -115,3 +119,21 @@ A macro takes an internal representation of your source code as input and can cr
 Elixir macros are inspired by LISP and should not be confused with C-style macros. Unlike C/C++ macros, which work with pure text, Elixir macros work on abstract syntax tree (AST) structure, which makes it easier to perform nontrivial manipulations of the input code to obtain alternative output. Of course, Elixir provides helper constructs to simplify this transformation.
 
 Elixir macros are something of a black art, but they make it possible to flush out nontrivial boilerplate at compile time and extend the language with your own DSL-like constructs.
+
+# Functions
+
+### Anonymous functions
+
+delimited by the keywords 'fn' and 'end:'
+
+This defines 'my_function/2'
+```
+my_function = fn a, b -> a + b end
+```
+
+* my_function.(1, 2)
+  * returns: 3
+  * the '.' between the variable and parentheses is required to invoke an anonymous function.
+    * The dot ensures there is no ambiguity between calling the anonymous function matched to a variable add and a named function add/2.
+  * is_function(my_function) returns true.
+  * is_function(my_function, 1) returns false.
