@@ -81,6 +81,8 @@
 * octal -0o777
 * hexadecimal - 0x1F
 
+* `size` used when calculation will be constant time. (tuple?)
+* `length` if the operation is linear (list)
 
 ### String
 
