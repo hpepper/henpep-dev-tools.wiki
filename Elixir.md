@@ -158,6 +158,9 @@ maps.
 * we don't care about the second element of the list? That's where the '_' (underscore) anonymous variable is convenient:
   * iex> [first, _, third] = ["X", "Y", "Z"]
   * you can never read from '_'
+* Getting the head of a list:
+  * [first | rest_of_list] = ["X", "Y", "Z"]
+    * first: "X"
 
 ### String
 
