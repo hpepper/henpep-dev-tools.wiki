@@ -118,13 +118,18 @@
 * `size` used when calculation will be constant time. (tuple?)
 * `length` if the operation is linear (list)
 
-* A keyword list is a list in which its elements have a specific format: they are tuples where the first element is an atom.
+* keyword list - is a list in which its elements have a specific format: they are tuples where the first element is an atom.
   * you can access values in a keyword list using the same syntax as you would in maps.
   * you can use the get function from the Keyword module.
   * Internally this still is a list of tuples–which means that searching for an item in a keyword list is O(n) , and not O(1) as in
 maps.
   * In a keyword list, contrary to what happens in maps, you can have more than one value for a given key.
   * Also, you can control the order of its elements. Usually, keyword lists are used to allow functions to receive an arbitrary number of optional arguments.
+
+* Ranges - represent an interval between two integers.
+  * To create a range, we use this: 17..21
+  * Similar to what we do with a list, we can use the 'in' operator to check whether a number is between the start and the end of a range.
+    * 19 in 17..21 : true
 
 ### String
 
