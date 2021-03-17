@@ -109,6 +109,7 @@
 * #{} - ? can be used in a string as '${}' in bash.
 
 * """ - heredoc. Documentation, as in python.
+  * The closing delimiter of a heredoc string/charlist must be on its own line.
 
 * binary - 0b1010
 * octal -0o777
