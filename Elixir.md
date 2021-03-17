@@ -67,6 +67,7 @@
 * Sort order: number < atom < reference < function < port < pid < tuple < map < list < bitstring
 
 * float - 64 bit
+* binary - a group of consecutive bytes, << >> containing a comma separated list of bytes.
 
 * [] - list
   * Values can be of any type, and can be mixed.
@@ -99,6 +100,8 @@
   * To update a key in a map, you can use
     * %{map | key => new_value}
     * %{map | age: 2} (if the key is an atom)
+  * insert a new key
+    * use the put function from the Map module: Map.put(map, :gender, "irrelevant")
 
 
 * #{} - ? can be used in a string as '${}' in bash.
