@@ -161,6 +161,7 @@ maps.
 * Getting the head of a list:
   * [first | rest_of_list] = ["X", "Y", "Z"]
     * first: "X"
+  * this technique is a fundamental piece to operate on a list using recursion.
 
 ### String
 
