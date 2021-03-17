@@ -146,6 +146,10 @@ maps.
 * Reference: A reference is a type created by the Kernel.make_ref function.
   * This functions creates an almost-unique reference, which gets repeated around every 2^82 calls.
 
+### Pattern matching
+
+* pattern matching, when it is successful, we always get back the term that was matched on the right-hand side.
+
 ### String
 
 * Internally represented as an contiguous sequence of bytes.
