@@ -47,6 +47,8 @@
   * Names of modules in Elixir are also atoms. MyApp.MyModule is a valid atom, even if no such module has been declared yet.
   * :true is the boolean true.
   * true, false and nil are atoms where you can skip the leading ':'
+  * They are not garbage collected
+  * Atoms are kept in the atom table, and upon compilation, their value is replaced by a reference to their entry on this table.
 * Aliases start in upper case and are also atoms:
 * Strings in Elixir are UTF-8 encoded and are wrapped in double quotes
 * boolean operators: 
