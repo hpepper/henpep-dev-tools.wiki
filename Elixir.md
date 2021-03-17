@@ -87,6 +87,15 @@
   * elem(tuple,x) is zero based.
   * The general recommendation in Elixir is that tuples should hold up to four elements—anything more than that and you probably should be using another type.
 * %{} - Map
+  * similar to hashes in Ruby and dictionaries in Python.
+  * To create a map, you enclose your key-value pairs in %{} , and put a => between the key and the value.
+    * %{:name => "Gabriel", :age => 1}
+    * %{name: "Gabriel", age: 1}
+    * retrieve a value: map[:name]  gives "Gabriel"
+    * If the key is an atom you can do: map.name
+    * When you try to fetch a key that doesn't exist in the map, using 'map[key]', a KeyError error will be raised 
+    * when using the map.key syntax it will return nil.
+
 * #{} - ? can be used in a string as '${}' in bash.
 
 * binary - 0b1010
