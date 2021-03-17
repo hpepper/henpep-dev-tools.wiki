@@ -84,6 +84,7 @@
     * This means getting the tuple size or accessing an element by index is fast. 
     * However, updating or adding elements to tuples is expensive because it requires creating a new tuple in memory.
   * elem(tuple,x) is zero based.
+  * The general recommendation in Elixir is that tuples should hold up to four elements—anything more than that and you probably should be using another type.
 * %{} - Map
 * #{} - ? can be used in a string as '${}' in bash.
 
