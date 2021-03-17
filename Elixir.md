@@ -39,6 +39,7 @@
 ### Elixir
 
 * everything in Elixir is an expression–there are no statements.
+  * always having a return value is very useful because you can chain functions together and define the program flow according to the values being returned.
 
 ### Tools
 
