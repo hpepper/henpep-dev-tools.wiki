@@ -49,7 +49,9 @@
   * true, false and nil are atoms where you can skip the leading ':'
 * Aliases start in upper case and are also atoms:
 * Strings in Elixir are UTF-8 encoded and are wrapped in double quotes
-* boolean operators: ||, &&, and !
+* boolean operators: 
+  * 'and', 'or', 'not' they require something that evaluates to a boolean (true or false) as their first argument. '1' is not 'true'
+  * ||, &&, and ! - these can have any value on either side.
 * comparison: Elixir comes with all the comparison operators we’re used to: ==, !=, ===, !==, <=, >=, <, and >.
   * For strict comparison of integers and floats, use ===:
     * 2 == 2.0 - true
