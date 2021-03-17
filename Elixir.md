@@ -70,6 +70,12 @@
     * 2 == 2.0 - true
     * 2 === 2.0 - false
 * Sort order: number < atom < reference < function < port < pid < tuple < map < list < bitstring
+* variables
+  * Elixir allows you to rebind a variable, which is why the following works:
+    * iex> a = 1
+      * 1
+    * iex> a = 7
+      * 7
 
 * float - 64 bit
 * binary - a group of consecutive bytes, << >> containing a comma separated list of bytes.
@@ -149,6 +155,9 @@ maps.
 ### Pattern matching
 
 * pattern matching, when it is successful, we always get back the term that was matched on the right-hand side.
+* we don't care about the second element of the list? That's where the '_' (underscore) anonymous variable is convenient:
+  * iex> [first, _, third] = ["X", "Y", "Z"]
+  * you can never read from '_'
 
 ### String
 
