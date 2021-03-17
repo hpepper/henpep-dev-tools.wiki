@@ -133,6 +133,8 @@ maps.
 
 * MapSet - ?
 
+* 'i' - find out more information about a data type.
+
 * Port - A port is a reference to a resource. The Erlang VM uses it to interact with external resources, such as an operating system process.
   * maybe like a handle?
 * PID - A PID is the type used to identify processes in the Erlang VM.
