@@ -278,6 +278,17 @@ arguments to other functions(,27)
       * function names ending in ! denote that the function may raise an error,
       * function names ending in ? indicate that that function either returns true or false.
   * Note that unlike anonymous functions, we don't need to put a dot between the function name and the parenthesis when calling named functions. This is deliberate and serves to explicitly differentiate calls to anonymous and named functions(,p31).
+* Named functions in Elixir are identified by: their module name, the function's own name, and their arity.
+  *  The arity of a function is the number of arguments it receives.
+    * e.g. Helpers.StringHelper.palindrome?/1 takes on argument.
+    * This concept is important because functions with the same name but different arities are, in effect, two different functions.
+* The common pattern in Elixir is to have lower-arity functions being implemented as calls to functions of the same name but with a higher arity(,p32).
+* `def` defines a public function.
+* `defp` defines a private function.
+* default arguments. 
+  * We do that by using the '\\' operator after argument name, followed by the default value:
+    * 'def emphasize(phrase, number_of_marks \\ 3) do'
+
 
 ### Anonymous functions, usually called lambdas
 
