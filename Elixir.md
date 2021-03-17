@@ -124,6 +124,9 @@
 * 'byte_size' of a string will count bytes not characters, non-ascii characters are two bytes.
 * double quotes delimit strings.
 * single quotes delimit charlists.
+* You can use ~s to create a string and ~c to create a charlist (their uppercase versions, ~S and ~C , are similar but don't interpolate or
+escape characters):
+  * ~s(a string created by a sigil)
 
 #### String Interpolation
 
