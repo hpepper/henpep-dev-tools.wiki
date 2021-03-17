@@ -131,6 +131,14 @@ maps.
   * Similar to what we do with a list, we can use the 'in' operator to check whether a number is between the start and the end of a range.
     * 19 in 17..21 : true
 
+* MapSet - ?
+
+* Port - A port is a reference to a resource. The Erlang VM uses it to interact with external resources, such as an operating system process.
+  * maybe like a handle?
+* PID - A PID is the type used to identify processes in the Erlang VM.
+* Reference: A reference is a type created by the Kernel.make_ref function.
+  * This functions creates an almost-unique reference, which gets repeated around every 2^82 calls.
+
 ### String
 
 * Internally represented as an contiguous sequence of bytes.
