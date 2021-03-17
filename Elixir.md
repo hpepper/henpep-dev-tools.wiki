@@ -170,7 +170,9 @@ maps.
     * iex> %{name: ^name, age: age} = %{name: "Gabriel", age: 1}
       * %{age: 1, name: "Gabriel"}
     * iex> %{name: ^name, age: age} = %{name: "Jose", age: 1}
-      * ** (MatchError) no match of right hand side value: %{age: 1, name: "Jose"} 
+      * ** (MatchError) no match of right hand side value: %{age: 1, name: "Jose"}
+  * When working with the pin operator, the variable you're using must already be bound, as it will not bind the variable in case it doesn't exist.
+  * If you use the pin operator on a non-existent variable, you'll get a CompileError.
 
 ### String
 
