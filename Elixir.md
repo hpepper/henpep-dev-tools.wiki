@@ -76,6 +76,8 @@
       * 1
     * iex> a = 7
       * 7
+  * If you prepend a variable name with '_' the you indicate that there is no intention to using the variable.
+    * If you use the variable you will get a compiler warning.
 
 * float - 64 bit
 * binary - a group of consecutive bytes, << >> containing a comma separated list of bytes.
@@ -248,12 +250,19 @@ Elixir macros are something of a black art, but they make it possible to flush o
 
 # Functions
 
-functions in Elixir are a type as well–in fact, they are a first-class citizen, as they can be assigned to a variable and passed as
+* functions in Elixir are a type as well–in fact, they are a first-class citizen, as they can be assigned to a variable and passed as
 arguments to other functions(,27)
+* There is no return keyword in Elixir–the return value of a function is the value returned by its last expression.
 
-### Anonymous functions
+### Anonymous functions, usually called lambdas
 
-delimited by the keywords 'fn' and 'end:'
+* delimited by the keywords 'fn' and 'end:'
+* Parentheses around arguments of an anonymous function are optional.
+* anonymous functions can also access variables from the outer scope.
+  * the variable can be bound to another value, and our function will still hold a reference to the value that the variable had when the anonymous function was defined.
+    * This is usually called a closure: the function captures the memory locations of all variables used within it.
+    * Since every type in Elixir is immutable, that value residing on each memory reference will not change.
+    * However, this also means that these memory locations can't be immediately garbage-collected, as the lambda is still holding references to them(,29).
 
 This defines 'my_function/2'
 ```
@@ -266,3 +275,12 @@ my_function = fn a, b -> a + b end
     * The dot ensures there is no ambiguity between calling the anonymous function matched to a variable add and a named function add/2.
   * is_function(my_function) returns true.
   * is_function(my_function, 1) returns false.
+
+#### An anonymous function can also have multiple implementations
+An anonymous function can also have multiple implementations , depending on the value and/or type of the arguments provided. Let's see this in action with an example:
+```
+iex> division = fn
+...>   (_dividend, 0) -> :infinity
+...>   (dividend, divisor) -> dividend / divisor
+...> end
+```
