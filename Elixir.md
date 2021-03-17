@@ -288,7 +288,7 @@ arguments to other functions(,27)
 * default arguments. 
   * We do that by using the '\\' operator after argument name, followed by the default value:
     * 'def emphasize(phrase, number_of_marks \\ 3) do'
-
+  * This will generate two functions with the same name and different arities.
 
 ### Anonymous functions, usually called lambdas
 
