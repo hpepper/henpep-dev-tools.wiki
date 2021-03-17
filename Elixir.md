@@ -50,6 +50,7 @@
   * They are not garbage collected
   * Atoms are kept in the atom table, and upon compilation, their value is replaced by a reference to their entry on this table.
     * This makes comparing atoms very efficient.
+    * Since atoms are not garbage collected, don't create atoms dynamically from sources you can't control. For instance, if you're parsing a JSON response and creating a map out of it, don't use atoms for its keys—use strings instead
 * Aliases start in upper case and are also atoms:
 * Strings in Elixir are UTF-8 encoded and are wrapped in double quotes
 * boolean operators: 
