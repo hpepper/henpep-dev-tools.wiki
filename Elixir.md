@@ -353,4 +353,13 @@ end
 {:module, Str
 ```
 
+* Modules in Elixir may contain attributes.
+  * They're normally used where you'd use constants in other languages.
+  * You define a module attribute with the following syntax:
+    * `@default_mark "!"`
+  * The attribute only exists at compile time, as it's replaced by its value during this process.
+  * you can register attributes, which makes them accessible at runtime. For instance, Elixir registers the @moduledoc and @doc attributes, which can be used to provide documentation for modules and functions, respectively.
+
+# Unit testing
+
 # Unit testing
