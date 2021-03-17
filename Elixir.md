@@ -118,6 +118,14 @@
 * `size` used when calculation will be constant time. (tuple?)
 * `length` if the operation is linear (list)
 
+* A keyword list is a list in which its elements have a specific format: they are tuples where the first element is an atom.
+  * you can access values in a keyword list using the same syntax as you would in maps.
+  * you can use the get function from the Keyword module.
+  * Internally this still is a list of tuples–which means that searching for an item in a keyword list is O(n) , and not O(1) as in
+maps.
+  * In a keyword list, contrary to what happens in maps, you can have more than one value for a given key.
+  * Also, you can control the order of its elements. Usually, keyword lists are used to allow functions to receive an arbitrary number of optional arguments.
+
 ### String
 
 * Internally represented as an contiguous sequence of bytes.
