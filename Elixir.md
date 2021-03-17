@@ -129,6 +129,9 @@
 * octal -0o777
 * hexadecimal - 0x1F
 
+* `|>` - (pipe operator) This operator allows you to chain function calls.
+  * This operator takes the term that's at its left, and injects it as the first argument on the function at its right.
+
 * `size` used when calculation will be constant time. (tuple?)
 * `length` if the operation is linear (list)
 
@@ -289,6 +292,22 @@ arguments to other functions(,27)
   * We do that by using the '\\' operator after argument name, followed by the default value:
     * 'def emphasize(phrase, number_of_marks \\ 3) do'
   * This will generate two functions with the same name and different arities.
+* Elixir will search from top to bottom for a clause that matches(,p34).
+* we can use pattern matching in named functions.
+  * ```
+def emphasize(_phrase, 0) do
+"This isn't the module you're looking for"
+end
+ ```
+* guard clauses, which extend on the pattern matching mechanism and allow us to set broader expectations on our functions. 
+  * To use a guard clause on a function, we use the when clause after the list of arguments.
+    * e.g. `def palindrome?(term) when is_bitstring(term) do`
+    * `def palindrome?(_term), do: {:error, :unsupported_type}` (must come after the 'when' claused function definition.
+  * See also: https:/​ / ​ hexdocs.​ pm/​ elixir/​ guards.​ html
+* defguard - construct, which allows us to define clauses that can be reused.
+  * e.g. `defguard is_string(term) when is_bitstring(term)`
+
+
 
 ### Anonymous functions, usually called lambdas
 
