@@ -312,7 +312,21 @@ end
 * defguard - construct, which allows us to define clauses that can be reused.
   * e.g. `defguard is_string(term) when is_bitstring(term)`
 
+### recursion
 
+* The Erlang runtime employs tail-call optimization whenever it can, which means that a recursive call won't generate a new stack push.
+  * For the runtime to do this optimization, you have to ensure that the last thing our function does is call another function (including itself)–or, in other words, make a tail call(,p39).
+  * Note that there's a trade-off here: On one hand, this optimization is important when dealing with large collections (since function calls don't consume additional memory);
+    * on the other hand, code that doesn't use this optimization is usually easier to read and comprehend, as it's usually more concise.
+* When doing recursion, consider the advantages and disadvantages of each solution.
+
+```
+def multiply(list, accum \\ 1)
+def multiply([], accum), do: accum
+def multiply([head | tail], accum) do
+ multiply(tail, head * accum)
+end
+```
 
 ### Anonymous functions, usually called lambdas
 
