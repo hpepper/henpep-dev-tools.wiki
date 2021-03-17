@@ -36,6 +36,10 @@
 * Garbage collection is specifically tuned to promote system responsiveness. 
   * per-process garbage collection: instead of stopping the entire system, each process is individually collected as needed.
 
+### Elixir
+
+* everything in Elixir is an expression–there are no statements.
+
 ### Tools
 
 * mix - make/deploy tool
