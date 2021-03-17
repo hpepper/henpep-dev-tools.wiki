@@ -48,6 +48,7 @@
 
 ### Basic
 
+* Comment lines start with '#'
 * Atom - ':foo' - An atom is a constant whose value is its name.
   * Names of modules in Elixir are also atoms. MyApp.MyModule is a valid atom, even if no such module has been declared yet.
   * :true is the boolean true.
@@ -187,6 +188,22 @@ maps.
   * Since strings are just binaries underneath, we can use the same strategy as in the preceding snippet:
     * iex> <<first_byte, second_byte>> = "YZ"
   * To match on strings, the best approach is to use the functions from the String module, such as starts_with? , ends_with? , or contains?
+
+### Build and release
+
+* we usually name the file with the name of the module we're defining in it.
+* Elixir source code files may have two extensions: 
+  * .ex files are compiled to disk (creating .beam files).
+  * .exs files are compiled only in memory.
+    * the test files that use the .exs extension (as there's no point in compiling them to disk)(,p31).
+
+* elixirc - compiles files.
+
+* `iex string_helper.ex in our case`. This will make Elixir compile your file, which will make our StringHelper module (and its
+functions) available in the IEx session
+* If you're already inside the IEx session and want to compile a new file, you can use the c command, passing the filename as a string:
+  * `iex> c("examples/string_helper.ex")`
+
 
 ### String
 
