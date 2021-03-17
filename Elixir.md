@@ -155,6 +155,11 @@ maps.
 ### Pattern matching
 
 * pattern matching, when it is successful, we always get back the term that was matched on the right-hand side.
+  * in pattern matching, when the match succeeds, the right-hand side of the expression is returned. 
+    * Due to this behavior and taking into account that Elixir rebinds the variables on the left-hand side,
+    * we can write expressions such as the following one, binding multiple variables to the same value:
+      * iex> x = y = 100
+      * both x and y are now 100.
 * we don't care about the second element of the list? That's where the '_' (underscore) anonymous variable is convenient:
   * iex> [first, _, third] = ["X", "Y", "Z"]
   * you can never read from '_'
@@ -173,6 +178,13 @@ maps.
       * ** (MatchError) no match of right hand side value: %{age: 1, name: "Jose"}
   * When working with the pin operator, the variable you're using must already be bound, as it will not bind the variable in case it doesn't exist.
   * If you use the pin operator on a non-existent variable, you'll get a CompileError.
+* Pattern matching on binaries
+  * iex> <<first_byte, second_byte>> = << 100, 200 >>
+  * parsing a packet from a given network protocol. By applying pattern matching to binaries, you can extract bits or bytes as necessary,
+* Pattern matching on strings
+  * Since strings are just binaries underneath, we can use the same strategy as in the preceding snippet:
+    * iex> <<first_byte, second_byte>> = "YZ"
+  * To match on strings, the best approach is to use the functions from the String module, such as starts_with? , ends_with? , or contains?
 
 ### String
 
@@ -235,6 +247,9 @@ Elixir macros are inspired by LISP and should not be confused with C-style macro
 Elixir macros are something of a black art, but they make it possible to flush out nontrivial boilerplate at compile time and extend the language with your own DSL-like constructs.
 
 # Functions
+
+functions in Elixir are a type as well–in fact, they are a first-class citizen, as they can be assigned to a variable and passed as
+arguments to other functions(,27)
 
 ### Anonymous functions
 
