@@ -52,6 +52,7 @@
 * boolean operators: 
   * 'and', 'or', 'not' they require something that evaluates to a boolean (true or false) as their first argument. '1' is not 'true'
   * ||, &&, and ! - these can have any value on either side.
+    * false || 11 - returns 11
 * comparison: Elixir comes with all the comparison operators we’re used to: ==, !=, ===, !==, <=, >=, <, and >.
   * For strict comparison of integers and floats, use ===:
     * 2 == 2.0 - true
