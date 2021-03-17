@@ -108,6 +108,8 @@
 
 * #{} - ? can be used in a string as '${}' in bash.
 
+* """ - heredoc. Documentation, as in python.
+
 * binary - 0b1010
 * octal -0o777
 * hexadecimal - 0x1F
