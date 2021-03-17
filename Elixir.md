@@ -208,6 +208,11 @@ functions) available in the IEx session
   * `iex> c("examples/string_helper.ex")`
 
 
+#### no while
+
+* Elixir doesn't have 'while' or 'do ... while' constructs.
+  * The way to iterate in Elixir is by using recursion, through functions that call themselves.
+
 ### String
 
 * Internally represented as an contiguous sequence of bytes.
@@ -347,10 +352,24 @@ iex> division = fn
 
 # Modules
 
+* alias - is used to create aliases for other modules.
+  * `alias Helpers.StringHelper, as: StrHlp`
+    * lets you reference functions via 'StrHlp'
+  * `alias Helpers.StringHelper`
+    * lets you reference functions via 'StringHelper'
+* require - is used when we want to invoke what's defined as macros in a given module.
+* import - When we import a given module, we're also automatically requiring it.
+  * import String, only: [reverse: 1].
+    * Now we can just use reverse directly in our module
+  * except: to import all but a given number of functions from a module.
+  * only: and except: also accept :modules and :functions.
+  * always try to pass the only: option when using import.
+* use , which is a macro. This is commonly used to bring extra functionality to our modules.
+  *  Beneath the surface, use calls the require directive and then calls the __using__/1 callback, which allows the module being used to inject code into our context.
+
 ```
 defmodule ModuleName do
 end
-{:module, Str
 ```
 
 * Modules in Elixir may contain attributes.
@@ -359,7 +378,5 @@ end
     * `@default_mark "!"`
   * The attribute only exists at compile time, as it's replaced by its value during this process.
   * you can register attributes, which makes them accessible at runtime. For instance, Elixir registers the @moduledoc and @doc attributes, which can be used to provide documentation for modules and functions, respectively.
-
-# Unit testing
 
 # Unit testing
