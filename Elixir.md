@@ -93,8 +93,13 @@
     * %{name: "Gabriel", age: 1}
     * retrieve a value: map[:name]  gives "Gabriel"
     * If the key is an atom you can do: map.name
+  * fetch
     * When you try to fetch a key that doesn't exist in the map, using 'map[key]', a KeyError error will be raised 
     * when using the map.key syntax it will return nil.
+  * To update a key in a map, you can use
+    * %{map | key => new_value}
+    * %{map | age: 2} (if the key is an atom)
+
 
 * #{} - ? can be used in a string as '${}' in bash.
 
