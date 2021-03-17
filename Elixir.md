@@ -77,6 +77,7 @@
   * Getting head or tail of an empty list throws an error.
   * Lists are stored in memory as linked lists, meaning that each element in a list holds its value and points to the following element until the end of the list is reached. 
     * This means accessing the length of a list is a linear operation: we need to traverse the whole list in order to figure out its size.
+  * 'in' operator check for the presense: 1 in [0, 1, 1, 2, 3, 5] : true
 * {} - tuple
   * used to store multiple items in a single variable
   * Every operation on a tuple returns a new tuple, it never changes the given one.
