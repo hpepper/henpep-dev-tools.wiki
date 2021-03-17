@@ -253,6 +253,14 @@ Elixir macros are something of a black art, but they make it possible to flush o
 * functions in Elixir are a type as well–in fact, they are a first-class citizen, as they can be assigned to a variable and passed as
 arguments to other functions(,27)
 * There is no return keyword in Elixir–the return value of a function is the value returned by its last expression.
+* Functions must be created inside modules
+* Function names, like variable names, start with a lowercase letter,
+  * if they contain more than one word, they are separated by underscore(s).
+  * They may end in ! and ? .
+    * The convention in the Elixir community is that
+      * function names ending in ! denote that the function may raise an error,
+      * function names ending in ? indicate that that function either returns true or false.
+  * Note that unlike anonymous functions, we don't need to put a dot between the function name and the parenthesis when calling named functions. This is deliberate and serves to explicitly differentiate calls to anonymous and named functions(,p31).
 
 ### Anonymous functions, usually called lambdas
 
@@ -263,6 +271,11 @@ arguments to other functions(,27)
     * This is usually called a closure: the function captures the memory locations of all variables used within it.
     * Since every type in Elixir is immutable, that value residing on each memory reference will not change.
     * However, this also means that these memory locations can't be immediately garbage-collected, as the lambda is still holding references to them(,29).
+* capture operator (represented by & )
+  * `&n` will represent the n th argument of the function.
+    * Similar to what happens in the fn notation, the parentheses are optional.
+    * However, it's better to use them, as in a real-world application, these lambda functions become hard to read without them.
+  *the capture operator can also be used with named functions.
 
 This defines 'my_function/2'
 ```
@@ -284,3 +297,13 @@ iex> division = fn
 ...>   (dividend, divisor) -> dividend / divisor
 ...> end
 ```
+
+# Modules
+
+```
+defmodule ModuleName do
+end
+{:module, Str
+```
+
+# Unit testing
