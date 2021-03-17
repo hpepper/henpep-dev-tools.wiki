@@ -162,7 +162,15 @@ maps.
   * [first | rest_of_list] = ["X", "Y", "Z"]
     * first: "X"
   * this technique is a fundamental piece to operate on a list using recursion.
-  * your pattern must only contain keys that exist on the map that's being matched on, otherwise MatchError will be raised
+* your pattern must only contain keys that exist on the map that's being matched on, otherwise MatchError will be raised
+* Sometimes, you may want to match on the value of a variable, instead of rebinding it to a new value.
+  * To this end, you can use the pin operator, represented by the ^ character:
+    * iex> name = "Gabriel"
+      * "Gabriel"
+    * iex> %{name: ^name, age: age} = %{name: "Gabriel", age: 1}
+      * %{age: 1, name: "Gabriel"}
+    * iex> %{name: ^name, age: age} = %{name: "Jose", age: 1}
+      * ** (MatchError) no match of right hand side value: %{age: 1, name: "Jose"} 
 
 ### String
 
