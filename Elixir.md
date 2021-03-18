@@ -375,18 +375,95 @@ iex> division = fn
 
 #### Stream
 
+See also: Streams are a really nimble way to process large, or even infinite, collections.
+
 * lazy processing
 
+* Streams are a really nimble way to process large, or even infinite, collections.
 * When working with lazy enumerables, 
   * the entire collection never gets loaded into memory,
   * the computations aren't made right away.
     * The results are produced as they are needed.
   * the functions that will be applied on it are saved into a structure (along with the collection we're working on). We can then pass this structure into the next function, which will further save a new function to be applied to our list.
+* It's certainly great for very large collections, or even if you have a big chain of functions being applied to a collection and only want to traverse it once.
+* However, for small or even medium collections, the Stream module will perform worse, as you're adding a lot of overhead, for instance, by having to save the functions you'll apply instead of applying them right away
 * how do we make it return the result we're expecting? Just treat it as a regular (eager) enumerable, by applying a function from the Enum module, and it will start to produce results.
 
 #### Collectable
 
 is used to create a new structure from the values of an existing collection(,p41).
+
+## Control flow
+
+* In Elixir, they aren't used as often as in traditional imperative languages, because we can fulfill our control-flow needs, using a mix
+of pattern matching, multi-clause functions, and guard clauses.
+
+#### if
+
+```
+if <expression> do
+# expression was truthy
+else
+# expression was falsy
+end
+```
+
+On a single line.
+`if <expression>, do: # expression was truthy, else: # expression was falsy`
+
+'else' is optional.
+
+#### unless
+
+```
+unless <expression> do
+# expression was falsy
+else
+# expression was truthy
+end
+```
+
+#### cond
+
+* cond can be seen as a multi-way if statement, where the first truthy condition will run its
+associated code.
+* seems like a 'switch' statement.
+
+```
+x = 5
+cond do
+  x * x == 9 -> "x was 3"
+  x * x == 16 -> "x was 4"
+  x * x == 25 -> "x was 5"
+  true -> "none of the above matched"
+end
+"x was 5"
+```
+
+#### case
+
+* case accepts an expression, and one or more patterns, which will match against the return value of the expression.
+* These patterns may include guard clauses.
+* These patterns are matched (from top to bottom), and will run the code associated with the first expression that matches.
+
+```
+case Enum.random(1..10) do
+  2 -> "The lucky ball was 2"
+  7 -> "The lucky ball was 7"
+  _ -> "The lucky ball was not 2 nor 7"
+end
+"The lucky ball was not 2 nor 7"
+```
+
+#### with
+
+* It allows you to use pattern matching on the return value of each expression,
+ * running the do block if every pattern matches.
+  * If one of the patterns doesn't match, two things may happen: 
+    * If provided, the else block will be executed;
+    * otherwise, it will return the value that didn't match the expression.
+* In practice, with allows you to replace a chain of nested instances of case or a group of multi-clause functions.
+
 
 # Modules
 
