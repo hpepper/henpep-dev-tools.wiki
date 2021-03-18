@@ -303,7 +303,7 @@ arguments to other functions(,27)
 def emphasize(_phrase, 0) do
 "This isn't the module you're looking for"
 end
- ```
+```
 * guard clauses, which extend on the pattern matching mechanism and allow us to set broader expectations on our functions. 
   * To use a guard clause on a function, we use the when clause after the list of arguments.
     * e.g. `def palindrome?(term) when is_bitstring(term) do`
