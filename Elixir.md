@@ -364,6 +364,30 @@ iex> division = fn
 ...> end
 ```
 
+### Protocols?
+
+#### Enumerable
+
+* The Enum module is referred to as being eager. 
+  * This means that when processing a collection,
+  * this module will load the entire collection into memory. 
+  * Furthermore, if you have a chain of functions you want to apply to a collection, the Enum module will iterate through your collection as many times as the functions are applying to it.
+
+#### Stream
+
+* lazy processing
+
+* When working with lazy enumerables, 
+  * the entire collection never gets loaded into memory,
+  * the computations aren't made right away.
+    * The results are produced as they are needed.
+  * the functions that will be applied on it are saved into a structure (along with the collection we're working on). We can then pass this structure into the next function, which will further save a new function to be applied to our list.
+* how do we make it return the result we're expecting? Just treat it as a regular (eager) enumerable, by applying a function from the Enum module, and it will start to produce results.
+
+#### Collectable
+
+is used to create a new structure from the values of an existing collection(,p41).
+
 # Modules
 
 * alias - is used to create aliases for other modules.
