@@ -293,6 +293,8 @@ arguments to other functions(,27)
 * The common pattern in Elixir is to have lower-arity functions being implemented as calls to functions of the same name but with a higher arity(,p32).
 * `def` defines a public function.
 * `defp` defines a private function.
+* optional typespec return value
+  * `function_name(argument_type) :: return_type` (,p49)
 * default arguments. 
   * We do that by using the '\\' operator after argument name, followed by the default value:
     * 'def emphasize(phrase, number_of_marks \\ 3) do'
