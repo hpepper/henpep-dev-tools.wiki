@@ -470,6 +470,20 @@ end
 
 (,p47)
 
+* raise - raise an error
+  * If you provide only one argument, it will raise a RuntimeError , with the argument as the message.
+  * If you provide two arguments, the first argument is the type of error, while the second is a keyword list of attributes for that error (all errors must at least accept the message: attribute).
+* rescue - construct (you can rescue from a try block or from a whole function, pairing it with def ).
+  * You define patterns on the rescue clause. 
+    * You can use _ to match on anything.
+  * If none of the patterns match, the error will not be rescued and the program will behave as if no rescue clause was present.
+  * you can also pass an 'else' and/or an 'after' block to the try/rescue block.
+  * The 'else' block will match on the results of the try body when it finishes without raising any error. 
+  * The 'after' construct, it will always get executed, regardless of the errors that were raised. This is commonly used to clean up some resources (closing a file descriptor, for instance).
+* use throw + catch
+  * using 'throw' instead of 'raise' , and 'catch' instead of 'rescue'.
+  * this should be used in situations where it is not possible to retrieve a value unless by using throw and catch.
+    * See: http:/​ / ​ elixir-​ lang.​ github.​ io/​ getting-started/​ try-​ catch-​ and-​ rescue.​ html
 
 # Modules
 
