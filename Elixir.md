@@ -52,8 +52,18 @@ To read:
 
 * Dialyzer - Performs static analysis of the compiled .beam code(,p50)
   * Dialyxir lib - https://github.com/jeremyjh/dialyxir
+* ExUnit - unit testing
+* iex - interactive interpreter
+  * 'h' - provide help
+    * e.g. 'h Enum'
+  * 'break!' - set breakpoint
+    * e.g. 'break! StringHelper.palindrome?/1'
+  * whereami
 * hex - packaging thing
 * mix - make/deploy tool
+  * mix help
+* observer - allows you to monitor your server and provides you with tons of useful information about the Erlang VM.
+  * See: Chapter 11, Keeping an Eye on Your Processes
 
 ### Basic
 
@@ -66,6 +76,7 @@ To read:
   * Atoms are kept in the atom table, and upon compilation, their value is replaced by a reference to their entry on this table.
     * This makes comparing atoms very efficient.
     * Since atoms are not garbage collected, don't create atoms dynamically from sources you can't control. For instance, if you're parsing a JSON response and creating a map out of it, don't use atoms for its keys—use strings instead
+  * a name ended with ':' is a key in e.g. map.
 * Aliases start in upper case and are also atoms:
 * Strings in Elixir are UTF-8 encoded and are wrapped in double quotes
 * boolean operators: 
@@ -185,6 +196,7 @@ maps.
 
 * Port - A port is a reference to a resource. The Erlang VM uses it to interact with external resources, such as an operating system process.
   * maybe like a handle?
+  * See. (,p62)
 * PID - A PID is the type used to identify processes in the Erlang VM.
 * Reference: A reference is a type created by the Kernel.make_ref function.
   * This functions creates an almost-unique reference, which gets repeated around every 2^82 calls.
@@ -588,3 +600,5 @@ end
 ```
 
 # Unit testing
+
+See: Chapter 9 , Finding Zen Through Testing
