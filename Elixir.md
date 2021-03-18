@@ -79,7 +79,16 @@
       * 7
   * If you prepend a variable name with '_' the you indicate that there is no intention to using the variable.
     * If you use the variable you will get a compiler warning.
-
+* @ - directives
+  * @moduledoc - document module?
+  * @doc - document function?
+  * @spec - for specifying types to functions(,p49)
+    * `@spec function_name(argument_type) :: return_type`
+  * @type - define your own types to use in typespecs. Defining a type in a module will export it.
+    * `@type country_with_population :: {String.t, integer}`
+    * https://hexdocs.pm/elixir/typespecs.html
+  * @typedoc - document type specification(,p49)
+  * @typep - define a private/non-exported type spec.
 * float - 64 bit
 * binary - a group of consecutive bytes, << >> containing a comma separated list of bytes.
   * If you want to add a byte sequence from a number larger then 255 then you can specify the bit length to use.
