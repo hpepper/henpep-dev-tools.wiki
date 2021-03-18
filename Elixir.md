@@ -463,6 +463,12 @@ end
     * If provided, the else block will be executed;
     * otherwise, it will return the value that didn't match the expression.
 * In practice, with allows you to replace a chain of nested instances of case or a group of multi-clause functions.
+* Moreover, you can control how to handle each error separately, using pattern matching inside the else block.
+
+
+### Exceptions
+
+(,p47)
 
 
 # Modules
