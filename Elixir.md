@@ -22,6 +22,9 @@ To read:
  * BEAM is a single OS process.
  * Can contain millions of Erlang processes.
  * BEAM can straddle multiple logical CPUs
+* behaviours - define a set of functions that a module needs to implement, and are thus tied to a module.
+* Protocols - define a set of functions that a data type must implement(,p53).
+  * This means that, with protocols, we have data type polymorphism, and we're able to write functions that behave differently depending on the type of their arguments.
 
 ## Overview
 
@@ -88,7 +91,9 @@ To read:
 * @ - directives
   * @behaviour - TODO (I think it marks the start of @impl implementations?
   * @callback - defined 'Behaviour' (sort of abstract class kind of a thing)
+  * @derive - TODO ?
   * @doc - document function?
+  * @fallback_to_any - TODO ?
   * @impl [CALLBACK] - directive to mark the functions that are implemented as callbacks for a behaviour(,p52).
     * CALLBACK is optional and the name of the callback function that is being implemented(,p52).
   * @moduledoc - document module?
@@ -138,6 +143,12 @@ To read:
     * %{map | age: 2} (if the key is an atom)
   * insert a new key
     * use the put function from the Map module: Map.put(map, :gender, "irrelevant")
+* Structs - are an abstraction built on top of maps.
+  * We define a struct inside a module, with the defstruct construct. The struct's name is the name of the module it's being defined in (which means you can only define one struct per module)(,p55).
+  * you can't, out of the box, iterate on a struct, as it doesn't implement the Enumerable protocol(,p57).
+  * if you don't provide a default value when defining the fields of a struct, 'nil' will be assumed as its default value.
+  * you can enforce that certain fields are required when creating your struct. You do that with the @enforce_keys module attribute.
+
 
 
 * #{} - ? can be used in a string as '${}' in bash.
@@ -561,6 +572,18 @@ defmodule CLIPresenter do
   def present(text) do
     IO.puts(text)
   end
+end
+```
+## Protocols 
+
+Seems to be like behaviors but for data sets?
+
+See: http://elixir-lang.github.io/getting-started/protocols.html
+
+```
+defprotocol Size do
+  @doc "Calculates the size of a data structure"
+  def size(data)
 end
 ```
 
