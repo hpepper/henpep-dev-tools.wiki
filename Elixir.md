@@ -86,9 +86,13 @@ To read:
   * If you prepend a variable name with '_' the you indicate that there is no intention to using the variable.
     * If you use the variable you will get a compiler warning.
 * @ - directives
+  * @behaviour - TODO (I think it marks the start of @impl implementations?
   * @callback - defined 'Behaviour' (sort of abstract class kind of a thing)
   * @doc - document function?
+  * @impl [CALLBACK] - directive to mark the functions that are implemented as callbacks for a behaviour(,p52).
+    * CALLBACK is optional and the name of the callback function that is being implemented(,p52).
   * @moduledoc - document module?
+  * @optional_callbacks to mark one or more functions as optional when adopting a certain behaviour(,p52).
   * @spec - for specifying return types to functions(,p49)
     * `@spec function_name(argument_type) :: return_type`
   * @type - define your own types to use in typespecs. Defining a type in a module will export it.
@@ -541,9 +545,22 @@ end
 * A behaviour creates an explicit contract, which states what the modules that adopt the behaviour need to implement.
 * A behaviour is created using the `@callback` directive inside a module, providing a typespec for each function this behaviour contains.
 
+Definition:
+
 ```
 defmodule Presenter do
-@callback present(String.t) :: atom
+  @callback present(String.t) :: atom
+end
+```
+Implementation/Usage:
+
+```
+defmodule CLIPresenter do
+  @behaviour Presenter
+  @impl true
+  def present(text) do
+    IO.puts(text)
+  end
 end
 ```
 
