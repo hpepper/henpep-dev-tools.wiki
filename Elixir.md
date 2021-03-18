@@ -299,7 +299,7 @@ arguments to other functions(,27)
   * This will generate two functions with the same name and different arities.
 * Elixir will search from top to bottom for a clause that matches(,p34).
 * we can use pattern matching in named functions.
-  * ```
+```
 def emphasize(_phrase, 0) do
 "This isn't the module you're looking for"
 end
