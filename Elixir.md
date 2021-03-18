@@ -11,6 +11,10 @@
 * http://www.elixircards.co.uk/
   * https://github.com/cleverbunny/elixir-flashcards
 
+To read:
+
+* https://elixir-lang.org/getting-started/typespecs-and-behaviours.html
+
 ### Vocabulary
 
 * BEAM - Bogdan/Björn’s Erlang Abstract Machine.
@@ -43,8 +47,10 @@
 
 ### Tools
 
-* mix - make/deploy tool
+* Dialyzer - Performs static analysis of the compiled .beam code(,p50)
+  * Dialyxir lib - https://github.com/jeremyjh/dialyxir
 * hex - packaging thing
+* mix - make/deploy tool
 
 ### Basic
 
@@ -80,9 +86,10 @@
   * If you prepend a variable name with '_' the you indicate that there is no intention to using the variable.
     * If you use the variable you will get a compiler warning.
 * @ - directives
-  * @moduledoc - document module?
+  * @callback - defined 'Behaviour' (sort of abstract class kind of a thing)
   * @doc - document function?
-  * @spec - for specifying types to functions(,p49)
+  * @moduledoc - document module?
+  * @spec - for specifying return types to functions(,p49)
     * `@spec function_name(argument_type) :: return_type`
   * @type - define your own types to use in typespecs. Defining a type in a module will export it.
     * `@type country_with_population :: {String.t, integer}`
@@ -524,5 +531,20 @@ end
     * `@default_mark "!"`
   * The attribute only exists at compile time, as it's replaced by its value during this process.
   * you can register attributes, which makes them accessible at runtime. For instance, Elixir registers the @moduledoc and @doc attributes, which can be used to provide documentation for modules and functions, respectively.
+
+
+
+## Behaviours
+
+* Behaviours provide a way to describe a set of functions that have to be implemented by a module, while also ensuring that the module implements the functions in that set. 
+  * If you come from an object-oriented programming background, you can think of behaviours as abstract base classes that define interfaces. * After declaring the behaviour, we can then create other modules that adopt this behaviour.
+* A behaviour creates an explicit contract, which states what the modules that adopt the behaviour need to implement.
+* A behaviour is created using the `@callback` directive inside a module, providing a typespec for each function this behaviour contains.
+
+```
+defmodule Presenter do
+@callback present(String.t) :: atom
+end
+```
 
 # Unit testing
