@@ -81,11 +81,15 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
   * mix phx.new.ecto elixir_drip --database postgres
     * See: https://hexdocs.pm/phoenix/Mix.Tasks.Phx.New.Ecto.html
 * mix clean
-* mix xref warnings
-* mix xref graph --format dot - generate usage graphs
-  * mix xref graph --format dot --source lib/elixir_drip/storage/storage.ex - get all the files that are referenced by the lib/elixir_drip/storage/storage.ex file.
-* mix xref graph --format dot --sink lib/elixir_drip/storage 
-  * --include-siblings option. When passed, this option considers all the umbrella dependencies of the project, so it will show the interdependencies between modules living in different umbrella applications as well.
+* mix credo - (,p92)
+  * it is recommended to have a configuration file by project to ensure each project is checked against the same static analysis criteria, independently of where the code is analyzed.
+  * We can generate a local configuration file by running: `mix credo.gen.config`
+* mix xref
+  * mix xref warnings
+  * mix xref graph --format dot - generate usage graphs
+    * mix xref graph --format dot --source lib/elixir_drip/storage/storage.ex - get all the files that are referenced by the lib/elixir_drip/storage/storage.ex file.
+  * mix xref graph --format dot --sink lib/elixir_drip/storage 
+    * --include-siblings option. When passed, this option considers all the umbrella dependencies of the project, so it will show the interdependencies between modules living in different umbrella applications as well.
 
 ### Project
 
