@@ -75,6 +75,8 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
 #### mix
 
 * mix compile
+* mix format [LIST_OF_FILES]
+  * Alternatively, the project's root folder can have a .formatter.exs configuration file, indicating which files should be formatted.
 * mix new sample_project --sup
 * mix new elixir_drip --module ElixirDrip.Umbrella --app elixir_drip_umbrella --umbrella
 * mix archive.install hex phx_new
@@ -91,6 +93,29 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
   * mix xref graph --format dot --sink lib/elixir_drip/storage 
     * --include-siblings option. When passed, this option considers all the umbrella dependencies of the project, so it will show the interdependencies between modules living in different umbrella applications as well.
 
+You can define your own aliases for 'mix' e.g. 'lint'(,p97):
+```
+cat mix.exs
+defmodule ElixirDrip.Umbrella.Mixfile do
+use Mix.Project
+def project do
+[
+# ...
+aliases: aliases()
+]
+end
+defp deps do
+[
+# ...
+]
+end
+defp aliases do
+[
+"lint": ["format", "credo"]
+]
+end
+end
+```
 ### Project
 
 #### umbrella projects
