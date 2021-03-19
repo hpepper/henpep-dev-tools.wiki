@@ -76,8 +76,14 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
 
 * mix compile
 * mix new sample_project --sup
+* mix new elixir_drip --module ElixirDrip.Umbrella --app elixir_drip_umbrella --umbrella
 
 ### Project
+
+* Umbrella projects - allows you to have more than one application under the same Elixir project.
+  * Mix lets you achieve this by placing your individual applications under an apps folder in your umbrella project, while still allowing
+you to run each application separately inside the same project.
+  * mix new elixir_drip --module ElixirDrip.Umbrella --app elixir_drip_umbrella --umbrella
 
 #### Project structure - general
 
@@ -95,6 +101,7 @@ the config/config.exs file, your documentation should be clear about that, becau
 * If you just set the dependency name and version in the mix.exs file (that is to say, {:library, "~> 1.0.1"} ), it will be fetched from hex.pm.
   * If your dependency lives in a private repository, you should add the organization option to its dependency entry in the deps list(,p72).
   * git
+  * only - this dependency is only active in the specified environment(s)
   * override - this version selection will then be the active one even in dependency packages, 
     * e.g. http_client might only need ~> 2.0 og a lib, if there is an override ~> 3.0 for that lib, then the ~> 3.0 will override the ~> 2.0
   * path
