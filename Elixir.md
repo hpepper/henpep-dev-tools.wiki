@@ -65,6 +65,12 @@ To read:
 * observer - allows you to monitor your server and provides you with tons of useful information about the Erlang VM.
   * See: Chapter 11, Keeping an Eye on Your Processes
 
+### Project
+
+#### Project structure
+
+* mix.exs - defines your Mix project and shows, among other things, which applications are started when you run your project.
+
 ### Basic
 
 * Comment lines start with '#'
