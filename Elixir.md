@@ -74,13 +74,32 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
 
 #### mix
 
-* mix compile 
+* mix compile
+* mix new sample_project --sup
 
 ### Project
 
-#### Project structure
+#### Project structure - general
 
 * mix.exs - defines your Mix project and shows, among other things, which applications are started when you run your project.
+* test - All the tests you create should live here.
+  * Every test file on the test folder has to end with _test.exs.
+
+
+* config/config.exs - This configuration file is only considered by the current application running.
+  * If your application is used by another application as a dependency, its configuration file won't be considered. If your application needs to fetch some configuration entries from
+the config/config.exs file, your documentation should be clear about that, because those configurations will need to be explicitly added to the configuration file of the main application.
+
+#### Project dependencies
+
+* If you just set the dependency name and version in the mix.exs file (that is to say, {:library, "~> 1.0.1"} ), it will be fetched from hex.pm.
+  * If your dependency lives in a private repository, you should add the organization option to its dependency entry in the deps list(,p72).
+  * git
+  * override - this version selection will then be the active one even in dependency packages, 
+    * e.g. http_client might only need ~> 2.0 og a lib, if there is an override ~> 3.0 for that lib, then the ~> 3.0 will override the ~> 2.0
+  * path
+  * in_umbrella - if your dependency lives under the same umbrella project, you can use it by setting the in_umbrella option to true.
+  * If you just set the dependency name and version in the mix.exs file (that is to say, {:library, "~> 1.0.1"} ), it will be fetched from hex.pm . If your dependency lives in a private repository, you should add the organization option to its dependency entry in the deps list(,p72).
 
 ### Basic
 
