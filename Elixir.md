@@ -18,10 +18,13 @@ To read:
 ### Vocabulary
 
 * BEAM - Bogdan/Björn’s Erlang Abstract Machine.
- * The Erlang Virtual machine.
- * BEAM is a single OS process.
- * Can contain millions of Erlang processes.
- * BEAM can straddle multiple logical CPUs
+  * The Erlang Virtual machine.
+  * BEAM is a single OS process.
+  * Can contain millions of Erlang processes.
+  * BEAM can straddle multiple logical CPUs.
+  * BEAM runs on a single OS process, and then spawns threads under that process, by default, based on the number of cores available(,p101).
+    * Each thread will run a scheduler that will preemptively manage the CPU time of each process.
+    * The BEAM is a soft real-time system, and this preemptive scheduling promotes fairness and liveness.
 * behaviours - define a set of functions that a module needs to implement, and are thus tied to a module.
 * Protocols - define a set of functions that a data type must implement(,p53).
   * This means that, with protocols, we have data type polymorphism, and we're able to write functions that behave differently depending on the type of their arguments.
@@ -116,6 +119,16 @@ defp aliases do
 end
 end
 ```
+
+* If you need to create a Mix task from scratch, you can define a new module whose name starts with the Mix.Tasks. prefix. This module needs to use the Mix.Task module and define a run/1 function(,p97):
+
+```
+defmodule Mix.Tasks.MyCustomTask do
+use Mix.Task
+def run(_args), do: IO.puts("Hello from custom task")
+end
+```
+
 ### Project
 
 #### umbrella projects
