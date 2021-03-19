@@ -80,6 +80,10 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
 * mix archive.install hex phx_new
   * mix phx.new.ecto elixir_drip --database postgres
     * See: https://hexdocs.pm/phoenix/Mix.Tasks.Phx.New.Ecto.html
+* mix clean
+* mix xref warnings
+* mix xref graph --format dot - generate usage graphs
+  * mix xref graph --format dot --source lib/elixir_drip/storage/storage.ex - identifies, who uses the storage.ex
 
 ### Project
 
