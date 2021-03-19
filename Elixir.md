@@ -172,6 +172,10 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
   * @optional_callbacks to mark one or more functions as optional when adopting a certain behaviour(,p52).
   * @spec - for specifying return types to functions(,p49)
     * `@spec function_name(argument_type) :: return_type`
+  * @target - TODO ?
+    * used for wrapping/mapping generic function calls to a generic .ex
+    * See (,p87)
+      * https://hexdocs.pm/elixir/Kernel.html 
   * @type - define your own types to use in typespecs. Defining a type in a module will export it.
     * `@type country_with_population :: {String.t, integer}`
     * https://hexdocs.pm/elixir/typespecs.html
