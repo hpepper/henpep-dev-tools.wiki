@@ -65,6 +65,17 @@ To read:
 * observer - allows you to monitor your server and provides you with tons of useful information about the Erlang VM.
   * See: Chapter 11, Keeping an Eye on Your Processes
 
+#### iex
+
+See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
+
+* iex -S mix
+* exit: press Ctrl-C twice.
+
+#### mix
+
+* mix compile 
+
 ### Project
 
 #### Project structure
