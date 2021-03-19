@@ -77,6 +77,9 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
 * mix compile
 * mix new sample_project --sup
 * mix new elixir_drip --module ElixirDrip.Umbrella --app elixir_drip_umbrella --umbrella
+* mix archive.install hex phx_new
+  * mix phx.new.ecto elixir_drip --database postgres
+    * See: https://hexdocs.pm/phoenix/Mix.Tasks.Phx.New.Ecto.html
 
 ### Project
 
@@ -91,16 +94,22 @@ you to run each application separately inside the same project.
 * test - All the tests you create should live here.
   * Every test file on the test folder has to end with _test.exs.
 
-
+#### Project structure - ?
 * config/config.exs - This configuration file is only considered by the current application running.
   * If your application is used by another application as a dependency, its configuration file won't be considered. If your application needs to fetch some configuration entries from
 the config/config.exs file, your documentation should be clear about that, because those configurations will need to be explicitly added to the configuration file of the main application.
 
+#### Project structure - umbrella
+
+* apps - the dir under which each app is created (with mix new my_app)
+
 #### Project dependencies
+
+See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
 
 * If you just set the dependency name and version in the mix.exs file (that is to say, {:library, "~> 1.0.1"} ), it will be fetched from hex.pm.
   * If your dependency lives in a private repository, you should add the organization option to its dependency entry in the deps list(,p72).
-  * git
+  * git - {:gettext, git: "https://github.com/elixir-lang/gettext.git", tag: "0.1"}
   * only - this dependency is only active in the specified environment(s)
   * override - this version selection will then be the active one even in dependency packages, 
     * e.g. http_client might only need ~> 2.0 og a lib, if there is an override ~> 3.0 for that lib, then the ~> 3.0 will override the ~> 2.0
