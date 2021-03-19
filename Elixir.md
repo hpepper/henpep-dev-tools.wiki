@@ -83,14 +83,23 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
 
 ### Project
 
+#### umbrella projects
+
 * Umbrella projects - allows you to have more than one application under the same Elixir project.
   * Mix lets you achieve this by placing your individual applications under an apps folder in your umbrella project, while still allowing
 you to run each application separately inside the same project.
   * mix new elixir_drip --module ElixirDrip.Umbrella --app elixir_drip_umbrella --umbrella
 
+* Keep in mind that you should always be able to use every feature of your project without having to pass through the web layer. 
+  * This will only be possible if your web interface is really thin.
+  * A good rule of thumb is to design your project in a way that lets you use every feature from the comfort of an IEx session.
+
+
 #### Project structure - general
 
 * mix.exs - defines your Mix project and shows, among other things, which applications are started when you run your project.
+* mix.lock - stores the specific versions of every dependency our project depends on and should be placed under your version control system along the rest of the code.
+  * created when running `mix deps.get`
 * test - All the tests you create should live here.
   * Every test file on the test folder has to end with _test.exs.
 
