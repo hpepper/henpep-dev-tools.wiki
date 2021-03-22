@@ -66,6 +66,7 @@ To read:
     * e.g. 'h Enum'
   * 'i' - find out more information about a data type.
   * whereami
+  * IEx.Helpers.flush/0 function, which will remove all the messages from the mailbox of the shell process and print them out to the terminal(,p106).
 * hex - packaging thing
 * mix - make/deploy tool
   * mix help
@@ -440,12 +441,48 @@ Elixir macros are something of a black art, but they make it possible to flush o
   * All variables are copied/rebound to the new process.
     * So x in the parent process is independent of the x in the spawned process.
 * IO.puts "I'm running in process #{inspect(self())}"
+* Task - abstraction provided by Elixir(,p110)
+* No looping - to make processes run in a loop you use recursion.
+  * Particularly, we have to use endless-tail recursion, to ensure that no additional memory is consumed as a result of the process calling itself over and over again.
+  * If the last thing a function does is call another function, or itself, the usual stack push doesn't occur and instead a simple jump is
+performed. 
+  * This means that using tail recursion won't consume any additional memory or cause a stack overflow.
 
 ### Message passing
 
 * These messages contain Elixir terms–basically anything you can store in a variable can be sent in a message(,p104).
 * The mailbox of a process is unbounded–however, in practice, it is bounded by the available memory.
 * message passing is asynchronous.
+* If you only want to process a certain kind of messages, you can use pattern-matching on the clauses provided to receive:
+
+```
+iex> send(self(), {:result, 2+2-1})
+{:result, 3}
+iex> receive do
+...>
+{:result, result} -> IO.puts "The result is #{result}"
+...> end
+The result is 3
+:ok
+```
+
+* if a message doesn't match any clause in the receive block, it will stay at the mailbox to be processed at a later stage.
+  * if a process is frequently receiving messages that are never matched on receive blocks, its mailbox will grow indefinitely and this may ultimately cause the BEAM to crash, due to the excessive memory usage.
+    * To avoid it add `_ -> {:error, :unexpected_message}`(,p105)
+
+* recieve will block waiting for messages, if there are no messages in the mailbox.
+  * use `after` to contine after some time has passed(,p106).
+
+```
+iex> receive do
+...> message -> IO.puts "Message is #{message}"
+...> after
+...> 2000 -> IO.puts "Timed out. No message received in 2 seconds."
+...> end
+Timed out. No message received in 2 seconds.
+:ok
+```
+
 
 # Functions
 
