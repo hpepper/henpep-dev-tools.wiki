@@ -60,10 +60,11 @@ To read:
   * Dialyxir lib - https://github.com/jeremyjh/dialyxir
 * ExUnit - unit testing
 * iex - interactive interpreter
-  * 'h' - provide help
-    * e.g. 'h Enum'
   * 'break!' - set breakpoint
     * e.g. 'break! StringHelper.palindrome?/1'
+  * 'h' - provide help
+    * e.g. 'h Enum'
+  * 'i' - find out more information about a data type.
   * whereami
 * hex - packaging thing
 * mix - make/deploy tool
@@ -289,6 +290,7 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
 
 * `|>` - (pipe operator) This operator allows you to chain function calls.
   * This operator takes the term that's at its left, and injects it as the first argument on the function at its right.
+* '->' - same as '|>'
 
 * `size` used when calculation will be constant time. (tuple?)
 * `length` if the operation is linear (list)
@@ -308,7 +310,6 @@ maps.
 
 * MapSet - ?
 
-* 'i' - find out more information about a data type.
 
 * Port - A port is a reference to a resource. The Erlang VM uses it to interact with external resources, such as an operating system process.
   * maybe like a handle?
@@ -431,6 +432,20 @@ A macro takes an internal representation of your source code as input and can cr
 Elixir macros are inspired by LISP and should not be confused with C-style macros. Unlike C/C++ macros, which work with pure text, Elixir macros work on abstract syntax tree (AST) structure, which makes it easier to perform nontrivial manipulations of the input code to obtain alternative output. Of course, Elixir provides helper constructs to simplify this transformation.
 
 Elixir macros are something of a black art, but they make it possible to flush out nontrivial boilerplate at compile time and extend the language with your own DSL-like constructs.
+
+## Process
+
+* spawn(FUNCTION_NAME) - spawns a process that runs that function(,p103)
+  * The caller of the spawn function resumes its work as soon as the process is created.
+  * All variables are copied/rebound to the new process.
+    * So x in the parent process is independent of the x in the spawned process.
+* IO.puts "I'm running in process #{inspect(self())}"
+
+### Message passing
+
+* These messages contain Elixir terms–basically anything you can store in a variable can be sent in a message(,p104).
+* The mailbox of a process is unbounded–however, in practice, it is bounded by the available memory.
+* message passing is asynchronous.
 
 # Functions
 
