@@ -462,6 +462,12 @@ A supervisor is a process whose sole responsibility is to supervise other proces
 
 * https://hexdocs.pm/elixir/Supervisor.html
 
+* By default, a supervisor allows for three restarts in a five-second interval.
+  * If this limit is exceeded, the supervisor will terminate itself, along with all of its children. Having the supervisor terminate itself in these conditions is very important, as it allows the error to propagate in a supervision tree(,p127).
+
+* You can specify child config at the supervisor definition of the configuration can be a map in the child module (`def child_spec(_) do`)
+  * You may not have to define a child_spec/1 function on every occasion. For instance, the Agent and Task modules.
+
 ### Message passing
 
 * These messages contain Elixir terms–basically anything you can store in a variable can be sent in a message(,p104).
