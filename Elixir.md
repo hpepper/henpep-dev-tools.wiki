@@ -460,6 +460,8 @@ performed.
 
 A supervisor is a process whose sole responsibility is to supervise other processes(,p123).
 
+* https://hexdocs.pm/elixir/Supervisor.html
+
 ### Message passing
 
 * These messages contain Elixir terms–basically anything you can store in a variable can be sent in a message(,p104).
