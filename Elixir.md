@@ -448,6 +448,18 @@ Elixir macros are something of a black art, but they make it possible to flush o
 performed. 
   * This means that using tail recursion won't consume any additional memory or cause a stack overflow.
 
+### Detect a process exit
+
+* Link - When two processes are linked, and one exits, the other one will receive an exit signal, which notifies us that a process has crashed(,p118).
+  * One link always contains two processes, and the connection is bidirectional.
+  * One process may be linked to an arbitrary number of other processes, and there's no predefined limit in the system to the number of created links.
+  * By default, unless the exit reason is :normal , when a process receives an exit signal, it's also terminated, along with the linked process.
+    * When a process is trapping exits, it's not terminated upon receiving an exit signal. Instead, this exit signal is delivered, in the form of a message, to the mailbox of that process. That way, a trapping process can receive this message and act on it accordingly(,p120).
+  * This technique is very powerful and may come in handy if, for instance, we want to always ensure that a certain group of related processes are killed as a whole, leaving no dangling processes behind.
+* Monitor - In the event that the monitored process exits, the monitoring process receives a message with the following format: {:DOWN, monitor_reference, :process, from_pid, exit_reason}(,p121)
+
+A supervisor is a process whose sole responsibility is to supervise other processes(,p123).
+
 ### Message passing
 
 * These messages contain Elixir terms–basically anything you can store in a variable can be sent in a message(,p104).
