@@ -29,8 +29,11 @@ To read:
     * You can increase this limit by passing options with the --erl flag when starting elixir or iex , as in: iex --erl "+P 10000000"
       * http://erlang.org/doc/man/erl.html
 * behaviours - define a set of functions that a module needs to implement, and are thus tied to a module.
+* ETC - Erlang Term Storage
+* GenServer - 
 * Protocols - define a set of functions that a data type must implement(,p53).
   * This means that, with protocols, we have data type polymorphism, and we're able to write functions that behave differently depending on the type of their arguments.
+* OTP - Open Telecom Platform. a set of libraries
 
 ## Overview
 
