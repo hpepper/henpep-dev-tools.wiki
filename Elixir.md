@@ -474,7 +474,9 @@ A supervisor is a process whose sole responsibility is to supervise other proces
 
 * If designed properly, supervision trees allow you to minimize the effects of an error on a certain part of your system, allowing the rest to operate as usual.
   * The point of supervision trees is to first try to recover from the error locally, affecting only the truly required processes.
-  * If then this doesn't work, because the process being restarted keeps crashing, the supervisor itself will crash, moving up in the tree, and  elegating the next action to be taken to the supervisor's supervisor.
+  * If then this doesn't work, because the process being restarted keeps crashing, the supervisor itself will crash, moving up in the tree, and delegating the next action to be taken to the supervisor's supervisor.
+* Usually, root supervisors are defined in the application.ex file, which is the starting point of the application.
+  * Note that if you use the --sup flag when creating a new project with Mix, this is automatically done by the generators(,p134).
 
 ### Message passing
 
