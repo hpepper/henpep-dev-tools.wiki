@@ -458,6 +458,7 @@ performed.
   * This technique is very powerful and may come in handy if, for instance, we want to always ensure that a certain group of related processes are killed as a whole, leaving no dangling processes behind.
 * Monitor - In the event that the monitored process exits, the monitoring process receives a message with the following format: {:DOWN, monitor_reference, :process, from_pid, exit_reason}(,p121)
 
+#### Supervisors
 A supervisor is a process whose sole responsibility is to supervise other processes(,p123).
 
 * https://hexdocs.pm/elixir/Supervisor.html
@@ -467,6 +468,13 @@ A supervisor is a process whose sole responsibility is to supervise other proces
 
 * You can specify child config at the supervisor definition of the configuration can be a map in the child module (`def child_spec(_) do`)
   * You may not have to define a child_spec/1 function on every occasion. For instance, the Agent and Task modules.
+
+#### Supervision trees
+(,p133)
+
+* If designed properly, supervision trees allow you to minimize the effects of an error on a certain part of your system, allowing the rest to operate as usual.
+  * The point of supervision trees is to first try to recover from the error locally, affecting only the truly required processes.
+  * If then this doesn't work, because the process being restarted keeps crashing, the supervisor itself will crash, moving up in the tree, and  elegating the next action to be taken to the supervisor's supervisor.
 
 ### Message passing
 
