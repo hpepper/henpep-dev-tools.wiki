@@ -63,6 +63,8 @@ To read:
   * Dialyxir lib - https://github.com/jeremyjh/dialyxir
 * ExUnit - unit testing
 * iex - interactive interpreter
+  * 'b' - describe callbacks?
+    * b Module.callback/arity
   * 'break!' - set breakpoint
     * e.g. 'break! StringHelper.palindrome?/1'
   * 'h' - provide help
