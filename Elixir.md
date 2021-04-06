@@ -105,6 +105,7 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
     * mix xref graph --format dot --source lib/elixir_drip/storage/storage.ex - get all the files that are referenced by the lib/elixir_drip/storage/storage.ex file.
   * mix xref graph --format dot --sink lib/elixir_drip/storage 
     * --include-siblings option. When passed, this option considers all the umbrella dependencies of the project, so it will show the interdependencies between modules living in different umbrella applications as well.
+* 'mix help compile.app' to learn about applications.
 
 You can define your own aliases for 'mix' e.g. 'lint'(,p97):
 ```
