@@ -245,16 +245,20 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
   * If you want to add a byte sequence from a number larger then 255 then you can specify the bit length to use.
     * e.g. << 256::16 >> becomes  << 1, 0 >>
 
-* [] - list
+* [] - list - see: https://hexdocs.pm/elixir/List.html
   * Values can be of any type, and can be mixed.
     * e.g. [1, 2, true, 3]
   * '++/2' and '--/2' are used for concatenated or subtracted of lists.
   * head of the list 'hd/1' is the first element.
+    * Does not change the list.
   * tail of the list 'tl/1' is the remainder.
+    * Does not change the list.
   * Getting head or tail of an empty list throws an error.
   * Lists are stored in memory as linked lists, meaning that each element in a list holds its value and points to the following element until the end of the list is reached. 
     * This means accessing the length of a list is a linear operation: we need to traverse the whole list in order to figure out its size.
   * 'in' operator check for the presense: 1 in [0, 1, 1, 2, 3, 5] : true
+  * or `if Enum.member?(["sip","sips"], sip_uri_tag) do`
+  * `length/1` returns number of elements
 * {} - tuple
   * used to store multiple items in a single variable
   * Every operation on a tuple returns a new tuple, it never changes the given one.
