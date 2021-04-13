@@ -248,6 +248,7 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
 * [] - list - see: https://hexdocs.pm/elixir/List.html
   * Values can be of any type, and can be mixed.
     * e.g. [1, 2, true, 3]
+  * Get ':c' from list: `Enum.at([:a, :b, :c, :d], 2)`
   * '++/2' and '--/2' are used for concatenated or subtracted of lists.
   * head of the list 'hd/1' is the first element.
     * Does not change the list.
