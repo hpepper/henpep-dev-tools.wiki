@@ -808,6 +808,15 @@ defprotocol Size do
 end
 ```
 
-# Unit testing
+# Testing
+
+* Run specific test module: `MIX_ENV=dev mix test test/my_module.exs`
+* Run a spefici test within a module `MIX_ENV=dev mix test test/my_module.exs:14`
+  * With '14' being the line the test starts on.
+
+
+## Unit testing
 
 See: Chapter 9 , Finding Zen Through Testing
+
+## Integration testing
