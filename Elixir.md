@@ -836,6 +836,8 @@ end
 
 See: Chapter 9 , Finding Zen Through Testing
 
+* https://medium.com/blackode/elixir-testing-running-only-specific-tests-746cfc24d904
+
 ## Integration testing
 
 # Libraries
