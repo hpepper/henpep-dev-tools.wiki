@@ -566,6 +566,23 @@ end
 * defguard - construct, which allows us to define clauses that can be reused.
   * e.g. `defguard is_string(term) when is_bitstring(term)`
 
+### All functions are, by design, expected to return values
+
+### Function overload
+
+```
+  # If compare_test() is not called with two identical values, then this function instance will not be used.
+  def compare_test(alpa, alpa) do
+    IO.puts("DDD compare_test() with vars")
+  end
+
+  def compare_test(_, _) do
+    IO.puts("DDD compare_test() no care")
+  end
+```
+
+
+
 ### recursion
 
 * The Erlang runtime employs tail-call optimization whenever it can, which means that a recursive call won't generate a new stack push.
@@ -820,3 +837,10 @@ end
 See: Chapter 9 , Finding Zen Through Testing
 
 ## Integration testing
+
+# Libraries
+
+## Logging
+
+* https://christopherjmcclellan.wordpress.com/2018/06/02/how-to-change-elixir-log-levels-for-a-running-application/
+* https://timber.io/blog/the-ultimate-guide-to-logging-in-elixir/
