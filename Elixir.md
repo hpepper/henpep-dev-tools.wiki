@@ -566,7 +566,7 @@ end
   * To use a guard clause on a function, we use the when clause after the list of arguments.
     * e.g. `def palindrome?(term) when is_bitstring(term) do`
     * `def palindrome?(_term), do: {:error, :unsupported_type}` (must come after the 'when' claused function definition.
-  * See also: https:/​/hexdocs.pm/elixir/​guards.html
+  * See also: https://hexdocs.pm/elixir/guards.html
 * defguard - construct, which allows us to define clauses that can be reused.
   * e.g. `defguard is_string(term) when is_bitstring(term)`
 
