@@ -527,9 +527,9 @@ Timed out. No message received in 2 seconds.
 
 # Functions
 
-* functions in Elixir are a type as well–in fact, they are a first-class citizen, as they can be assigned to a variable and passed as
+* functions in Elixir are a type as well; in fact, they are a first-class citizen, as they can be assigned to a variable and passed as
 arguments to other functions(,27)
-* There is no return keyword in Elixir–the return value of a function is the value returned by its last expression.
+* There is no return keyword in Elixir, the return value of a function is the value returned by its last expression.
 * Functions must be created inside modules
 * Function names, like variable names, start with a lowercase letter,
   * if they contain more than one word, they are separated by underscore(s).
@@ -538,10 +538,14 @@ arguments to other functions(,27)
       * function names ending in ! denote that the function may raise an error,
       * function names ending in ? indicate that that function either returns true or false.
   * Note that unlike anonymous functions, we don't need to put a dot between the function name and the parenthesis when calling named functions. This is deliberate and serves to explicitly differentiate calls to anonymous and named functions(,p31).
-* Named functions in Elixir are identified by: their module name, the function's own name, and their arity.
-  *  The arity of a function is the number of arguments it receives.
-    * e.g. Helpers.StringHelper.palindrome?/1 takes on argument.
-    * This concept is important because functions with the same name but different arities are, in effect, two different functions.
+* A version of a function is referred to in Elixir as a "function clause". A single function can have multiple clauses.
+* Named functions in Elixir are identified by: 
+  * their module name, 
+  * the function's own name, 
+  * their arity.
+    *  The arity of a function is the number of arguments it receives.
+      * e.g. Helpers.StringHelper.palindrome?/1 takes on argument.
+      * This concept is important because functions with the same name but different arities are, in effect, two different functions.
 * The common pattern in Elixir is to have lower-arity functions being implemented as calls to functions of the same name but with a higher arity(,p32).
 * `def` defines a public function.
 * `defp` defines a private function.
@@ -562,7 +566,7 @@ end
   * To use a guard clause on a function, we use the when clause after the list of arguments.
     * e.g. `def palindrome?(term) when is_bitstring(term) do`
     * `def palindrome?(_term), do: {:error, :unsupported_type}` (must come after the 'when' claused function definition.
-  * See also: https:/​ / ​ hexdocs.​ pm/​ elixir/​ guards.​ html
+  * See also: https:/​/hexdocs.pm/elixir/​guards.html
 * defguard - construct, which allows us to define clauses that can be reused.
   * e.g. `defguard is_string(term) when is_bitstring(term)`
 
