@@ -11,6 +11,9 @@
 * http://www.elixircards.co.uk/
   * https://github.com/cleverbunny/elixir-flashcards
 
+* Blogs around the net
+  * https://medium.com/flatiron-labs/perfect-match-pattern-matching-in-elixir-9d49ced20b07
+
 To read:
 
 * https://elixir-lang.org/getting-started/typespecs-and-behaviours.html
