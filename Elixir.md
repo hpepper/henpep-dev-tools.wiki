@@ -4,6 +4,7 @@
 
 ### References
 
+* Cheat sheet: https://devhints.io/elixir
 * https://livebook.manning.com/book/elixir-in-action/chapter-1/
 * https://serokell.io/blog/learn-elixir
 * https://elixir-lang.org/learning.html
