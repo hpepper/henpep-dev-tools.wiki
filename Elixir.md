@@ -679,6 +679,9 @@ of pattern matching, multi-clause functions, and guard clauses.
 
 #### if
 
+If you are using 'if' in your code, you are possibly doing something wrong.
+Check that you are using function clauses and pattern matching, where appropriate.
+
 ```
 if <expression> do
 # expression was truthy
