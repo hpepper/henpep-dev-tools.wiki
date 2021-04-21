@@ -849,9 +849,92 @@ See: Chapter 9 , Finding Zen Through Testing
 
 ## Integration testing
 
+
 # Libraries
 
 ## Logging
 
 * https://christopherjmcclellan.wordpress.com/2018/06/02/how-to-change-elixir-log-levels-for-a-running-application/
 * https://timber.io/blog/the-ultimate-guide-to-logging-in-elixir/
+
+## GenServer
+
+### Introduction of GenServer
+
+#### GenServer References
+
+* https://hexdocs.pm/elixir/GenServer.html
+* https://elixir-lang.org/getting-started/mix-otp/genserver.html
+* https://blog.appsignal.com/2018/06/12/elixir-alchemy-deconstructing-genservers.html
+
+#### GenServer vocabulary
+
+
+* Client - The application part that calls the GenServer implementation.
+* Server - The server that is derived from the GenServer
+
+TODO - does a call to 'handle_call/3' instantiate a process that dies when it has replied?
+
+#### GenServer overview
+
+* The whole GenServer instantiation is a single process.
+* Both the client part and the server part resides in the same module and process.
+* The 'State' that is being handed around is due to elixir not having 'global' variables.
+* when the processing would be long running, we can use 'handle_continue/2' to do the further processing.
+* by default handle_call/3 are only allowed to run for max 5 sec. (the max time can be changed)
+* the 'state' can be any type of variable 'map, list, etc'
+
+### GenServer Callback functions
+
+For both cast and call
+
+* Requests are often specified as tuples, in order to provide more than one "argument" in that first argument slot.
+* It is common to specify the action being requested as the first element of a tuple, and arguments for that action in the remaining elements.
+
+See: https://hexdocs.pm/elixir/GenServer.html
+
+* init/1
+  * Called from GenServer.start_link/3 (start_link/3 blocks, until init/1 is done)
+  * Parameters
+    * init_arg - second argument given to start_link/3
+* handle_cast/2 - asynchronous
+  * Parameters
+    * request -
+    * state - current state 
+  * Returns: {:noreply, new_state}. 
+    * :noreply - indicates that the server should not send a reply back to the client(since this is an asynchronous call).
+      * {:stop, reason, new_state} stops the loop and terminate/2 is called with the reason reason and state new_state.
+        * The process exits with reason reason.
+    * new_state - is the new server state. (TODO is this held by the core GenServer process?)
+* handle_call/3 - synchronous; Caller will block until a reply has been delivered.
+  * Parameters
+    * request -
+    * _from - the process from which the request is received
+    * state - current state 
+  * Returns: {:reply, reply, new_state}. 
+    * :reply - indicates that the server should send a reply back to the client.
+      * Returning {:noreply, new_state} does not send a response to the caller and continues the loop with new state new_state. The response must be sent with reply/2.
+      * {:stop, reason, reply, new_state} stops the loop and terminate/2 is called with reason reason and state new_state.
+        * Then the reply is sent as the response to call and the process exits with reason reason.
+    * reply - is what will be sent to the client
+    * new_state - is the new server state. (TODO is this held by the core GenServer process?)
+    * [timeout] - optional; TODO
+    * [{:continue continue}] - handle_continue/2 is invoked immediately after with 'continue' as the first parm value.
+* handle_continue/2 - It is useful for performing work after initialization or for splitting the work in a callback in multiple steps, updating the process state along the way.
+  * Parameters
+    * continue - 
+    * state
+  * Returns - Same as handle_cast/2.
+* handle_info/2 - handle all other messages
+* terminate/2 - Invoked when the server is about to exit. It should do any cleanup required.
+
+### GenServer client operations
+
+* start_link/1 - starts a new GenServer instance, passing a list of options.
+  * 'routes' to 'init/1' in the GenServer callback implementation.
+  * Parameters
+    * The module where the server callbacks are implemented.
+    * The initialization arguments.
+    * A list of options which can be used to specify things like the name of the server.
+* call/2 - 
+  * 'routes' to handle_call/3 in the GenServer implementation.
