@@ -877,6 +877,16 @@ TODO - does a call to 'handle_call/3' instantiate a process that dies when it ha
 
 #### GenServer overview
 
+* A GenServer is implemented in two parts: 
+  * the client API
+  * the server callbacks
+
+You can either combine both parts into a single module or you can separate them into a client module and a server module.
+
+* The client is any process that invokes the client function.
+* The server is always the process identifier or process name that we will explicitly pass as argument to the client API. 
+
+
 * The whole GenServer instantiation is a single process.
 * Both the client part and the server part resides in the same module and process.
 * The 'State' that is being handed around is due to elixir not having 'global' variables.
