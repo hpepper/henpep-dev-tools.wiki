@@ -288,10 +288,7 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
   * insert a new key
     * use the put function from the Map module: Map.put(map, :gender, "irrelevant")
 * Structs - are an abstraction built on top of maps.
-  * We define a struct inside a module, with the defstruct construct. The struct's name is the name of the module it's being defined in (which means you can only define one struct per module)(,p55).
-  * you can't, out of the box, iterate on a struct, as it doesn't implement the Enumerable protocol(,p57).
-  * if you don't provide a default value when defining the fields of a struct, 'nil' will be assumed as its default value.
-  * you can enforce that certain fields are required when creating your struct. You do that with the @enforce_keys module attribute.
+  * See the 'Structs' sub-section further down.
 
 
 
@@ -423,17 +420,20 @@ iex> "Hello " <> name
 * https://elixir-lang.org/getting-started/structs.html
 
 
-* Structs are Maps with wrappings for access and 
+* Structs are, underneath, bare maps with a fixed set of fields.
   * you can't add or remove keys from the map
   * you define a default value for each key
+  * none of the protocols implemented for maps are available for structs.
 * A struct is defined in it's own module,
   * each module can only have one struct
   * the struct is accessed via the module name
 * you can't, out of the box, iterate on a struct, as it doesn't implement the Enumerable protocol(,p57).
 * if you don't provide a default value when defining the fields of a struct, nil will be assumed as its default value(,p57).
+  * You can define a structure combining both fields with explicit default values, and implicit nil values. In this case you must first specify the fields which implicitly default to nil:.
 * you can enforce that certain fields are required when creating your struct(,p57).
   * You do that with the '@enforce_keys' module attribute, before the 'defstruct'.
   * If field is not provided, when creating the struct, an 'ArgumentError' will be raised(,p57)
+* Structs alongside protocols provide one of the most important features for Elixir developers: data polymorphism.
 
 ```text
 defmodule User do
@@ -446,6 +446,22 @@ end
 
 * The name of the struct is 'User'
 * You access 'name' as: 'User.name'
+
+Examples
+
+```text
+iex(1)> defmodule User do
+...(1)>   defstruct name: "", age: 0
+...(1)> end
+{:module, User,
+ <<70, 79, 82, 49, 0, 0, 6, 164, 66, 69, 65, 77, 65, 116, 85, 56, 0, 0, 0, 181,
+   0, 0, 0, 18, 11, 69, 108, 105, 120, 105, 114, 46, 85, 115, 101, 114, 8, 95,
+   95, 105, 110, 102, 111, 95, 95, 10, 97, ...>>, %User{age: 0, name: ""}}
+iex(2)> usera =  %User{name: "baby"}
+%User{age: 0, name: "baby"}
+iex(3)> userb = %{usera | name: "tut", age: 42}
+%User{age: 42, name: "tut"}
+``` 
 
 
 
