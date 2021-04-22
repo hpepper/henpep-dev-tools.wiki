@@ -418,6 +418,38 @@ iex> "Hello " <> name
 "Hello Sean"
 ```
 
+### Structs
+
+* https://elixir-lang.org/getting-started/structs.html
+
+
+* Structs are Maps with wrappings for access and 
+  * you can't add or remove keys from the map
+  * you define a default value for each key
+* A struct is defined in it's own module,
+  * each module can only have one struct
+  * the struct is accessed via the module name
+* you can't, out of the box, iterate on a struct, as it doesn't implement the Enumerable protocol(,p57).
+* if you don't provide a default value when defining the fields of a struct, nil will be assumed as its default value(,p57).
+* you can enforce that certain fields are required when creating your struct(,p57).
+  * You do that with the '@enforce_keys' module attribute, before the 'defstruct'.
+  * If field is not provided, when creating the struct, an 'ArgumentError' will be raised(,p57)
+
+```text
+defmodule User do
+  @enforce_keys :name
+
+  defstruct name: "",
+            age: 0
+end
+```
+
+* The name of the struct is 'User'
+* You access 'name' as: 'User.name'
+
+
+
+
 ###  pipeline operator |>
 
 The pipeline operator |> takes the result of the previous expression and feeds it to the next one as the first argument. 
@@ -573,6 +605,7 @@ end
   * See also: https://hexdocs.pm/elixir/guards.html
 * defguard - construct, which allows us to define clauses that can be reused.
   * e.g. `defguard is_string(term) when is_bitstring(term)`
+* File.stat! , which works similarly to File.stat , but, instead of returning a {:ok, result} tuple, it returns the result itself.
 
 ### All functions are, by design, expected to return values
 
