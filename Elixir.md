@@ -249,6 +249,7 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
 * binary - a group of consecutive bytes, << >> containing a comma separated list of bytes.
   * If you want to add a byte sequence from a number larger then 255 then you can specify the bit length to use.
     * e.g. << 256::16 >> becomes  << 1, 0 >>
+  * '<>' concatenate binaries.
 
 * [] - list - see: https://hexdocs.pm/elixir/List.html
   * Values can be of any type, and can be mixed.
