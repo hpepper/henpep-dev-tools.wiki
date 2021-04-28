@@ -66,6 +66,7 @@ To read:
 * Dialyzer - Performs static analysis of the compiled .beam code(,p50)
   * Dialyxir lib - https://github.com/jeremyjh/dialyxir
   * The error 'Function xxxx/X has no local return.' usually just means there is an error, reported, further down the list that has to be fixed.
+  * ':0:unknown_type\nUnknown type: XXX.some_type/0.' - Did you do an Alias for XXX ?
 * ExUnit - unit testing
 * iex - interactive interpreter
   * 'b' - describe callbacks?
