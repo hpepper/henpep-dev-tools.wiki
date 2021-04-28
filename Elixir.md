@@ -67,6 +67,9 @@ To read:
   * Dialyxir lib - https://github.com/jeremyjh/dialyxir
   * The error 'Function xxxx/X has no local return.' usually just means there is an error, reported, further down the list that has to be fixed.
   * ':0:unknown_type\nUnknown type: XXX.some_type/0.' - Did you do an Alias for XXX ?
+  * ':invalid_contract\The @spec for the function does not match the success typing of the function.' - is some default data out of range of the type def.
+    * E.g. your default is 0, but the type is defined as 1..8.
+    * add '| {0,0,0} to the spec.
 * ExUnit - unit testing
 * iex - interactive interpreter
   * 'b' - describe callbacks?
