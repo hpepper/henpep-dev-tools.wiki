@@ -296,6 +296,10 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
     * %{map | age: 2} (if the key is an atom)
   * insert a new key
     * use the put function from the Map module: Map.put(map, :gender, "irrelevant")
+  * has key
+    * `Map.has_key(dictionaryOfMessage, :via)`
+  * guard has key
+    * `def via_response(dictionaryOfMessage, current_message) when :erlang.is_map_key(:via, dictionaryOfMessage) do`
 * Structs - are an abstraction built on top of maps.
   * See the 'Structs' sub-section further down.
 
