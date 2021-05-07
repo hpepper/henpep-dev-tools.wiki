@@ -316,6 +316,7 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
 
 * `|>` - (pipe operator) This operator allows you to chain function calls.
   * This operator takes the term that's at its left, and injects it as the first argument on the function at its right.
+  * i.e. the output, of the statement before the `|>`, becomes the first parameter in the function after the `|>`.
 * '->' - same as '|>'
 
 * `size` used when calculation will be constant time. (tuple?)
