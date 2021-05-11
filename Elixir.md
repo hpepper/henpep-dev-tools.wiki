@@ -504,8 +504,10 @@ process_xml(Model, Xml) ->
 
 ### Macro
 
-A macro is Elixir code that runs at compile time.
-A macro takes an internal representation of your source code as input and can create alternative output.
+* A macro is Elixir code that runs at compile time.
+  * macros are expanded before compile time.
+  * evaluating the macro code and then replacing the call to the macro by the outcome of evaluating the macro[p222]
+* A macro takes an internal representation of your source code as input and can create alternative output.
 
 Elixir macros are inspired by LISP and should not be confused with C-style macros. Unlike C/C++ macros, which work with pure text, Elixir macros work on abstract syntax tree (AST) structure, which makes it easier to perform nontrivial manipulations of the input code to obtain alternative output. Of course, Elixir provides helper constructs to simplify this transformation.
 
