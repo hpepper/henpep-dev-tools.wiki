@@ -97,6 +97,8 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
 #### mix
 
 * mix compile
+* mix docs - generate html and epub documentation.
+  * See: https://hexdocs.pm/ex_doc/Mix.Tasks.Docs.html
 * mix release - generate release files.
   * It will explain how to run the application
     * e.g. _build/dev/rel/my_server/bin/my_server start
