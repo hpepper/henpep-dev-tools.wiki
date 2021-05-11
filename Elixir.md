@@ -513,6 +513,12 @@ Elixir macros are inspired by LISP and should not be confused with C-style macro
 
 Elixir macros are something of a black art, but they make it possible to flush out nontrivial boilerplate at compile time and extend the language with your own DSL-like constructs.
 
+#### Abstract Syntax Trees(AST) - Quoted Expressions
+[,p218]
+
+* literals - has the same value before and after after quoting them.
+
+
 ## Process
 
 * spawn(FUNCTION_NAME) - spawns a process that runs that function(,p103)
