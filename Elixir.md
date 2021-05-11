@@ -508,6 +508,7 @@ process_xml(Model, Xml) ->
   * macros are expanded before compile time.
   * evaluating the macro code and then replacing the call to the macro by the outcome of evaluating the macro[p222]
 * A macro takes an internal representation of your source code as input and can create alternative output.
+* The tree form of the quoted expressions is created by nesting three-element tuples[,p219]
 
 Elixir macros are inspired by LISP and should not be confused with C-style macros. Unlike C/C++ macros, which work with pure text, Elixir macros work on abstract syntax tree (AST) structure, which makes it easier to perform nontrivial manipulations of the input code to obtain alternative output. Of course, Elixir provides helper constructs to simplify this transformation.
 
