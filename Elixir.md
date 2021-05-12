@@ -781,9 +781,20 @@ end
 
 #### cond
 
-* cond can be seen as a multi-way if statement, where the first truthy condition will run its
-associated code.
-* seems like a 'switch' statement.
+* cond can be seen as a multi-way if statement, where the first truthy condition will run its associated code.
+* Different from 'switch' in the sense that switch can only have cases on one type, like integer or tupple
+  * cond can have completey different types or unrelated comparisons.
+* You have to be very diligent with the order of the entries.
+
+e.g. (figuring out if the planet is habitable
+```
+cond do
+  planet == "earth" -> :livable
+  vehicle == "spaceship" -> :livable
+  goldilocks_place() -> :livable
+  true -> :uninteresting
+end
+```
 
 ```
 x = 5
