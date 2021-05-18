@@ -1036,3 +1036,17 @@ See: https://hexdocs.pm/elixir/GenServer.html
     * A list of options which can be used to specify things like the name of the server.
 * call/2 - 
   * 'routes' to handle_call/3 in the GenServer implementation.
+
+# Trobuleshooting
+
+## Protobuf
+
+#### Remove pretty print
+
+1. Go to: deps/YOUR_protos/lib/inspectable.ex
+2. remove the whole `defimpl` block
+3. remove the _build/dev/lib/YOUR_protos directory
+
+re-run the test(s)
+
+
