@@ -1059,6 +1059,10 @@ See: https://hexdocs.pm/elixir/GenServer.html
 * call/2 - 
   * 'routes' to handle_call/3 in the GenServer implementation.
 
+#### PID vs name reference
+
+See [Bal15,p174]
+
 # Trobuleshooting
 
 ## Protobuf
