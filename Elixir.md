@@ -1005,6 +1005,10 @@ See: https://hexdocs.pm/elixir/GenServer.html
   * Called from GenServer.start_link/3 (start_link/3 blocks, until init/1 is done)
   * Parameters
     * init_arg - second argument given to start_link/3
+  * Return:
+    * `{:ok, state}`
+      * Where 'state' is the data you want to transfer between the server functions.
+      * 'state' can by any? type.
 * handle_cast/2 - asynchronous
   * Parameters
     * request -
