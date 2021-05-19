@@ -4,6 +4,7 @@
 
 ### References
 
+* Cal15 - Learning Elixir, Kenny Ballou
 * Cheat sheet: https://devhints.io/elixir
 * https://livebook.manning.com/book/elixir-in-action/chapter-1/
 * https://serokell.io/blog/learn-elixir
@@ -1009,16 +1010,20 @@ See: https://hexdocs.pm/elixir/GenServer.html
     * `{:ok, state}`
       * Where 'state' is the data you want to transfer between the server functions.
       * 'state' can by any? type.
+    * if the first tuple isn't ':ok' then the process will not be started.
 * handle_cast/2 - asynchronous
+  * Called from the Genserver.cast/?
+  * The OTP framework takes care of the internal main loop for each process, dispatching messages to the function[Bal15,p171].
   * Parameters
-    * request -
-    * state - current state 
+    * request -Typically, an atom specifying the message type or action the server should perform[Bal15,p171].
+    * state - current state(the internal data.
   * Returns: {:noreply, new_state}. 
     * :noreply - indicates that the server should not send a reply back to the client(since this is an asynchronous call).
       * {:stop, reason, new_state} stops the loop and terminate/2 is called with the reason reason and state new_state.
         * The process exits with reason reason.
     * new_state - is the new server state. (TODO is this held by the core GenServer process?)
 * handle_call/3 - synchronous; Caller will block until a reply has been delivered.
+  * The OTP framework takes care of the internal main loop for each process, dispatching messages to the function[Bal15,p171].
   * Parameters
     * request -
     * _from - the process from which the request is received
