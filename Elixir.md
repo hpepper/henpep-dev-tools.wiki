@@ -1022,6 +1022,7 @@ See: https://hexdocs.pm/elixir/GenServer.html
       * {:stop, reason, new_state} stops the loop and terminate/2 is called with the reason reason and state new_state.
         * The process exits with reason reason.
     * new_state - is the new server state. (TODO is this held by the core GenServer process?)
+    * The return date is consumed by the OTP framework[Bal15,p171].
 * handle_call/3 - synchronous; Caller will block until a reply has been delivered.
   * The OTP framework takes care of the internal main loop for each process, dispatching messages to the function[Bal15,p171].
   * Parameters
@@ -1053,6 +1054,8 @@ See: https://hexdocs.pm/elixir/GenServer.html
     * The module where the server callbacks are implemented.
     * The initialization arguments.
     * A list of options which can be used to specify things like the name of the server.
+  * returns
+    * {:ok, pid}[Bal15,p172]
 * call/2 - 
   * 'routes' to handle_call/3 in the GenServer implementation.
 
