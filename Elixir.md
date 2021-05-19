@@ -154,6 +154,16 @@ def run(_args), do: IO.puts("Hello from custom task")
 end
 ```
 
+
+#### Various commands/ops
+
+* :application.which_applications
+  * is defined as {Application, Description, Vsn} , where 
+    * Application is the name of the application,
+    * Description is either the application name in string form or an explanatory text of the application,
+    * Vsn is the loaded version of the application
+* Process.list
+
 ### Project
 
 #### umbrella projects
