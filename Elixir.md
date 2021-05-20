@@ -4,7 +4,8 @@
 
 ### References
 
-* Cal15 - Learning Elixir, Kenny Ballou
+* Bal15 - Learning Elixir; Kenny Ballou
+* Cai18 - Mastering Elixir; André Albuquerque, Daniel Caixinha
 * Cheat sheet: https://devhints.io/elixir
 * https://livebook.manning.com/book/elixir-in-action/chapter-1/
 * https://serokell.io/blog/learn-elixir
@@ -210,6 +211,21 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
   * in_umbrella - if your dependency lives under the same umbrella project, you can use it by setting the in_umbrella option to true.
   * If you just set the dependency name and version in the mix.exs file (that is to say, {:library, "~> 1.0.1"} ), it will be fetched from hex.pm . If your dependency lives in a private repository, you should add the organization option to its dependency entry in the deps list(,p72).
 
+### mix.exs
+
+This is actually an elixir script in itself.
+
+There are a number of recogniced functions
+
+* project - 
+* application - Configuration for the OTP application[Bal15,64]
+* deps - modules this app is dependent upon
+* app_mod - 
+
+#### mix.exs deps
+
+TODO git branches, min versions etc.
+
 ### Basic
 
 * Comment lines start with '#'
@@ -408,7 +424,7 @@ functions) available in the IEx session
   * `iex> c("examples/string_helper.ex")`
 
 
-#### no while
+#### no 'while'
 
 * Elixir doesn't have 'while' or 'do ... while' constructs.
   * The way to iterate in Elixir is by using recursion, through functions that call themselves.
@@ -521,14 +537,14 @@ process_xml(Model, Xml) ->
   * macros are expanded before compile time.
   * evaluating the macro code and then replacing the call to the macro by the outcome of evaluating the macro[p222]
 * A macro takes an internal representation of your source code as input and can create alternative output.
-* The tree form of the quoted expressions is created by nesting three-element tuples[,p219]
+* The tree form of the quoted expressions is created by nesting three-element tuples[Cai18,p219]
 
 Elixir macros are inspired by LISP and should not be confused with C-style macros. Unlike C/C++ macros, which work with pure text, Elixir macros work on abstract syntax tree (AST) structure, which makes it easier to perform nontrivial manipulations of the input code to obtain alternative output. Of course, Elixir provides helper constructs to simplify this transformation.
 
 Elixir macros are something of a black art, but they make it possible to flush out nontrivial boilerplate at compile time and extend the language with your own DSL-like constructs.
 
 #### Abstract Syntax Trees(AST) - Quoted Expressions
-[,p218]
+[Cai18,p218]
 
 * literals - has the same value before and after after quoting them.
 
