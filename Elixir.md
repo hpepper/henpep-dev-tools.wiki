@@ -215,7 +215,9 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
 
 This is actually an elixir script in itself.
 
-There are a number of recogniced functions
+Shows which applications are started when you run your project[Cai18,p67]
+
+There are a number of recognized functions
 
 * project - 
 * application - Configuration for the OTP application[Bal15,64]
