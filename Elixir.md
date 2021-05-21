@@ -213,14 +213,18 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
 
 ### mix.exs
 
+TODO Describe this whole 
+
 This is actually an elixir script in itself.
 
 Shows which applications are started when you run your project[Cai18,p67]
 
 There are a number of recognized functions
 
-* project - 
-* application - Configuration for the OTP application[Bal15,64]
+* project - Defines the current project, name, version, Elixir/Erlang requirements etc.
+* application - specify which applications are started when you run your project[Cai18,p67]. Configuration for the OTP application[Bal15,64]
+  * The return value of the application/0 callback in a Mix.Project is used to build the actual OTP-application manifest.
+  * :mod is required if you want an “active” application that has its own supervision tree. It actually tells the runtime how to start and stop the application.(https://elixirforum.com/t/why-do-we-use-application-function-in-mix-exs/23834)
 * deps - modules this app is dependent upon
 * app_mod - 
 
