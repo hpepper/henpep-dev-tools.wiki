@@ -1089,6 +1089,11 @@ See [Bal15,p174]
 
 ## Protobuf
 
+1. make install-proto
+2. mix deps.update --all
+3. mix deps.get
+4. mix deps.compile
+
 #### Remove pretty print
 
 1. Go to: deps/YOUR_protos/lib/inspectable.ex
