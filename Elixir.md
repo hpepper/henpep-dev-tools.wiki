@@ -677,6 +677,7 @@ end
     * e.g. `def palindrome?(term) when is_bitstring(term) do`
     * `def palindrome?(_term), do: {:error, :unsupported_type}` (must come after the 'when' claused function definition.
   * See also: https://hexdocs.pm/elixir/guards.html
+  * and: (Elixir Guards)[https://kapeli.com/cheat_sheets/Elixir_Guards.docset/Contents/Resources/Documents/index]
 * defguard - construct, which allows us to define clauses that can be reused.
   * e.g. `defguard is_string(term) when is_bitstring(term)`
 * File.stat! , which works similarly to File.stat , but, instead of returning a {:ok, result} tuple, it returns the result itself.
