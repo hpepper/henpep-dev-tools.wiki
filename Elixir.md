@@ -579,16 +579,31 @@ performed.
   * This technique is very powerful and may come in handy if, for instance, we want to always ensure that a certain group of related processes are killed as a whole, leaving no dangling processes behind.
 * Monitor - In the event that the monitored process exits, the monitoring process receives a message with the following format: {:DOWN, monitor_reference, :process, from_pid, exit_reason}(,p121)
 
-#### Supervisors
-A supervisor is a process whose sole responsibility is to supervise other processes(,p123).
+### Supervisors
+A supervisor is a process whose sole responsibility is to supervise other processes[Cai18,p123].
 
 * https://hexdocs.pm/elixir/Supervisor.html
 
+After having its process created, a supervisor will
+* configure itself to trap exit signals[Cai18,p123].
+* Then, create  links between itself and each one of its children[Cai18,p123].
+  * With this in place, if a child crashes, the supervisor will receive an exit signal, allowing it to react to this event, according to the
+configuration that was provided when it started[Cai18,p123].
+  * Supervisors use links rather than monitors because the bidirectional communication means that if a supervisor crashes, all of its
+children will also be immediately terminated, which is useful to avoid dangling processes in a system[Cai18,p123].
+
 * By default, a supervisor allows for three restarts in a five-second interval.
-  * If this limit is exceeded, the supervisor will terminate itself, along with all of its children. Having the supervisor terminate itself in these conditions is very important, as it allows the error to propagate in a supervision tree(,p127).
+  * If this limit is exceeded, the supervisor will terminate itself, along with all of its children. Having the supervisor terminate itself in these conditions is very important, as it allows the error to propagate in a supervision tree(Cai18,p127).
 
 * You can specify child config at the supervisor definition of the configuration can be a map in the child module (`def child_spec(_) do`)
   * You may not have to define a child_spec/1 function on every occasion. For instance, the Agent and Task modules.
+
+#### Supervisor integration
+
+* To plug a module into the supervisor's behaviour, we only need to implement one callback: init/1(Cai18,p124) implemented in the child.
+  * This callback will provide the specification of the processes that are started by this supervisor, along with some configuration. To interact with supervisors, we use the Supervisor module provided by Elixir.
+
+* to implement 'supervisor' functions in a child add `use Supervisor` to the child code.
 
 #### Supervision trees
 (,p133)
