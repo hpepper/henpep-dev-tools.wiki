@@ -971,6 +971,11 @@ See: Chapter 9 , Finding Zen Through Testing
 
 ## Integration testing
 
+# Application lifecycle
+
+* when a process dies, the "supervisor" is informed about it
+  * TODO investigate how this is handled, and by whom
+  * What happens if there is no supervisor? perhaps cai18 has some insights into that.
 
 # Libraries
 
