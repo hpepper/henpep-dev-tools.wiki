@@ -1115,6 +1115,10 @@ See [Bal15,p174]
 3. mix deps.get
 4. mix deps.compile
 
+#### Create struct with default values
+
+* struct = Google.Protobuf.Duration.new(seconds: 22)
+
 #### Remove pretty print
 
 1. Go to: deps/YOUR_protos/lib/inspectable.ex
