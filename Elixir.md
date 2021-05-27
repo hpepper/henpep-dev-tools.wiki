@@ -1011,7 +1011,6 @@ See: Chapter 9 , Finding Zen Through Testing
 
 #### GenServer vocabulary
 
-
 * Client - The application part that calls the GenServer implementation.
 * Server - The server that is derived from the GenServer
 
@@ -1030,10 +1029,13 @@ You can either combine both parts into a single module or you can separate them 
 
 
 * The whole GenServer instantiation is a single process.
+  * The process is kept running(which is how the 'state' is preserved between calls.
+* The process handles a single message at a time, and there is no context switch.
+  * Each message is process completely before the next message will be handled.
+* by default handle_call/3 are only allowed to run for max 5 sec. (the max time can be changed)
 * Both the client part and the server part resides in the same module and process.
 * The 'State' that is being handed around is due to elixir not having 'global' variables.
 * when the processing would be long running, we can use 'handle_continue/2' to do the further processing.
-* by default handle_call/3 are only allowed to run for max 5 sec. (the max time can be changed)
 * the 'state' can be any type of variable 'map, list, etc'
 
 ### GenServer Callback functions
