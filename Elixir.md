@@ -583,6 +583,7 @@ performed.
 A supervisor is a process whose sole responsibility is to supervise other processes[Cai18,p123].
 
 * https://hexdocs.pm/elixir/Supervisor.html
+* http://erlang.org/doc/design_principles/des_princ.html
 
 After having its process created, a supervisor will
 * configure itself to trap exit signals[Cai18,p123].
