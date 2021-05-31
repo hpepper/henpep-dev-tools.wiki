@@ -1137,4 +1137,5 @@ re-run the test(s)
 
 * (Mnesia - Elixir school)[https://elixirschool.com/en/lessons/specifics/mnesia/]
 * (Using Mnesia in an Elixir Application)[https://blog.appsignal.com/2020/05/19/using-mnesia-in-an-elixir-application.html]
+* (Mnesia And The Art of Remembering)[https://learnyousomeerlang.com/mnesia]
 
