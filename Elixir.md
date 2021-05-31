@@ -1131,3 +1131,10 @@ See [Bal15,p174]
 re-run the test(s)
 
 
+# Databases
+
+## mnesia
+
+* (Mnesia - Elixir school)[https://elixirschool.com/en/lessons/specifics/mnesia/]
+* (Using Mnesia in an Elixir Application)[https://blog.appsignal.com/2020/05/19/using-mnesia-in-an-elixir-application.html]
+
