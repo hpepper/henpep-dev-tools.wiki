@@ -651,6 +651,35 @@ Timed out. No message received in 2 seconds.
 ```
 
 
+## code documentation
+
+See: https://hexdocs.pm/ex_doc/Mix.Tasks.Docs.html
+
+1. edit mix.exs
+2. mix deps.get
+3. mix docs
+
+#### Edit mix.exs
+Add the follwoing to the `def project do` section
+
+```
+   # Docs
+   name: "My App",
+   source_url: "https://github.com/USER/PROJECT",
+   homepage_url: "http://YOUR_PROJECT_HOMEPAGE",
+   docs: [
+           main: "MyApp", # The main page in the docs
+           logo: "path/to/logo.png",
+           extras: ["README.md"]
+         ]
+```
+
+Add the following to the `defp deps do` section
+```
+      {:ex_doc, "~> 0.24", only: :dev, runtime: false}
+```
+
+
 # Functions
 
 * functions in Elixir are a type as well; in fact, they are a first-class citizen, as they can be assigned to a variable and passed as
