@@ -101,6 +101,7 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
 * mix compile
 * mix docs - generate html and epub documentation.
   * See: https://hexdocs.pm/ex_doc/Mix.Tasks.Docs.html
+  * See also: the 'code documentation' section further down
 * mix release - generate release files.
   * It will explain how to run the application
     * e.g. _build/dev/rel/my_server/bin/my_server start
@@ -658,6 +659,8 @@ See: https://hexdocs.pm/ex_doc/Mix.Tasks.Docs.html
 1. edit mix.exs
 2. mix deps.get
 3. mix docs
+4. chromium doc/index.html
+  * to display the documentation
 
 #### Edit mix.exs
 Add the follwoing to the `def project do` section
