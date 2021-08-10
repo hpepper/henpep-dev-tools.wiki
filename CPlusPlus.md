@@ -26,6 +26,10 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 * https://stackoverflow.com/questions/860339/difference-between-private-public-and-protected-inheritance
 * https://www.tutorialspoint.com/cplusplus/cpp_inheritance.htm
 
+### Keywords
+
+* explicit: all parameters has to match in order for the function to be used?
+
 ## Unit Testing
 
 # Uncategorized operations
