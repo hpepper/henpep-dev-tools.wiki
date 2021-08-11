@@ -1017,6 +1017,16 @@ See: Chapter 9 , Finding Zen Through Testing
 * https://medium.com/blackode/elixir-testing-running-only-specific-tests-746cfc24d904
 * https://hexdocs.pm/ex_unit/ExUnit.html
 
+### Running unit tests
+
+#### Running all unit tests
+
+* MIX_ENV=test mix test
+
+#### Creating a new unit test
+
+
+
 ## Integration testing
 
 # Application lifecycle
