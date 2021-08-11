@@ -1006,7 +1006,7 @@ end
 # Testing
 
 * Run specific test module: `MIX_ENV=dev mix test test/my_module.exs`
-* Run a spefici test within a module `MIX_ENV=dev mix test test/my_module.exs:14`
+* Run a speficic test within a module `MIX_ENV=dev mix test test/my_module.exs:14`
   * With '14' being the line the test starts on.
 
 
@@ -1025,6 +1025,30 @@ See: Chapter 9 , Finding Zen Through Testing
 
 #### Creating a new unit test
 
+* test files ends in '_test.exs'
+* test files are under the 'test' subdirectory of the project.
+* The directory structure is the same in both the source and 'test' directories.
+  * e.g.
+    * source: apps/elixir_drip/lib/elixir_drip/storage/media.ex
+    * test: apps/elixir_drip/test/elixir_drip/storage/media_test.exs
+
+Example from: 'Mastering Elixir'
+
+```elixir
+defmodule ElixirDrip.Storage.MediaTest do
+  use ExUnit.Case, async: true
+
+  @subject ElixirDrip.Storage.Media
+
+  test "is_valid_path?/1 returns {:ok, :valid} for a valid path" do
+    path = "$/abc"
+    assert {:ok, :valid} == @subject.is_valid_path?(path)
+  end
+
+end
+```
+
+* '@subject' used for "linking" to the source directory.
 
 
 ## Integration testing
