@@ -1063,8 +1063,20 @@ end
 
 ## Logging
 
-* https://christopherjmcclellan.wordpress.com/2018/06/02/how-to-change-elixir-log-levels-for-a-running-application/
 * https://timber.io/blog/the-ultimate-guide-to-logging-in-elixir/
+
+* It seems like there is a single logger process for all process in the application.
+  * It seem like the Logger is a GenServer
+
+#### Change the the global logging level from an application
+
+* https://christopherjmcclellan.wordpress.com/2018/06/02/how-to-change-elixir-log-levels-for-a-running-application/
+
+```Elixir
+require Logger
+Logger.configure(level: :debug)
+
+```
 
 ## GenServer
 
