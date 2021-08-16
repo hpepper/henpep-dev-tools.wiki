@@ -1187,6 +1187,29 @@ See: https://hexdocs.pm/elixir/GenServer.html
 
 See [Bal15,p174]
 
+## Mix Bag
+
+### Plug
+
+#### Purpose
+
+#### Overview
+
+#### References
+
+* [Plug documentation](https://hexdocs.pm/plug/readme.html)
+
+#### Module Plug
+
+A module plug has to export two functions: init and call(Cai18,p337).
+
+* The init function is called at compile time, receives one argument, and its purpose is to prepare the options that will be
+passed to call.
+* The call function is called at runtime and receives two arguments: the connection and the options returned by init.
+  * This function is where we'll transform the connection according to our needs.
+
+#### Function Plug
+
 # Trobuleshooting
 
 ## Protobuf
