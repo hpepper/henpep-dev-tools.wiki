@@ -1202,11 +1202,16 @@ See [Bal15,p174]
   * Plug is a specification for composable modules in between web applications. 
   * It is also an abstraction layer for connection adapters of different web servers.
   * The basic idea of Plug is to unify the concept of a “connection” that we operate on.
+* In order to use Plug, you need a webserver and its bindings for Plug.
+  * The Cowboy webserver is the most common one.
 
 #### References
 
-* [Introduction to plu](https://www.viget.com/articles/building-blocks-of-elixir-plug/)
+* [Introduction to plug](https://www.viget.com/articles/building-blocks-of-elixir-plug/)
+* [Plug source code](https://github.com/elixir-plug/plug)
+* [A deeper dive](https://ieftimov.com/post/a-deeper-dive-in-elixir-plug/)
 * [Plug documentation](https://hexdocs.pm/plug/readme.html)
+* [Plug.conn documentation](https://hexdocs.pm/plug/Plug.Conn.html#module-request-fields)
 
 #### Module Plug
 
