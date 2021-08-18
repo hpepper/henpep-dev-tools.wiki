@@ -1195,8 +1195,13 @@ See [Bal15,p174]
 
 #### Overview
 
+* Plug seems to be something to handle http traffic.
+* It seems to me that you connect several plugs together to handle different situations.
+* Plug is part of Cowboy.
+
 #### References
 
+* [Introduction to plu](https://www.viget.com/articles/building-blocks-of-elixir-plug/)
 * [Plug documentation](https://hexdocs.pm/plug/readme.html)
 
 #### Module Plug
