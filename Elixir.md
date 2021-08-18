@@ -1198,6 +1198,10 @@ See [Bal15,p174]
 * Plug seems to be something to handle http traffic.
 * It seems to me that you connect several plugs together to handle different situations.
 * Plug is part of Cowboy.
+* From: [Phoenix description of plug](https://hexdocs.pm/phoenix/1.3.1/plug.html)
+  * Plug is a specification for composable modules in between web applications. 
+  * It is also an abstraction layer for connection adapters of different web servers.
+  * The basic idea of Plug is to unify the concept of a “connection” that we operate on.
 
 #### References
 
