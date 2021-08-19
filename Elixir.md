@@ -1210,6 +1210,7 @@ See [Bal15,p174]
 * [Introduction to plug](https://www.viget.com/articles/building-blocks-of-elixir-plug/)
 * [Plug source code](https://github.com/elixir-plug/plug)
 * [A deeper dive](https://ieftimov.com/post/a-deeper-dive-in-elixir-plug/)
+* [A deeper dive in Elixir's Plug](https://ieftimov.com/post/a-deeper-dive-in-elixir-plug/)
 * [Plug documentation](https://hexdocs.pm/plug/readme.html)
 * [Plug.conn documentation](https://hexdocs.pm/plug/Plug.Conn.html#module-request-fields)
 
