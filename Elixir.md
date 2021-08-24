@@ -732,6 +732,17 @@ end
 
 ### All functions are, by design, expected to return values
 
+### Function parameters
+
+Example of a function parameter set (for stun response message):
+* `{:stun_binding, :response = _class, _address, _port, stun_msg}`
+  * first parameter must be the atom: ':stun_binding'
+  * second parameter must be the atom ':response' (the '= _class' is there to inform the reader that is is the 'class' of the stun that it is picked from.
+    * since the '_' in front of 'class' means it will not be used.
+  * third parameter: ignored
+  * fourth parameter: ignored
+  * rest of the data put into 'stun_msg'
+
 ### Function overload
 
 ```
