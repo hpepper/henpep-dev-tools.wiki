@@ -638,8 +638,10 @@ The result is 3
   * if a process is frequently receiving messages that are never matched on receive blocks, its mailbox will grow indefinitely and this may ultimately cause the BEAM to crash, due to the excessive memory usage.
     * To avoid it add `_ -> {:error, :unexpected_message}`(,p105)
 
-* recieve will block waiting for messages, if there are no messages in the mailbox.
-  * use `after` to contine after some time has passed(,p106).
+* receive will block waiting for messages, if there are no messages in the mailbox.
+  * use `after` to continue after some time has passed(,p106).
+    * after can be 0, which means no waiting.
+    * see: https://samuelmullen.com/articles/elixir-processes-send-and-receive/
 
 ```
 iex> receive do
