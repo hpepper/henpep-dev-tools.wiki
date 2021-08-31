@@ -1061,6 +1061,13 @@ end
 
 * '@subject' used for "linking" to the source directory.
 
+### Writing unit tests
+
+#### ExUnit info
+
+* ExUnit.CaptureLog.capture_log([level: :info], fun)
+  * store info and above in the log.
+  * I guess all levels are prevented from showing
 
 ## Integration testing
 
