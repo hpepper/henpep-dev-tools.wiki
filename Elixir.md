@@ -1276,3 +1276,13 @@ re-run the test(s)
 * (Using Mnesia in an Elixir Application)[https://blog.appsignal.com/2020/05/19/using-mnesia-in-an-elixir-application.html]
 * (Mnesia And The Art of Remembering)[https://learnyousomeerlang.com/mnesia]
 
+# Trouble shooting
+
+## mix.exs
+
+#### mix.exs an exception was raised
+
+Fix:
+
+1. mix deps.update --all
+2. mix deps.compile
