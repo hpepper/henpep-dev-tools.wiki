@@ -684,6 +684,7 @@ Add the following to the `defp deps do` section
       {:ex_doc, "~> 0.24", only: :dev, runtime: false}
 ```
 
+if `mix docs` fails with '** (Mix) The task "docs" could not be found. Did you mean "do"?' then it is because you forgot to add `:ex_doc` to the mix.exs file.
 
 # Functions
 
