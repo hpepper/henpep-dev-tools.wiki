@@ -29,6 +29,11 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 * nm - list symbol content
   * for boost.so files you have to use '--dynamic'
 * c++filt - demangle c++ names
+* gdb - debugger
+  * r - run
+  * c - continue (after attach)
+  * attach <PID> - attach to the process id: PID
+  * bt - backtrace
 
 ## language
 
