@@ -21,6 +21,17 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 
 # Generel info
 
+## Tools
+
+* ar - archiving; creates .a files
+  * Remove a .o file from a  .a: ar d full.a something.o
+  * Add a .o to a .a: ar r full.a new.o
+* nm - list symbol content
+  * for boost.so files you have to use '--dynamic'
+* c++filt - demangle c++ names
+
+## language
+
 ### Inheritance
 
 * https://stackoverflow.com/questions/860339/difference-between-private-public-and-protected-inheritance
