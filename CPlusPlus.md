@@ -48,6 +48,13 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 
 ## Unit Testing
 
+* https://accu.org/journals/overload/15/78/main_1326/#CxxTest
+
+### cxxtest
+
+* http://cxxtest.com/
+* https://sourceforge.net/projects/cxxtest/files/cxxtest/
+
 # Uncategorized operations
 
 #### Command line parameters
