@@ -607,6 +607,28 @@ children will also be immediately terminated, which is useful to avoid dangling 
 
 * to implement 'supervisor' functions in a child add `use Supervisor` to the child code.
 
+Other example of how the child code could look:
+
+See also: https://stackoverflow.com/questions/46994003/how-do-i-properly-return-from-a-worker-processs-init
+
+```text
+# If you use GenServer, then this function is not needed, since it is part of GenServer
+  def child_spec(opts) do
+    %{
+      id: __MODULE__,
+      start: {__MODULE__, :start_link, [opts]},
+      type: :worker,
+      restart: :permanent,
+      shutdown: 500
+    }
+  end
+
+  def start_link(args) do
+    IO.puts("DDD start_link()")
+    {:ok, self() }
+  end
+```
+
 #### Supervision trees
 (,p133)
 
