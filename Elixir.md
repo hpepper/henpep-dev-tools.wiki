@@ -1289,6 +1289,18 @@ passed to call.
 
 re-run the test(s)
 
+### Providing run-time configuration to the application
+
+Use destileri.release
+and config tuples: https://hexdocs.pm/config_tuples/readme.html
+
+1. The config/config.ex is compiled at compile time, into a config code
+2. the config code is read by the application when the application is loaded.
+3. The config tupple will be run before the application is executed
+  * and the config tuple will scan the config/config.ex, when config tupple is started
+  * config tupple will replace all `{:system, ` code with the ENV var value
+4. config tupple will write every value into the config code(which now contains the ENV defined value)
+5. the application will read the config code, and now have the ENV provided values.
 
 # Databases
 
@@ -1298,6 +1310,10 @@ re-run the test(s)
 * (mnesia manual page)[http://erlang.org/doc/man/mnesia.html#system_info-1]
 * (Using Mnesia in an Elixir Application)[https://blog.appsignal.com/2020/05/19/using-mnesia-in-an-elixir-application.html]
 * (Mnesia And The Art of Remembering)[https://learnyousomeerlang.com/mnesia]
+
+
+
+
 
 # Trouble shooting
 
@@ -1309,3 +1325,16 @@ Fix:
 
 1. mix deps.update --all
 2. mix deps.compile
+
+## code execution
+
+### config
+
+#### The ENV var is not provided, inspect shows the config entry instead
+
+This is because the config tupple code isn't run prior to the appliaction loading, so the raw data you see is the content of the config code from the compile time
+
+e.g. `{:system, "TCP_PERF_SERVER_ENABLED", [type: :boolean, default: false]}`
+
+See 'Providing run-time configuration to the application' above.
+
