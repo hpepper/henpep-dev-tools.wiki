@@ -580,7 +580,45 @@ performed.
   * This technique is very powerful and may come in handy if, for instance, we want to always ensure that a certain group of related processes are killed as a whole, leaving no dangling processes behind.
 * Monitor - In the event that the monitored process exits, the monitoring process receives a message with the following format: {:DOWN, monitor_reference, :process, from_pid, exit_reason}(,p121)
 
-### Supervisors
+
+### Message passing
+
+* These messages contain Elixir terms–basically anything you can store in a variable can be sent in a message(,p104).
+* The mailbox of a process is unbounded–however, in practice, it is bounded by the available memory.
+* message passing is asynchronous.
+* If you only want to process a certain kind of messages, you can use pattern-matching on the clauses provided to receive:
+
+```
+iex> send(self(), {:result, 2+2-1})
+{:result, 3}
+iex> receive do
+...>
+{:result, result} -> IO.puts "The result is #{result}"
+...> end
+The result is 3
+:ok
+```
+
+* if a message doesn't match any clause in the receive block, it will stay at the mailbox to be processed at a later stage.
+  * if a process is frequently receiving messages that are never matched on receive blocks, its mailbox will grow indefinitely and this may ultimately cause the BEAM to crash, due to the excessive memory usage.
+    * To avoid it add `_ -> {:error, :unexpected_message}`(,p105)
+
+* receive will block waiting for messages, if there are no messages in the mailbox.
+  * use `after` to continue after some time has passed(,p106).
+    * after can be 0, which means no waiting.
+    * see: https://samuelmullen.com/articles/elixir-processes-send-and-receive/
+
+```
+iex> receive do
+...> message -> IO.puts "Message is #{message}"
+...> after
+...> 2000 -> IO.puts "Timed out. No message received in 2 seconds."
+...> end
+Timed out. No message received in 2 seconds.
+:ok
+```
+
+## Supervisors
 A supervisor is a process whose sole responsibility is to supervise other processes[Cai18,p123].
 
 * https://hexdocs.pm/elixir/Supervisor.html
@@ -638,42 +676,12 @@ See also: https://stackoverflow.com/questions/46994003/how-do-i-properly-return-
 * Usually, root supervisors are defined in the application.ex file, which is the starting point of the application.
   * Note that if you use the --sup flag when creating a new project with Mix, this is automatically done by the generators(,p134).
 
-### Message passing
 
-* These messages contain Elixir terms–basically anything you can store in a variable can be sent in a message(,p104).
-* The mailbox of a process is unbounded–however, in practice, it is bounded by the available memory.
-* message passing is asynchronous.
-* If you only want to process a certain kind of messages, you can use pattern-matching on the clauses provided to receive:
+### Supervisor children
 
-```
-iex> send(self(), {:result, 2+2-1})
-{:result, 3}
-iex> receive do
-...>
-{:result, result} -> IO.puts "The result is #{result}"
-...> end
-The result is 3
-:ok
-```
+There are three ways to add a child to a supervisor: https://hexdocs.pm/elixir/1.12/Supervisor.html
 
-* if a message doesn't match any clause in the receive block, it will stay at the mailbox to be processed at a later stage.
-  * if a process is frequently receiving messages that are never matched on receive blocks, its mailbox will grow indefinitely and this may ultimately cause the BEAM to crash, due to the excessive memory usage.
-    * To avoid it add `_ -> {:error, :unexpected_message}`(,p105)
-
-* receive will block waiting for messages, if there are no messages in the mailbox.
-  * use `after` to continue after some time has passed(,p106).
-    * after can be 0, which means no waiting.
-    * see: https://samuelmullen.com/articles/elixir-processes-send-and-receive/
-
-```
-iex> receive do
-...> message -> IO.puts "Message is #{message}"
-...> after
-...> 2000 -> IO.puts "Timed out. No message received in 2 seconds."
-...> end
-Timed out. No message received in 2 seconds.
-:ok
-```
+XXX
 
 
 ## code documentation
