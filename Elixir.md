@@ -1276,6 +1276,13 @@ passed to call.
 
 #### Function Plug
 
+## Networking
+
+### TCP
+
+* https://www.openmymind.net/Elegant-TCP-with-Elixir-Part-2-Message-Boundaries/
+  * 
+
 # Trobuleshooting
 
 ## Protobuf
