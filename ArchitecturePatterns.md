@@ -19,6 +19,8 @@ All layers are closed, meaning the presentation layer has to talk to the busines
 
 The request always asks down, never up. The business layer will never ask the presentation layer
 
+Smell: If you start passing things through a layer, then that is an indication that you are using the wrong pattern.
+
 ### event-driven architecture
 
 ### service-oriented architecture
