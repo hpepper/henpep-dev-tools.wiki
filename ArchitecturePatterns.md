@@ -6,7 +6,36 @@
 
 * [10 Common Software Architectural Patterns in a nutshell](https://towardsdatascience.com/10-common-software-architectural-patterns-in-a-nutshell-a0b47a1e9013)
 
+### Vocabulary
+
+* Business logic - 
+
 ## Pattern Overview
+
+Pattern usage:
+
+* layered architecture pattern
+  * Enable autonomy of components, different teams can own different layers and only have to worry about the interface for the neighbor layers
+  * One layer focuses only on a single concept.
+    * Does this also make it easier to maintain?
+* Client-Server pattern
+  * How is this different from the layer?
+    * Is the only difference that the server can have multiple clients?
+  * Situations where multiple components connect to a single component for results to queries.
+* Controller-Agent pattern
+  * Distributed services
+* Pipe-filter pattern
+  * How is this different to the layer pattern, isn't this just a one-way layer pattern?
+  * Buffering
+  * Synchronization?
+  * Flowing data through components, where the components should only know how to receive and how to send to their neigbors
+* Broker pattern
+  * The client doesn't know anything about the server, just the broker, so the servers can be replaced
+  * Load balancing
+  * Isn't this also a specialization of the 'layer pattern' where here there are only three layers and the server layer can be represented by multiple servers/components.
+  * It also seems like a client-server with a broker in between.
+* Peer-to-peer pattern
+  *
 
 ### layered architecture
 
