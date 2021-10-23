@@ -28,14 +28,25 @@ Pattern usage:
   * How is this different to the layer pattern, isn't this just a one-way layer pattern?
   * Buffering
   * Synchronization?
-  * Flowing data through components, where the components should only know how to receive and how to send to their neigbors
+  * Flowing data through components, where the components should only know how to receive and how to send to their neighbors
 * Broker pattern
   * The client doesn't know anything about the server, just the broker, so the servers can be replaced
   * Load balancing
   * Isn't this also a specialization of the 'layer pattern' where here there are only three layers and the server layer can be represented by multiple servers/components.
   * It also seems like a client-server with a broker in between.
 * Peer-to-peer pattern
-  *
+  * All agreements have to be negotiated, no component can dictate anything to another component.
+  * Questions
+    * 'Client-server' has been pushed into a single layer?
+    * Can the server aspect have multiple foreign clients connected, in a single instance
+      * Or will each server instance always have both the server and client component in the client-server component?
+* Event-bus pattern
+  * Questions
+    * How is this different from the 'broker pattern'?
+      * It sounds very much like a specialized broker pattern, to me.
+* Model-View-Controller pattern
+  * Seems like a special version of the 'pipe-filter pattern' where one of the components can receive messages from both of the other components.
+
 
 ### layered architecture
 
