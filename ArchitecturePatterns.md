@@ -46,7 +46,12 @@ Pattern usage:
       * It sounds very much like a specialized broker pattern, to me.
 * Model-View-Controller pattern
   * Seems like a special version of the 'pipe-filter pattern' where one of the components can receive messages from both of the other components.
-
+* Blackboard pattern
+  * Questions
+    * A mix of producer-consumer with controller?
+* Interpreter
+  * Questions
+    * What is the concept here?
 
 ### layered architecture
 
