@@ -12,6 +12,10 @@
 
 ## Installation
 
+### Installing Elixir from OS repo
+
+1. sudo apt install elixir
+
 ### Installing ASDF
 
 This tool Allows you to keep up to date with tools like Elixir and to swap between versions
