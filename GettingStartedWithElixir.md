@@ -1,27 +1,22 @@
-# Introduction
-
-## Purpose
-
-## References
-
-## Vocabulary
-
-## Overview
-
-# Installation
-# ASDF
+# Getting started with Elixir
 
 ## Introduction
 
 ### Purpose
 
-This tool Allows you to keep up to date with tools like Elixir and to swap between versions
-
 ### References
 
-* [Getting started with ASDF](https://asdf-vm.com/guide/getting-started.html)
+### Vocabulary
+
+### Overview
 
 ## Installation
+
+### Installing ASDF
+
+This tool Allows you to keep up to date with tools like Elixir and to swap between versions
+
+* [Getting started with ASDF](https://asdf-vm.com/guide/getting-started.html)
 
 1. sudo apt install curl git dirmngr gpg gawk automake autoconf gcc libssl-dev libncurses5-dev
   * This includes the packages for compiling erlang.
@@ -35,12 +30,7 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
 6. asdf plugin-add erlang https://github.com/asdf-vm/asdf-erlang.git
 7. asdf plugin-add elixir https://github.com/asdf-vm/asdf-elixir.git
 
-## Usage
-
-### Installation of compilers
-
-#### Installing Elixir and erlang
-
+#### Installing Elixir and erlang using ASDF
 
 * Erlang: 24.0.2
 * Elixir: 1.12
@@ -59,7 +49,7 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
     * Erlang/OTP 24 [erts-12.0.2] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1]
     * Elixir 1.12.0 (compiled with Erlang/OTP 24)
 
-# First project
+## First project
 
 1. mix new sip_server --sup
 2. cd sip_server
