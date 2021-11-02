@@ -58,3 +58,11 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
 1. mix new sip_server --sup
 2. cd sip_server
 3. mix deps
+
+## Modules
+
+### WebSocket Server
+
+
+
+### WebSocket Client
