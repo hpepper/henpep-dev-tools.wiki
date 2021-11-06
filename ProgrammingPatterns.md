@@ -6,6 +6,11 @@
 
 * Nys14 - Game programming patterns
 
+### Vocabulary
+
+* speed - how fast you are traveling
+* velocity - speed in a given direction 
+
 
 * keep variable scope as narrow as possible, to have fewer places to keep in the head, while working with the code(Nys14, 114)
 
