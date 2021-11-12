@@ -26,14 +26,16 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 * ar - archiving; creates .a files
   * Remove a .o file from a  .a: ar d full.a something.o
   * Add a .o to a .a: ar r full.a new.o
-* nm - list symbol content
-  * for boost.so files you have to use '--dynamic'
 * c++filt - demangle c++ names
+* doxygen - Generate the documentation, extracted from the source code.
+  * doxywizard - GUI for creating the doxygen.cfg
 * gdb - debugger
   * r - run
   * c - continue (after attach)
   * attach <PID> - attach to the process id: PID
   * bt - backtrace
+* nm - list symbol content
+  * for boost.so files you have to use '--dynamic'
 
 ## language
 
