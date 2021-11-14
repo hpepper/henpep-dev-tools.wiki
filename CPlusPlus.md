@@ -1,6 +1,8 @@
-# Introduction
+# C++ notes
 
-## References
+## Introduction
+
+### References
 * https://isocpp.org/get-started
 * http://www.cplusplus.com
 * https://en.wikibooks.org/wiki/C%2B%2B_Programming/Code/Design_Patterns
@@ -12,16 +14,16 @@
 std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then copy in the data from the class instance that was to be added.
 
 
-## Inline code documentation
+### Inline code documentation
 * https://www.stack.nl/~dimitri/doxygen/manual/autolink.html
 
-## Debugging with VS Code
+### Debugging with VS Code
 
 * https://code.visualstudio.com/docs/cpp/config-linux
 
-# Generel info
+## Generel info
 
-## Tools
+### Tools
 
 * ar - archiving; creates .a files
   * Remove a .o file from a  .a: ar d full.a something.o
@@ -37,27 +39,19 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 * nm - list symbol content
   * for boost.so files you have to use '--dynamic'
 
-## language
+### language
 
-### Inheritance
+#### Inheritance
 
 * https://stackoverflow.com/questions/860339/difference-between-private-public-and-protected-inheritance
 * https://www.tutorialspoint.com/cplusplus/cpp_inheritance.htm
 
-### Keywords
+#### Keywords
 
 * explicit: all parameters has to match in order for the function to be used?
+* incline: TODO
 
-## Unit Testing
-
-* https://accu.org/journals/overload/15/78/main_1326/#CxxTest
-
-### cxxtest
-
-* http://cxxtest.com/
-* https://sourceforge.net/projects/cxxtest/files/cxxtest/
-
-# Uncategorized operations
+## Uncategorized operations
 
 #### Command line parameters
 
@@ -88,7 +82,18 @@ std::string fileNameXml = "series.xml";
     }
 ```
 
-# File operations
+
+
+## Unit Testing
+
+* https://accu.org/journals/overload/15/78/main_1326/#CxxTest
+
+### cxxtest
+
+* http://cxxtest.com/
+* https://sourceforge.net/projects/cxxtest/files/cxxtest/
+
+## File operations
 
 #### Open file for write
 
@@ -162,17 +167,7 @@ int main()
 ```
 
 
-# Protocol decoding
-
-## Hex decoding
-
-* https://stackoverflow.com/questions/18310952/convert-strings-between-hex-format-and-binary-format
-* http://www.cplusplus.com/forum/beginner/41657/
-* https://codescracker.com/cpp/program/cpp-program-convert-hexadecimal-to-binary.htm
-* https://www.reddit.com/r/shittyprogramming/comments/2sv2ow/had_to_convert_a_hex_char_to_binary_in_c_this_was/
-* https://www.reddit.com/r/shittyprogramming/comments/2sv2ow/had_to_convert_a_hex_char_to_binary_in_c_this_was/cnt63dz/
-
-# Network communication
+## Network communication
 
 ## UDP
 
@@ -182,7 +177,7 @@ int main()
 
 #### Secure UDP client
 
-## Creating a binary protocol
+### Creating a binary protocol
 
 See: 
 * https://gafferongames.com/post/reading_and_writing_packets/
@@ -195,24 +190,36 @@ See:
   * Is a security risk if you just trust the package comming in on the network.
     * You must, at minimum do some sort of per-field checking that values are in range vs. blindly accepting what is sent to you.
       * This is why the memcpy struct approach is rarely used in professional games.
-### Serialize
+#### Serialize
 
 * https://stackoverflow.com/questions/6002528/c-serialization-techniques
 * https://github.com/gafferongames/protocol2/blob/master/test.cpp
 * https://gafferongames.com/post/reading_and_writing_packets/
 
-## protobuf
+### Protocol decoding
+
+#### Hex decoding
+
+* https://stackoverflow.com/questions/18310952/convert-strings-between-hex-format-and-binary-format
+* http://www.cplusplus.com/forum/beginner/41657/
+* https://codescracker.com/cpp/program/cpp-program-convert-hexadecimal-to-binary.htm
+* https://www.reddit.com/r/shittyprogramming/comments/2sv2ow/had_to_convert_a_hex_char_to_binary_in_c_this_was/
+* https://www.reddit.com/r/shittyprogramming/comments/2sv2ow/had_to_convert_a_hex_char_to_binary_in_c_this_was/cnt63dz/
+
+### TCP
+
+#### SSL
+
+
+
+### protobuf
 
 * https://en.wikipedia.org/wiki/Protocol_Buffers
 
 1. mkdir OUT_DIR
 2. protoc --cpp_out=OUT_DIR polyline.proto
 
-## TCP
-
-### SSL
-
-## WebSocket++
+### WebSocket++
 
 See: https://github.com/zaphoyd/websocketpp/issues/631
 
@@ -263,9 +270,9 @@ See:
 
 Handlers can be registered at the endpoint level and at the connection level. Endpoint handlers are copied into new connections as they are created.
 
-# C++ features
+## C++ features
 
-## Lambda expressions
+### Lambda expressions
 
 * https://docs.microsoft.com/en-us/cpp/cpp/lambda-expressions-in-cpp?view=vs-2019
   * Good/thorough explanation
@@ -275,7 +282,7 @@ Handlers can be registered at the endpoint level and at the connection level. En
 * In order to call it, the compiler needs to instantiate an object of the class.
 * The object instantiated from a lambda expression is called a lambda closure.
 
-### Syntax 
+#### Syntax 
 * [ captures ] <tparams> ( params ) specifiers exception attr -> ret requires { body }
   * captures: aka  lambda-introducer. makes sourounding vars available inside the body, either as references or value. From C++14 captures and also introduce new variables.
     * '&varname' by reference.
@@ -308,7 +315,7 @@ Handlers can be registered at the endpoint level and at the connection level. En
 
 ### protobuff
 
-## auto (this should probably go into a deeper sub section)
+### auto (this should probably go into a deeper sub section)
 
 These are my personal takes on 'auto'
 
@@ -316,7 +323,7 @@ These are my personal takes on 'auto'
   * Where it is a derived thing.
 * Do not use auto for primary definitions, it makes it harder for newcomers to read the code
 
-## Templates
+### Templates
 
 * This is a compiler abstraction.
 * When you invoke a template with a specific type the compiler creates a specialization of the template with that specific type.
@@ -332,7 +339,7 @@ See: 'C++ Templates and the STL' in LinkedIn learning.
   * template <class> T>
   * 'T' is an alias
 
-# Troubleshooting
+## Troubleshooting
 
 #### error: aggregate ‘std::ofstream cFile’ has incomplete type and cannot be defined
 https://stackoverflow.com/questions/1057287/ofstream-error-in-c
