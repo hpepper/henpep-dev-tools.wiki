@@ -51,6 +51,28 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 * explicit: all parameters has to match in order for the function to be used?
 * incline: TODO
 
+
+### Types
+
+#### List
+
+```
+    m_listOfWalls.push_back(environmentWall);
+
+    std::list<EnvironmentWall*>::iterator it;
+    EnvironmentWall *pEnvironmentWall = nullptr;
+    for (it = m_listOfWalls.begin(); it != m_listOfWalls.end(); ++it)
+    {
+        pEnvironmentWall = (*it);
+        printf("DDD MapManager::renderEntities() startx: %d\n", pEnvironmentWall->getStartX());
+        SDL_RenderCopy(renderer, m_wallTexture, m_wallSourceRectangle, &destinationRectangle);
+    }
+
+```
+
+
+#### Map
+
 ## Uncategorized operations
 
 #### Command line parameters
