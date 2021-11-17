@@ -66,3 +66,15 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
 
 
 ### WebSocket Client
+
+## Troubleshooting
+
+### Troubleshooting telemetry
+
+#### Metric type summary is unsupported. Dropping measure.
+
+```
+16:32:29.343 [warn]  Metric type summary is unsupported. Dropping measure. metric_name:=[:handling, :time]
+
+16:32:29.343 [warn]  Metric type summary is unsupported. Dropping measure. metric_name:=[:event, :reception, :deltatime]
+```
