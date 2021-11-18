@@ -73,6 +73,15 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 
 #### Map
 
+* https://en.cppreference.com/w/cpp/container/map
+* https://www.cplusplus.com/reference/map/
+
+```
+#include <map>
+
+std::map<std::string, SpriteInfo*> m_mapNameToSprite;
+```
+
 ## Uncategorized operations
 
 #### Command line parameters
