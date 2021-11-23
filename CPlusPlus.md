@@ -113,7 +113,29 @@ std::string fileNameXml = "series.xml";
     }
 ```
 
+## Makefile
 
+### Automatic variables
+
+* $@ - replaced with target.
+* $< - The name of the first prerequisite.
+* $? - The names of all the prerequisites that are newer than the target, with spaces between them.
+  * If the target does not exist, all prerequisites will be included.
+* $^ - The names of all the prerequisites, with spaces between them.
+
+### memcheck
+
+```
+# check code quality
+.PHONY: cppcheck memcheck
+cppcheck:
+	cppcheck --enable=all --language=c --std=c99 --inconclusive \
+	--suppress=missingInclude $(SRC) -i $(INCLDIR)
+
+memcheck: all
+	valgrind -v --show-leak-kinds=all --leak-check=full --track-origins=yes \
+	./$(BIN)
+```
 
 ## Unit Testing
 
