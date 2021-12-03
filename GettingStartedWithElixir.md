@@ -6,6 +6,8 @@
 
 ### References
 
+* https://www.erlang-in-anger.com/
+
 ### Vocabulary
 
 ### Overview
@@ -68,6 +70,17 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
 
 
 ### WebSocket Client
+
+
+## Tools
+
+### crash dump invesigation
+
+See: https://medium.com/coletiv-stories/quick-tips-tools-for-analysing-erlang-elixir-crash-dumps-2ddf8abdf5f4
+
+1. cd TO_CRASH_DUMP_DIR
+2. iex
+3. :crashdump_viewer.start
 
 ## Troubleshooting
 
