@@ -22,17 +22,18 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
 
 * [Getting started with ASDF](https://asdf-vm.com/guide/getting-started.html)
 
-1. sudo apt install curl git dirmngr gpg gawk automake autoconf gcc libssl-dev libncurses5-dev
+1. sudo apt install curl git dirmngr gpg gawk automake autoconf gcc libssl-dev libncurses5-dev libwxgtk3.0-gtk3-dev
   * This includes the packages for compiling erlang.
-2. git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.8.1
-3. vi ~/.bashrc
+2. wx-config --version
+3. git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.8.1
+4. vi ~/.bashrc
   * `. $HOME/.asdf/asdf.sh`
   * `. $HOME/.asdf/completions/asdf.bash`
-4. bash
-5. asdf --version
+5. bash
+6. asdf --version
   * v0.8.1-a1ef92a
-6. asdf plugin-add erlang https://github.com/asdf-vm/asdf-erlang.git
-7. asdf plugin-add elixir https://github.com/asdf-vm/asdf-elixir.git
+7. asdf plugin-add erlang https://github.com/asdf-vm/asdf-erlang.git
+8. asdf plugin-add elixir https://github.com/asdf-vm/asdf-elixir.git
 
 #### Installing Elixir and erlang using ASDF
 
@@ -46,9 +47,10 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
 5. asdf install erlang 24.0.2
   * This takes about 6min
 6. asdf global erlang 24.0.2
-7. asdf install elixir 1.12.0-otp-24
-8. asdf global elixir 1.12.0-otp-24
-9.  elixir -v
+7. erl -eval 'erlang:display(erlang:system_info(otp_release)), halt().'  -noshell
+8. asdf install elixir 1.12.0-otp-24
+9. asdf global elixir 1.12.0-otp-24
+10.  elixir -v
   * Make sure that the erlang and elixir fits together
     * Erlang/OTP 24 [erts-12.0.2] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1]
     * Elixir 1.12.0 (compiled with Erlang/OTP 24)
