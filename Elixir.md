@@ -311,6 +311,7 @@ TODO git branches, min versions etc.
   * `length/1` returns number of elements
 * [] - array
   * add element to the end: [1,2,3] ++ [4]
+  * add element to at the beginning: [0 | 1,2,3]
   * cut first element [ head | rest ]
 * {} - tuple
   * used to store multiple items in a single variable
