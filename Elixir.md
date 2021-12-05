@@ -309,6 +309,9 @@ TODO git branches, min versions etc.
   * 'in' operator check for the presense: 1 in [0, 1, 1, 2, 3, 5] : true
   * or `if Enum.member?(["sip","sips"], sip_uri_tag) do`
   * `length/1` returns number of elements
+* [] - array
+  * add element to the end: [1,2,3] ++ [4]
+  * cut first element [ head | rest ]
 * {} - tuple
   * used to store multiple items in a single variable
   * Every operation on a tuple returns a new tuple, it never changes the given one.
