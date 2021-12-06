@@ -63,6 +63,26 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
 2. cd sip_server
 3. mix deps
 
+## Syntax
+
+#### Array
+
+
+
+[] - array
+
+* add element to the end: [1,2,3] ++ [4]
+* add element to at the beginning: [0 | 1,2,3]
+* cut first element [ head | rest ]
+* length: Kernel.length(array)
+
+
+
+#### String
+
+
+
+
 ## Modules
 
 ### WebSocket Server
