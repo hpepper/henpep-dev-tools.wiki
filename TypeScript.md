@@ -11,3 +11,9 @@
 * https://www.samanthaming.com/tidbits/83-4-ways-to-convert-string-to-character-array/
 * https://www.tutorialspoint.com/typescript/typescript_operators.htm
 * https://sjohnsonaz.github.io/cascade/0-Overview/0.5-Arrays-and-Hashes/
+
+
+## Scratch pad
+
+* npm i
+* npm run start
