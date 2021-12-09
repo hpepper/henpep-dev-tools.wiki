@@ -83,10 +83,11 @@ Advantages? You can relatively replace layer implementation
 
 
 ### event-driven architecture
+See: 007_architecture_patterns_part_1.mp4
 
 aka:
 
-* EDA
+* EDA - Event Driven Architecture
 * SEDA - stage EDA
 
 We have(all individual):
@@ -97,6 +98,10 @@ We have(all individual):
 There are three topologies:
 
 * Event processor topology
+  * usually centralized or federated event processor
+  * Has an event queue
+  * Push out to event topic(another name for queue?)
+  * Event -> event queue -> event processor -> (multiple) event topics -> (multiple) processes
 * broker topology
 * broker-less topology
 
