@@ -98,12 +98,24 @@ We have(all individual):
 There are three topologies:
 
 * Event processor topology
+  * for: mediation and orchestration
   * usually centralized or federated event processor
   * Has an event queue
   * Push out to event topic(another name for queue?)
   * Event -> event queue -> event processor -> (multiple) event topics -> (multiple) processes
+  * The processor is a component that can do
+    * some level of orchestration
+    * some level of transformation
+    * some sort of mediation
 * broker topology
+  * merely for transport
+  * e.g. RabbitMQ
+  * processes are listeners on specific topics
+  * Event -> event topic -> process
+  * Process -> event topic -> process
 * broker-less topology
+  * 
+  * 
 
 
 ### service-oriented architecture
