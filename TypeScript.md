@@ -30,6 +30,7 @@
     * https://nodejs.org/dist/latest-v5.x/docs/api/console.html#console_console_log_data
   * process.stdout.write - write json structure in a single line
     * https://nodejs.org/dist/latest-v5.x/docs/api/process.html#process_process_stdout
+    * [Is Console.log() and process.stdout.write different?](https://stackoverflow.com/questions/49175562/is-console-log-and-process-stdout-write-different)
 * check is object is empty: `Object.keys(my_object).length === 0`
   * https://stackoverflow.com/questions/44337856/check-if-specific-object-is-empty-in-typescript/44338054
 
