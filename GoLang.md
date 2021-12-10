@@ -24,3 +24,10 @@
 3. go mod init my_server
 4. vi my_server.go
 5. go mod tidy
+
+## Syntax
+
+### Basic syntax
+
+* single line comment: `//`
+* block comment: `/* */`
