@@ -95,6 +95,12 @@ We have(all individual):
 * Events
 * Process ( can push out new events, that other process can react to)
 
+* highly decoupled
+* highly distributed
+* often a high degree of complexity
+* Good for event-based business models and business processes
+* Not good for processes which require a high degree of data sharing, orchestration and reuse.
+
 There are three topologies:
 
 * Event processor topology
@@ -114,8 +120,8 @@ There are three topologies:
   * Event -> event topic -> process
   * Process -> event topic -> process
 * broker-less topology
-  * 
-  * 
+  * all processes needs to know of the processes they should send events to
+  * event -> process-a -> process-b -> ...
 
 
 ### service-oriented architecture
