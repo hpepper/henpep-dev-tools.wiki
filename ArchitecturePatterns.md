@@ -140,3 +140,64 @@ Elements and components
 
 #### Business services(BS)
 
+Business services template:
+
+* type - always abstract
+* owner - business users
+* granularity - course-grained
+* scope - enterprise-level
+* notes - 
+  * contains name, input, outputs and process flow
+  * independent of any technical implementation or protocol
+* examples -
+  * ProcessClaim
+  * ExecuteTrade
+  * PlaceOrder
+
+Ask: What do you do as a business (you do not create customers)
+
+#### Enterprise services(ES)
+
+Enterprise services template:
+
+* type - concrete
+* owner - architect or shared services team
+* granularity - course-grained
+* scope - enterprise-level
+* notes - 
+  * custom or vendor implementation
+  * one-to-one or many-to-one relationship with business service
+* examples -
+  * CreateCustomer
+  * CalculateQuote
+  * CheckCompliance
+
+#### appication services
+
+Enterprise services template:
+
+* type - Concrete
+* owner - application development team
+* granularity - fine-grained
+* scope - application-level
+* notes
+  * bound to a specific application context; generally not shared
+  * used for validation, database query and updates
+* examples -
+  * addDriver (driver of vehicle
+  * addVehicle
+  * getInventoryCount
+
+#### Infrastructure services(IS)
+
+Enterprise services template:
+
+* type - concrete
+* owner - app dev team
+* granularity - fine-grained
+* scope - enterprise-level (because ES can also invoke it)
+* notes
+  * supports application and enterprise services
+  * implement non-business functionality
+* examples -
+  * 
