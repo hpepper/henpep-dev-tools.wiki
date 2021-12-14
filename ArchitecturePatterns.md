@@ -213,3 +213,17 @@ Responsibilities
 * message enhancement
 * message transformation
 
+
+e.g
+
+* CreateQuote ->
+  * Message bus
+    * CreateCustomer
+      * AddDriver
+        * WriteAuditTrail
+      * AddVehicle
+        * WriteAuditTrail
+    * CalcQuote
+      * CheckDrivingRecord
+        * WriteAuditTrail
+
