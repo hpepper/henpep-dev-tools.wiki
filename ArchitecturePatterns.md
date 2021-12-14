@@ -125,3 +125,18 @@ There are three topologies:
 
 
 ### service-oriented architecture
+
+See: 007_architecture_patterns_part_1.mp4
+
+Elements and components
+
+* business services(BS)
+* Message bus
+  * process choreographer - coordinate BS'
+  * service orchestrator - linkes the one-to-many between BS and ES'
+* Enterprise services(ES) (designed based on the BS?)
+* Application services(AS) (ES talks to this)
+* Infrastructure services (ES and AS) talks to this)
+
+#### Business services(BS)
+
