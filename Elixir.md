@@ -21,6 +21,11 @@ To read:
 
 * https://elixir-lang.org/getting-started/typespecs-and-behaviours.html
 
+Training
+
+* https://exercism.org/tracks/elixir
+* https://alchemist.camp/episodes
+
 ### Vocabulary
 
 * BEAM - Bogdan/Björn’s Erlang Abstract Machine.
