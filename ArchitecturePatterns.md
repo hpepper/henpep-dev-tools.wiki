@@ -130,7 +130,8 @@ See: 007_architecture_patterns_part_1.mp4
 
 * Good pattern for understanding and implementing business processes and services
 * Very high level of complexity
-* Difficult to implement due to complex tools, hype, misconceptions and heavy business user invlvement
+* Difficult to implement due to complex tools, hype, misconceptions and heavy business user involvement
+* Do not use of you have few shared services
 
 Elements and components
 
