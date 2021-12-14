@@ -201,3 +201,15 @@ Enterprise services template:
   * implement non-business functionality
 * examples -
   * 
+
+#### Message bus
+
+Responsibilities
+
+* process choreography
+* service orchestration
+* Service registry
+* protocol transformation
+* message enhancement
+* message transformation
+
