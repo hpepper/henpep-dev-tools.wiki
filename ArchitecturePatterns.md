@@ -128,6 +128,10 @@ There are three topologies:
 
 See: 007_architecture_patterns_part_1.mp4
 
+* Good pattern for understanding and implementing business processes and services
+* Very high level of complexity
+* Difficult to implement due to complex tools, hype, misconceptions and heavy business user invlvement
+
 Elements and components
 
 * business services(BS)
