@@ -235,6 +235,17 @@ e.g
 
 ### Pipeline architecture / pipe-and-filter arc
 
+008_architecture_patterns_part_2.mp4
+
+* Useful for smaller deterministic systems with a distinct processing flow
+* filters can easily be added and removed
+* provides for a high level of decoupling
+  * de-coupled - easy to add or remove component
+* support evolutionary design
+* able to easily adapt to changing requirements
+* can easily be incorporated into another pattern
+
+
 Consists of:
 
 * Pipe
@@ -248,4 +259,15 @@ Consists of:
     * transformer -input, processing, output
     * tester - input, discard or pass-thru
     * consumer - ending point, inbound only
-  * 
+
+pipeline vs. event-driven
+
+They are very different
+* pipeline:
+  * synchronous data filtering
+  * single target for pipe
+  * simple single purpose filter
+* event-driven
+  * asynchronous event processing
+  * multiple targets for event
+  * complex multi-purpose processors
