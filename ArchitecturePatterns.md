@@ -271,3 +271,22 @@ They are very different
   * asynchronous event processing
   * multiple targets for event
   * complex multi-purpose processors
+
+### mircrokernel architecture / plug-in arc
+
+008_architecture_patterns_part_2.mp4
+
+* good architecture when you have a lot of exceptions (in business flow?)
+
+e.g. Eclipse 
+
+Components:
+
+* core system
+  * minimal functionality to run system
+    * smallest possible to run the system(to be functional)
+  * general business rules and logic
+  * generally doesn't contain custom processing
+* plug-in module
+  * standalone independent module
+  * specific additional rules or logic
