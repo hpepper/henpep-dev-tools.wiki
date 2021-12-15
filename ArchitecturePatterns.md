@@ -177,7 +177,7 @@ Enterprise services template:
   * CalculateQuote
   * CheckCompliance
 
-#### appication services
+#### application services
 
 Enterprise services template:
 
@@ -232,3 +232,20 @@ e.g
       * CheckDrivingRecord
         * WriteAuditTrail
 
+
+### Pipeline architecture / pipe-and-filter arc
+
+Consists of:
+
+* Pipe
+  * Uni-directional for performance, but could be message-based for scalability
+  * payload can be any type (text, bytes, object, etc.)
+* Filter
+  * self-contained and independent form other filters
+  * usually designed to perform a single specific task
+  * four filter types (producer, consumer, transformer and tester)
+    * Producer, a starting point, outgoing only
+    * transformer -input, processing, output
+    * tester - input, discard or pass-thru
+    * consumer - ending point, inbound only
+  * 
