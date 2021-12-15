@@ -25,9 +25,18 @@
 4. vi my_server.go
 5. go mod tidy
 
+#### Run project
+
+* go run .
+
+
+
 ## Syntax
 
 ### Basic syntax
 
 * single line comment: `//`
 * block comment: `/* */`
+
+### Structures
+
