@@ -1292,9 +1292,7 @@ passed to call.
 * https://www.openmymind.net/Elegant-TCP-with-Elixir-Part-2-Message-Boundaries/
   * 
 
-# Trobuleshooting
-
-## Protobuf
+### Protobuf
 
 1. make install-proto
 2. mix deps.update --all
@@ -1313,6 +1311,8 @@ passed to call.
 
 re-run the test(s)
 
+## run time configuration
+
 ### Providing run-time configuration to the application
 
 Use destileri.release
@@ -1326,9 +1326,9 @@ and config tuples: https://hexdocs.pm/config_tuples/readme.html
 4. config tupple will write every value into the config code(which now contains the ENV defined value)
 5. the application will read the config code, and now have the ENV provided values.
 
-# Databases
+## Databases
 
-## mnesia
+### mnesia
 
 * (Mnesia - Elixir school)[https://elixirschool.com/en/lessons/specifics/mnesia/]
 * (mnesia manual page)[http://erlang.org/doc/man/mnesia.html#system_info-1]
@@ -1339,9 +1339,9 @@ and config tuples: https://hexdocs.pm/config_tuples/readme.html
 
 
 
-# Trouble shooting
+## Trouble shooting
 
-## mix.exs
+### mix.exs
 
 #### mix.exs an exception was raised
 
