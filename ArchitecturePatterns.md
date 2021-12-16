@@ -297,3 +297,20 @@ Components:
 * plug-in module
   * standalone independent module
   * specific additional rules or logic
+
+### space-based architecture
+
+008_architecture_patterns_part_2.mp4
+
+Components
+
+*  processing unit
+  * module
+  * in memory data
+  * (optional) persistent storage
+  * data replication engine
+* virtualized middleware
+  * messaging grid
+  * date grid
+  * processing grid
+  * deployment manager
