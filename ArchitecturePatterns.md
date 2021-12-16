@@ -277,6 +277,13 @@ They are very different
 008_architecture_patterns_part_2.mp4
 
 * good architecture when you have a lot of exceptions (in business flow?)
+  * useful for systems that have custom processing or processing is susceptible to change
+* plug-in modules can easily be added and removed
+* supports evolutionary design
+* easily adapts to changing requirements
+* easily adaptable into another pattern
+
+
 
 e.g. Eclipse 
 
