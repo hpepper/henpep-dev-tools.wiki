@@ -235,7 +235,9 @@ e.g
 
 ### Pipeline architecture / pipe-and-filter arc
 
-008_architecture_patterns_part_2.mp4
+* 008_architecture_patterns_part_2.mp4
+* [pipeline architecture](http://en.wikipedia.org/wiki/Pipeline_(software)
+
 
 * Useful for smaller deterministic systems with a distinct processing flow
 * filters can easily be added and removed
@@ -302,6 +304,17 @@ Components:
 
 008_architecture_patterns_part_2.mp4
 
+* Implementation is very complex
+
+* it's all about variable scalability...
+* good for applications that have variable load or inconsistent peak times
+* not a good fit for traditional large-scale relational database systems
+* relatively complex and expensive pattern to implement
+
+Refs:
+* Enterprise integration patterns
+* [space-based architecture](http://en.wikipedia.org/wiki/Space-based_architecture)
+
 Components
 
 *  processing unit
@@ -309,7 +322,7 @@ Components
   * in memory data
   * (optional) persistent storage
   * data replication engine
-* virtualized middleware
+* virtualized middleware (This seems to be the front-end to the processing unit)
   * messaging grid
   * date grid
   * processing grid
