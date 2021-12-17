@@ -389,6 +389,22 @@ maps.
 * PID - A PID is the type used to identify processes in the Erlang VM.
 * Reference: A reference is a type created by the Kernel.make_ref function.
   * This functions creates an almost-unique reference, which gets repeated around every 2^82 calls.
+### Syntax
+
+#### ->
+
+'->' designates a relation between the left side and the right side.
+
+```
+    case open_connection(parent, debug, state) do
+      {:ok, new_state} ->
+        debug = Utils.sys_debug(debug, :connected, state)
+        module_init(parent, debug, new_state)
+
+      {:error, error, _} ->
+        state.reply_fun.({:error, error})
+    end
+```
 
 ### Pattern matching
 
