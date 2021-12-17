@@ -405,6 +405,11 @@ maps.
         state.reply_fun.({:error, error})
     end
 ```
+* `open_connection(parent, debug, state)` - returns a tupple
+  * of two entries, if the first entry is ':ok'
+  * or two or three entries if the first entry is ':error'
+* `{:ok, new_state}` - assign the value of the second tupple, returned from open_connection the 'new_state' variable
+  * The right side can now use 'new_state' as a variable.
 
 ### Pattern matching
 
