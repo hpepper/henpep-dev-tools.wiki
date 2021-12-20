@@ -327,3 +327,36 @@ Components
   * date grid
   * processing grid
   * deployment manager
+
+## Anti patterns
+
+### Architecture by implication
+
+010_architecture_antipatterns_part_1.mp4
+
+I'm not sure where this fits in
+(maybe if you start coding before the arch doc?)
+
+* what architecture pattern are you using
+* what client model is most appropriate?
+* which platform is best for this solution?
+* does the hw or os matter?
+  * most of the times: no
+* how will you handle component integration?
+* What communication protocols are you going to use?
+* is the solution feasible given the skills, budget and time?
+* how secure does the system need to be?
+* does the system need to scale?
+* how much performance is needed from the system
+* how available does the system need to be
+* do you need to be concerned about maintanability?
+
+
+* be careful of overconfidence
+* remember that agile methodologies are not a substitute for creating an architecture
+
+### Cover your ass-ets
+
+010_architecture_antipatterns_part_1.mp4
+
+Continue to document and present alternatives without ever making an architecture decision
