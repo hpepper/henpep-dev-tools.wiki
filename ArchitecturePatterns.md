@@ -455,8 +455,34 @@ remediation
 ### spider web architecture
 011_architecture_antipatterns_part_2.mp4
 
+Creating large number of web services that are never used just because you can.
+
+Leasons:
+
+* just because you can create a web service at the click of a button doesn't mean you should
+* let the requirements and business needs drive what services should be exposed
+
+
+
 ### infinity architecture
 011_architecture_antipatterns_part_2.mp4
+
+Creating architectures and interfaces that are over-generalized with infinite flexibility
+
+generalized architectures that solve every possible need are expensive and difficult to maintain and change (often where you hear "you may need")
+
+instead: use domain-specific architectures to reduce architecture and system scope
+
+remedy:
+
+* Apply business requirements
+  * if there is no business requirement then don't architect it
+* Business goal
+  * if there is does not support a business goal that is relevant between now and three years, don't include it
+* business direction
+  * are we heading for a merger
+  * prepping for buy up
+* industry trend
 
 ### groundhog day
 011_architecture_antipatterns_part_2.mp4
