@@ -362,3 +362,31 @@ I'm not sure where this fits in
 010_architecture_antipatterns_part_1.mp4
 
 Continue to document and present alternatives without ever making an architecture decision
+
+### Witches brews
+
+010_architecture_antipatterns_part_1.mp4
+
+architectures are designed by groups resulting in a complex mixture of ideas and lack of clear vision
+
+each architect has their own idea of what needs to be in the architecture document, and they are all conflicting
+
+Fix for the anti-pattern
+* A, single, responsible and knowledgeable architect
+* architecture validation and tradeof analysis (A-ATAM)
+* ongoing architecture discussion and peer reviews
+
+### Gold plating
+
+010_architecture_antipatterns_part_1.mp4
+
+Continue to define the architecture well past the point which the extra effort is adding any value.
+
+* too many details hide the core principles and standards
+* commonly leads to the analysis paralysis anti-pattern in the the initial architecture is never actually released
+* adding gold plating to a well-defined architecture significantly increases costs with little or no value
+* a complex and overly-detailed architecture s hard to understand and comprehend; no "big picture"
+
+### Vendor king 
+
+010_architecture_antipatterns_part_1.mp4
