@@ -484,8 +484,30 @@ remedy:
   * prepping for buy up
 * industry trend
 
+also: generalized interfaces between components provides infinite flexibility, but at a cost...
+  * componen-1 -> hashmap -> component-2
+  * great, but where's the contract?
+    * how to I find out what component 2 needs?
+
 ### groundhog day
 011_architecture_antipatterns_part_2.mp4
+
+critical architecture decisions made early on are lost, forgotten, or not communicated effectively
+
+aka; e-mail driven architecture (EDA)
+
+symptoms:
+
+* people forget or don't know a decision was made
+* the same decision keeps getting discussed and made over and over and over...
+* no one understands why a decision was mad and they begin to question it again and again
+
+avoidance techniques
+
+* capture all important architecture decisions in some sort of work product(doc, wiki, etc) and make it centrally available
+  * prefer wiki, it is live
+* make sure the right stakeholders know about critical decisions and where to find them.
+
 
 ### stovepipe architecture
 011_architecture_antipatterns_part_2.mp4
