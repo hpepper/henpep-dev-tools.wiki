@@ -387,6 +387,29 @@ Continue to define the architecture well past the point which the extra effort i
 * adding gold plating to a well-defined architecture significantly increases costs with little or no value
 * a complex and overly-detailed architecture s hard to understand and comprehend; no "big picture"
 
-### Vendor king 
+### Vendor ruler
 
 010_architecture_antipatterns_part_1.mp4
+
+product-dependent architectures leading to a loss of control of architecture and development costs.
+
+e.g. SAP
+
+Fix
+* use a message bus to talk to the 'vendor ruler'(SAP)
+  * Now we have "vendor app as a service"
+
+
+### Big bang architecture  /aka bug up front design
+
+010_architecture_antipatterns_part_1.mp4
+
+Designing the entire architecture at the beginning of the project when you know least about the system
+
+remediation:
+* only architect what is absolutely necessary to get the project started and on the right track
+* let the architecture evolve throughout the project as you discover and learn more about the system
+* don't forget the following things change constantly, and so must the architecture:
+  * requirements
+  * technology
+  * business needs
