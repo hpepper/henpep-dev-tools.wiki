@@ -413,3 +413,38 @@ remediation:
   * requirements
   * technology
   * business needs
+
+
+### armchair architecture
+011_architecture_antipatterns_part_2.mp4
+* aka 'paper architect' because all it creates is paper, without code
+* aka 'ivory tower architect'; decision are brought down from on high without any knowledge of what is going in in the software.
+
+* whiteboard sketches are handed off as final architecture standards without proving out the design
+  * Occurs when you have non-coding architect
+    * You have to understand the feasibility of the architecture
+  * occurs when architects are not involved in the full project lifecycle
+  * occurs when architects don't know what they are doing
+
+how to avoid:
+* stay current and try to carve out some coding for yourself, even it it is proof-of-concept code.
+  * or try to find time to code review
+* the best architects are the ones who have been in the trenches themselves and know the fallout from bad architecture decisions
+* be careful not to release architecture decisions and standards too early
+* be sure to be an integral part of your development team
+
+### playing with new toys
+011_architecture_antipatterns_part_2.mp4
+
+### spider web architecture
+011_architecture_antipatterns_part_2.mp4
+
+### infinity architecture
+011_architecture_antipatterns_part_2.mp4
+
+### groundhog day
+011_architecture_antipatterns_part_2.mp4
+
+### stovepipe architecture
+011_architecture_antipatterns_part_2.mp4
+
