@@ -6,6 +6,8 @@
 
 * [10 Common Software Architectural Patterns in a nutshell](https://towardsdatascience.com/10-common-software-architectural-patterns-in-a-nutshell-a0b47a1e9013)
 
+* It is your responsibility as an architect to present the options and clearly articulate the pros and cons of each and recommend the best solution for the situation
+
 ### Vocabulary
 
 * Business logic - 
