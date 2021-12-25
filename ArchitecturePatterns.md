@@ -512,3 +512,17 @@ avoidance techniques
 ### stovepipe architecture
 011_architecture_antipatterns_part_2.mp4
 
+an ad-hoc collection of ill-related ideas, concepts, and components that leads to a brittle architecture
+
+symptoms:
+
+* lack of proper abstraction
+* lack of an integration solution
+  * [integration, seems to mean; how components talk to each other. And that the same communication method should be used as widely as feasible]
+* lack of architecture guidance
+* architectures that are difficult to change, difficult to maintain, and break every time you change something
+
+related anti-patterns, that tend to lead to stovepipe architecture:
+
+* architecture by implication
+* witches brew
