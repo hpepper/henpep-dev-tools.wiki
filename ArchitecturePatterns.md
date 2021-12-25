@@ -526,3 +526,26 @@ related anti-patterns, that tend to lead to stovepipe architecture:
 
 * architecture by implication
 * witches brew
+
+## Tools
+
+012_tooling_and_documentation.mp4
+
+* Pick the best tool for the job & the lifecycle station(where you are at in the lifecycle)
+* reevaluate when friction appears
+* invest in suitable replacements
+* build anti-corruption layers
+
+## Documentationa
+
+012_tooling_and_documentation.mp4
+
+* UML - Fowler distilled
+* MDA - Model driven architechture
+
+* Have a docs directory - root of all documents
+* subfolders
+  * current - useful enough to update
+    * As soon as it stops being worth your time to update these, then move them to archeology
+  * archeology - interesting historical artifacts
+    * for figuring out: why are we doing it a certain way instead of different way.
