@@ -436,6 +436,8 @@ how to avoid:
 ### playing with new toys
 011_architecture_antipatterns_part_2.mp4
 
+* incorporating unproven technologies into an architecture that don't really fir the problem at hand
+
 ### spider web architecture
 011_architecture_antipatterns_part_2.mp4
 
