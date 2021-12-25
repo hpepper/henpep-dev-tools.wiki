@@ -436,7 +436,21 @@ how to avoid:
 ### playing with new toys
 011_architecture_antipatterns_part_2.mp4
 
-* incorporating unproven technologies into an architecture that don't really fir the problem at hand
+* incorporating unproven technologies into an architecture that don't really fit the problem at hand
+
+Be careful about being the pioneer, because you are finding all the edge cases
+
+remediation
+* when introducing a new technology, ask yourself:
+  * purpose?: what value is it delivering
+  * proven?: is this a proven technology for your situation?
+  * overlap: is there something  we have that is already supplying this functionality?
+  * feasibility: does you team have the skills necessary for the technology?
+
+
+* RDA - resume driven architecture
+  * When an architect wants to expand their resume the pick up the new technology
+
 
 ### spider web architecture
 011_architecture_antipatterns_part_2.mp4
