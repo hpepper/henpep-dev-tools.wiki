@@ -549,3 +549,36 @@ related anti-patterns, that tend to lead to stovepipe architecture:
     * As soon as it stops being worth your time to update these, then move them to archeology
   * archeology - interesting historical artifacts
     * for figuring out: why are we doing it a certain way instead of different way.
+
+## Integration architecture
+
+* Enterprise Integration Patterns is a book by Gregor Hohpe and Bobby Woolf
+
+### Integration styles
+
+* file transfer
+  * pro:
+    * universal integration style
+    * integration simplicity
+    * system decoupling and system abstraction
+  * con: 
+    * file-based processing is expensive
+    * error processing
+    * timeliness of data synchronization
+    * data-only transfer
+* shared database
+  * pro: 
+    * near-universal integration via SQL
+    * system abstraction
+    * system decoupling
+  * con: 
+    * cannot use persistence caching (ORM)
+    * performance bottleneck issues
+    * schema change issues
+    * data ownership issues
+* remote procedure invocation
+  * pro: 
+  * con: 
+* messaging
+  * pro: 
+  * con: 
