@@ -572,13 +572,29 @@ related anti-patterns, that tend to lead to stovepipe architecture:
     * system abstraction
     * system decoupling
   * con: 
-    * cannot use persistence caching (ORM)
+    * cannot use persistence caching (ORM) Object Relational M
     * performance bottleneck issues
     * schema change issues
     * data ownership issues
+      * tightly couple
 * remote procedure invocation
+  * what
+    * web service
+      * rest
+      * corba
   * pro: 
+    * data encapsulation and ownership
+    * external integration via web services
+    * mateure framworks  and tools
   * con: 
+    * tight system coupling due to dependency on service availability and location knowledge
+    * poor asynchronous comminications
 * messaging
   * pro: 
+    * 
+    * 
+    * 
   * con: 
+    * 
+    * 
+    * 
