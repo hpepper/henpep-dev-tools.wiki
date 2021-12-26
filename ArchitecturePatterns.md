@@ -585,16 +585,17 @@ related anti-patterns, that tend to lead to stovepipe architecture:
   * pro: 
     * data encapsulation and ownership
     * external integration via web services
-    * mateure framworks  and tools
+    * mature frameworks  and tools
   * con: 
     * tight system coupling due to dependency on service availability and location knowledge
-    * poor asynchronous comminications
+    * poor asynchronous communications
 * messaging
   * pro: 
-    * 
-    * 
-    * 
+    * asynchronous and reliable messaging
+    * highly decoupled systems
+    * excellent scalability capability
+    * monitoring
   * con: 
-    * 
-    * 
-    * 
+    * external integration beyond firewall
+    * implementation and testing complexity
+    * cross platform standards still evolving
