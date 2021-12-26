@@ -599,3 +599,23 @@ related anti-patterns, that tend to lead to stovepipe architecture:
     * external integration beyond firewall
     * implementation and testing complexity
     * cross platform standards still evolving
+
+
+## Enterprise architecture(EA) context
+
+014_enterprise_architecture_concepts_and_fundamentals.mp4
+
+About identifying and addressing the gap between capabilities and the business goal
+
+Primary goals:
+
+* to facilitate change
+
+Specific goals:
+
+* provide strategic technical and architecture vision and direction
+  * How to we get from current it to business goal
+* lead architecture transformation and organizational change
+* ensure IT capabilities match business needs and goals
+* establish architecture and process oversight and governance
+* communicate goals, metrics and value across the organization
