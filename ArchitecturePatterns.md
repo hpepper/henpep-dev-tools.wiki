@@ -11,6 +11,7 @@
 ### Vocabulary
 
 * Business logic - 
+* ATAM - Arcitechture tradeoff analysis method
 
 ## Pattern Overview
 
