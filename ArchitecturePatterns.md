@@ -620,3 +620,8 @@ Specific goals:
 * ensure IT capabilities match business needs and goals
 * establish architecture and process oversight and governance
 * communicate goals, metrics and value across the organization
+
+
+### ATAM
+
+014_enterprise_architecture_concepts_and_fundamentals.mp4
