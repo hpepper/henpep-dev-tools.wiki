@@ -19,49 +19,126 @@
 * Message topic -
 * Message queue - 
 
+### Architecture patterns vs Design patterns
+
+TODO
+
+
+
 ## Pattern Overview
 
 Pattern usage:
 
-* layered architecture pattern
-  * Enable autonomy of components, different teams can own different layers and only have to worry about the interface for the neighbor layers
-  * One layer focuses only on a single concept.
-    * Does this also make it easier to maintain?
+* Blackboard pattern
+  * Use
+    * Speech recognition
+    * protein structure identification
+    * summer signal interpretation
+  * components
+    * blackboard
+    * knowledge source
+    * controller
+  * See: https://youtu.be/BrT3AO8bVQY?t=566
+  * looks for data with e.g. pattern matching
+  * Questions
+    * A mix of producer-consumer with controller?
+  * http://www.openloop.com/softwareEngineering/patterns/architecturePattern/arch_Blackboard.htm
+  * https://medium.com/coinmonks/blackboard-pattern-ed3981551908
+* Broker pattern
+  * Use
+    * message broker software,  e.g. AMQP
+    * Connecting a client to a server, where different clients can request different services
+    * e.g one client might need mass calculation on a car, where another client might need cost calculation on the car?
+  * structure distributed systems with decoupled components
+    * these components can interact with remote service invocation
+  * Broker coordinate is responcible for the coordination of the communication among components
+  * 1. servers publish their capabilities to a broker
+  * 2. clients request a service from the broker
+  * 3. the broker the redirects the client to a suitable server
+  * The client doesn't know anything about the server, just the broker, so the servers can be replaced
+  * allows for dynamic change/addition/delition/relocation of objects and makes distribution transparent to the developer
+  * Downside
+    * requires stanadization of service descriptions
+  * Isn't this also a specialization of the 'layer pattern' where here there are only three layers and the server layer can be represented by multiple servers/components.
+  * It also seems like a client-server with a broker in between.
 * Client-Server pattern
+  * Use:
+    * e-mail
+    * banking
+    * document sharing
   * How is this different from the layer?
     * Is the only difference that the server can have multiple clients?
     * A client server could be one way that two layers communicate?
   * Situations where multiple components connect to a single component for results to queries.
 * Controller-Agent pattern
   * Distributed services
-* Pipe-filter pattern
-  * How is this different to the layer pattern, isn't this just a one-way layer pattern?
-  * Buffering
-  * Synchronization?
-  * Flowing data through components, where the components should only know how to receive and how to send to their neighbors
-* Broker pattern
-  * The client doesn't know anything about the server, just the broker, so the servers can be replaced
-  * Load balancing
-  * Isn't this also a specialization of the 'layer pattern' where here there are only three layers and the server layer can be represented by multiple servers/components.
-  * It also seems like a client-server with a broker in between.
+* Event-bus pattern
+  * Use
+    * andoid development
+    * e-commerce applications
+    * notification services
+  * Recieve events, publish them to listeners
+  * Questions
+    * How is this different from the 'broker pattern'?
+      * It sounds very much like a specialized broker pattern, to me.
+* event-driven architecture
+* Interpreter
+  * Questions
+    * What is the concept here?
+    * What is the difference to the 'pipe-filter' pattern
+* layered architecture pattern
+  * Enable autonomy of components, different teams can own different layers and only have to worry about the interface for the neighbor layers
+  * One layer focuses only on a single concept.
+    * Does this also make it easier to maintain?
+* microkernel architecture
+  * good architecture when you have a lot of exceptions (in business flow?)
+    * useful for systems that have custom processing or processing is susceptible to change
+  * plug-in modules can easily be added and removed
+  * supports evolutionary design
+  * easily adapts to changing requirements
+  * easily adaptable into another pattern
+* Microservices architecture
+  * Use
+    * ?
+* Model-View-Controller pattern
+  * Seems like a special version of the 'pipe-filter pattern' where one of the components can receive messages from both of the other components.
 * Peer-to-peer pattern
+  * Use
+    * File sharing network
+    * multimedia protocols
+    * crypto currency
+  * Support de-cantralized computing
+  * highly robust in a failure of any given node
+  * highly scalable
+  * no guarentee of quality of service
+  * security is dificult to ensure
   * All agreements have to be negotiated, no component can dictate anything to another component.
   * Questions
     * 'Client-server' has been pushed into a single layer?
     * Can the server aspect have multiple foreign clients connected, in a single instance
       * Or will each server instance always have both the server and client component in the client-server component?
-* Event-bus pattern
-  * Questions
-    * How is this different from the 'broker pattern'?
-      * It sounds very much like a specialized broker pattern, to me.
-* Model-View-Controller pattern
-  * Seems like a special version of the 'pipe-filter pattern' where one of the components can receive messages from both of the other components.
-* Blackboard pattern
-  * Questions
-    * A mix of producer-consumer with controller?
-* Interpreter
-  * Questions
-    * What is the concept here?
+* Pipe-filter pattern
+  * Devides complex processing tasks into a series of simpler tasks, called filters
+  * Use: e.g. Compilers
+  * How is this different to the layer pattern, isn't this just a one-way layer pattern?
+  * Buffering
+  * Synchronization?
+  * Flowing data through components, where the components should only know how to receive and how to send to their neighbors
+  * Useful for smaller deterministic systems with a distinct processing flow
+  * filters can easily be added and removed
+  * provides for a high level of decoupling
+    * de-coupled - easy to add or remove component
+  * support evolutionary design
+  * able to easily adapt to changing requirements
+  * can easily be incorporated into another pattern
+* service-oriented architecture
+* space-based architecture
+  * Implementation is very complex
+  * it's all about variable scalability...
+  * good for applications that have variable load or inconsistent peak times
+  * not a good fit for traditional large-scale relational database systems
+  * relatively complex and expensive pattern to implement
+  
 
 |                 | Layered | Event-driven | Microkernel | Microservices | space-based |
 | --------------- | ------- | ------------ | ----------- | ------------- | ----------- |
@@ -146,7 +223,7 @@ We have(all individual):
 * Event - (Ric15,p12)
   * initial event - sent from the client to the event mediator
   * processing event - generated by the event mediator and recieved by the event processing components.
-* even queue - 
+* event queue - 
 * event mediator - seems to hold all steps related to each intial event(Ric15,p14)
   * responsible for orchestrating the steps contained with the initial event(Ric15,p13)
   * it knows of the steps required to process the inital event(Ric15,p13)
