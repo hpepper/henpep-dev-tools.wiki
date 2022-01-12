@@ -531,6 +531,25 @@ such as the fireable method that will return a list of personnel eligible for te
 
 The GoF book says the Visitor pattern should, “Represent an operation to be performed on the elements of an object structure. Visitor lets you define a new operation without changing the classes of the elements on which it operates.”
 
+## Other design patterns
+
+### Model-view-control patterns
+
+* model - is the core component.
+  * It represents knowledge.
+  * It contains and manages the (business) logic, data, state, and rules of an application.
+* view - is a visual representation of the model.
+  * Examples of views are a computer GUI, the text output of a computer terminal, a smartphone's application GUI, a PDF document, a pie chart, a bar chart, and so forth.
+  * The view only displays the data; it doesn't handle it.
+* controller - is the link/glue between the model and view.
+  * All communication between the model and the view happens through a controller.
+
+1. The user triggers a view by clicking (typing, touching, and so on) a button
+2. The view informs the controller of the user's action
+3. The controller processes user input and interacts with the model
+4. The model performs all the necessary validation and state changes and informs the controller about what should be done
+5. The controller instructs the view to update and display the output appropriately, following the instructions that are given by the model
+
 ## Language specific Idioms
 ## Computer specific Idioms
 ## Organizational patterns
@@ -538,3 +557,5 @@ The GoF book says the Visitor pattern should, “Represent an operation to be pe
 ## Process patterns
 
 ## Analysis patterns
+
+
