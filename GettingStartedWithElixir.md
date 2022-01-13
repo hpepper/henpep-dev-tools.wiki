@@ -102,6 +102,19 @@ See: https://medium.com/coletiv-stories/quick-tips-tools-for-analysing-erlang-el
 2. iex
 3. :crashdump_viewer.start
 
+
+## Debugging
+
+### Debugging messaging
+
+#### show all messages in the inbox
+
+```
+messages = :erlang.process_info(self(), :messages)
+IO.inspect(messages, label: "messages")
+```
+
+
 ## Troubleshooting
 
 ### Troubleshooting telemetry
