@@ -15,7 +15,11 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 
 
 ### Inline code documentation
+
+* https://www.doxygen.nl/manual/starting.html
 * https://www.stack.nl/~dimitri/doxygen/manual/autolink.html
+
+1. doxygen -g doxygen.cfg
 
 ### Debugging with VS Code
 
