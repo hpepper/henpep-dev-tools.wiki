@@ -88,6 +88,17 @@ std::list<MyClass> :+1: The add operation will instantiate a new MyClass, then c
 std::map<std::string, SpriteInfo*> m_mapNameToSprite;
 ```
 
+Itterate:
+
+```
+for (STRING_MAP::const_iterator it = story_design_map.cbegin(); it != story_design_map.cend(); ++it)
+{
+    send_dt(request, it->first);
+    send_dd(request, it->second);
+}
+```
+
+
 ## Uncategorized operations
 
 #### Command line parameters
