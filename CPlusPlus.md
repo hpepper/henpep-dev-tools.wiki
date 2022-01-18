@@ -98,6 +98,21 @@ for (STRING_MAP::const_iterator it = story_design_map.cbegin(); it != story_desi
 }
 ```
 
+* Extract and delete
+```
+   STRING_PAIR returnPair;
+   STRING_MAP::iterator it;
+
+    returnPair.first = key;
+    returnPair.second = "";
+
+    it = story_design_map->find(key);
+    if (it != story_design_map->end())
+    {
+        returnPair.second = it->second;
+        story_design_map->erase(it);
+    }
+```
 
 ## Uncategorized operations
 
