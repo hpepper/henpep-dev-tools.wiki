@@ -91,6 +91,14 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
 
 ### WebSocket Client
 
+## Messaging
+
+#### Show all messages in inbox
+
+```
+messages = :erlang.process_info(self(), :messages)
+IO.inspect(messages, label: "messages")
+```
 
 ## Tools
 
