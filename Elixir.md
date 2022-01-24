@@ -1376,6 +1376,19 @@ AST
 * location - This option controls whether run-time errors from a macro are reported from the caller or inside the quote.
   * By setting this option to :keep, error messages report specific lines in the macro that cause the error, rather than the line of the callsite.
 
+### Compilation
+
+* https://blog.appsignal.com/2021/10/05/under-the-hood-of-macros-in-elixir.html
+
+1. Parsing - The Elixir source code (program) is parsed into an AST, which we will call the initial AST.
+2. Expansion - The initial AST is scanned and macro calls are identified. Macros are executed. Their output (AST) is injected and expanded into the callsite. Expansion occurs recursively, and a final AST is generated.
+3. Bytecode generation phase - After the final AST is generated, the compiler performs an additional set of operations that eventually generate and execute BEAM VM bytecode.
+
+#### Expansion
+
+* Macro expansion occurs recursively, meaning that Elixir will continue expanding a macro until it reaches its most fundamental AST form.
+* As macros expand right before bytecode is generated, they can modify a program's behavior during compile-time.
+
 ### Macro
 
 * A macro is Elixir code that runs at compile time.
@@ -1384,11 +1397,14 @@ AST
 * A macro takes an internal representation of your source code as input and can create alternative output.
 * The tree form of the quoted expressions is created by nesting three-element tuples[Cai18,p219]
 
-Elixir macros are inspired by LISP and should not be confused with C-style macros. Unlike C/C++ macros, which work with pure text, Elixir macros work on abstract syntax tree (AST) structure, which makes it easier to perform nontrivial manipulations of the input code to obtain alternative output. Of course, Elixir provides helper constructs to simplify this transformation.
-
-Elixir macros are something of a black art, but they make it possible to flush out nontrivial boilerplate at compile time and extend the language with your own DSL-like constructs.
+* Elixir macros are inspired by LISP and should not be confused with C-style macros.
+  * Unlike C/C++ macros, which work with pure text, Elixir macros work on abstract syntax tree (AST) structure, which makes it easier to perform nontrivial manipulations of the input code to obtain alternative output.
+  * Of course, Elixir provides helper constructs to simplify this transformation.
+* Elixir macros are something of a black art, but they make it possible to flush out nontrivial boilerplate at compile time and extend the language with your own DSL-like constructs.
+* Macros contain two contexts — a macro context and a caller context:
 
 #### Abstract Syntax Trees(AST) - Quoted Expressions
+
 [Cai18,p218]
 
 * literals - has the same value before and after after quoting them.
