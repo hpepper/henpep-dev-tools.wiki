@@ -568,23 +568,6 @@ process_xml(Model, Xml) ->
 ```
 
 
-### Macro
-
-* A macro is Elixir code that runs at compile time.
-  * macros are expanded before compile time.
-  * evaluating the macro code and then replacing the call to the macro by the outcome of evaluating the macro[p222]
-* A macro takes an internal representation of your source code as input and can create alternative output.
-* The tree form of the quoted expressions is created by nesting three-element tuples[Cai18,p219]
-
-Elixir macros are inspired by LISP and should not be confused with C-style macros. Unlike C/C++ macros, which work with pure text, Elixir macros work on abstract syntax tree (AST) structure, which makes it easier to perform nontrivial manipulations of the input code to obtain alternative output. Of course, Elixir provides helper constructs to simplify this transformation.
-
-Elixir macros are something of a black art, but they make it possible to flush out nontrivial boilerplate at compile time and extend the language with your own DSL-like constructs.
-
-#### Abstract Syntax Trees(AST) - Quoted Expressions
-[Cai18,p218]
-
-* literals - has the same value before and after after quoting them.
-
 
 ## Process
 
@@ -1383,6 +1366,32 @@ AST
   [1, 2]                              # operation arguments
 }
 ```
+* unquote -Toggles the unquoting behavior in quote. 
+  * By disabling it, any unquote call is converted to an AST of the macro call (as with any other macro/function call).
+  * This defers the evaluation of unquote to a later point.
+* bind_quoted Disables unquoting behavior in the quote and binds given variables in the body of quote.
+  * Binding moves the variable initialization into the body of quote.
+  * bind_quoted adds a "copy" of X(the var) into the body of quote by assigning it in the body of quote.
+    * In a macro, this is equivalent to binding the variable to the caller context, as the variable is initialized during the evaluation of the callsite.
+
+### Macro
+
+* A macro is Elixir code that runs at compile time.
+  * macros are expanded before compile time.
+  * evaluating the macro code and then replacing the call to the macro by the outcome of evaluating the macro[p222]
+* A macro takes an internal representation of your source code as input and can create alternative output.
+* The tree form of the quoted expressions is created by nesting three-element tuples[Cai18,p219]
+
+Elixir macros are inspired by LISP and should not be confused with C-style macros. Unlike C/C++ macros, which work with pure text, Elixir macros work on abstract syntax tree (AST) structure, which makes it easier to perform nontrivial manipulations of the input code to obtain alternative output. Of course, Elixir provides helper constructs to simplify this transformation.
+
+Elixir macros are something of a black art, but they make it possible to flush out nontrivial boilerplate at compile time and extend the language with your own DSL-like constructs.
+
+#### Abstract Syntax Trees(AST) - Quoted Expressions
+[Cai18,p218]
+
+* literals - has the same value before and after after quoting them.
+
+
 
 ## Trouble shooting
 
