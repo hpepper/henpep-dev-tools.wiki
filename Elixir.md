@@ -1358,7 +1358,31 @@ and config tuples: https://hexdocs.pm/config_tuples/readme.html
 
 
 
+## Metaprogramming
 
+* https://blog.appsignal.com/2021/09/07/an-introduction-to-metaprogramming-in-elixir.html
+
+Used for:
+
+1. Move computations from run-time to compile-time
+2. Generate code using compile-time computations
+3. Enable self-modifying code
+
+* Compile-time is the stage at which source code converts to binary code or intermediate binary code for a machine or virtual machine to execute.
+* Run-time refers to when code executes.
+
+* In Elixir, metaprogramming allows developers to leverage existing features to build new features that suit their individual business requirements.
+
+* When a macro is first declared, the arguments of that macro are automatically converted into AST so that you don't need to parse the arguments manually. The arguments will not be evaluated beforehand.
+
+AST
+```
+{
+  :+,                                 # operation name,
+  [context: Elixir, import: Kernel],  # metadata,
+  [1, 2]                              # operation arguments
+}
+```
 
 ## Trouble shooting
 
