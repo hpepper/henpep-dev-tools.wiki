@@ -1403,6 +1403,22 @@ AST
 * Elixir macros are something of a black art, but they make it possible to flush out nontrivial boilerplate at compile time and extend the language with your own DSL-like constructs.
 * Macros contain two contexts — a macro context and a caller context:
 
+
+```
+1 defmacro foo do
+2  # This is the macro's context, this is executed when the macro is called
+3
+4  # This is the return value of the macro (AST)
+5  quote do
+6    # This is the caller's context, this is executed when the callsite is called
+7  end
+8end
+```
+* The caller's context is the behavior declared in the quote. 
+  * The quote generated AST is the macro's output and is injected into and expanded at the callsite.
+  * The behavior defined under the caller's context 'belongs' to the caller, not the module where the macro is defined.
+
+
 #### Abstract Syntax Trees(AST) - Quoted Expressions
 
 [Cai18,p218]
