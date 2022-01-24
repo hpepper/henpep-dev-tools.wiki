@@ -1373,6 +1373,8 @@ AST
   * Binding moves the variable initialization into the body of quote.
   * bind_quoted adds a "copy" of X(the var) into the body of quote by assigning it in the body of quote.
     * In a macro, this is equivalent to binding the variable to the caller context, as the variable is initialized during the evaluation of the callsite.
+* location - This option controls whether run-time errors from a macro are reported from the caller or inside the quote.
+  * By setting this option to :keep, error messages report specific lines in the macro that cause the error, rather than the line of the callsite.
 
 ### Macro
 
