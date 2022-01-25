@@ -1369,6 +1369,7 @@ AST
 * unquote -Toggles the unquoting behavior in quote. 
   * By disabling it, any unquote call is converted to an AST of the macro call (as with any other macro/function call).
   * This defers the evaluation of unquote to a later point.
+  * Does 'unquote' inside a 'quote' sort of mean "do not quote this part(because it is already quoted"?
 * bind_quoted Disables unquoting behavior in the quote and binds given variables in the body of quote.
   * Binding moves the variable initialization into the body of quote.
   * bind_quoted adds a "copy" of X(the var) into the body of quote by assigning it in the body of quote.
