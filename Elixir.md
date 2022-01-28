@@ -581,7 +581,7 @@ process_xml(Model, Xml) ->
   * Particularly, we have to use endless-tail recursion, to ensure that no additional memory is consumed as a result of the process calling itself over and over again.
   * If the last thing a function does is call another function, or itself, the usual stack push doesn't occur and instead a simple jump is
 performed. 
-  * This means that using tail recursion won't consume any additional memory or cause a stack overflow.
+    * This means that using tail recursion won't consume any additional memory or cause a stack overflow.
 
 ### Detect a process exit
 
@@ -630,6 +630,14 @@ iex> receive do
 Timed out. No message received in 2 seconds.
 :ok
 ```
+### Naming processes
+
+* You can register a process PID to an Atom[Bal15,p142]
+  * `Process.register(pid, :kv)`
+    * Now you can send messages via: `send :kv {:put, :a, 42, self}`
+  * I assume you can use this so you app code can always use nameing(atom) when sending data, and then it is only during init that the PID has to be registered. 
+    * and the the PID doesn't have to be passed around to all other processes that needs it.
+
 
 ## Supervisors
 A supervisor is a process whose sole responsibility is to supervise other processes[Cai18,p123].
