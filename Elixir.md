@@ -1189,6 +1189,25 @@ You can either combine both parts into a single module or you can separate them 
 * when the processing would be long running, we can use 'handle_continue/2' to do the further processing.
 * the 'state' can be any type of variable 'map, list, etc'
 
+I wonder if this is the base concept for a genserver
+
+```
+defmodule PingPong do
+  def start_link do
+    spawn_link(fn -> loop() end)
+  end
+
+  defp loop do
+    receive do
+      {:ping, sender} ->
+        send sender, {:pong, self}
+    end
+    loop
+  end
+end
+```
+
+
 ### GenServer Callback functions
 
 For both cast and call
