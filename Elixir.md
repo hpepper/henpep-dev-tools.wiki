@@ -639,6 +639,23 @@ Timed out. No message received in 2 seconds.
     * and the the PID doesn't have to be passed around to all other processes that needs it.
 
 
+### Registry
+
+* `{:via, Registry, {ElixirDrip.Registry, {:cache, <media_id>}}}`
+  *  The ':via' tuple informs the GenServer.start_link/3 function how it should register the soon-to-be spawned process.
+    * Indicate that a local register must be used instead of the ':global'
+  * 
+
+If you want to use ':via' and implement your own register, then it must support the four base functions[Cai18,p178], [Cai18,p176]:
+
+  * register_name/2
+  * unregister_name/1
+  * whereis_name/1
+  * send/2
+
+See also the source code: https://github.com/elixir-lang/registry/blob/master/lib/registry.ex
+
+
 ## Supervisors
 A supervisor is a process whose sole responsibility is to supervise other processes[Cai18,p123].
 
