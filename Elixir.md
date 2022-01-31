@@ -644,7 +644,7 @@ Timed out. No message received in 2 seconds.
 * `{:via, Registry, {ElixirDrip.Registry, {:cache, <media_id>}}}`
   *  The ':via' tuple informs the GenServer.start_link/3 function how it should register the soon-to-be spawned process.
     * Indicate that a local register must be used instead of the ':global'
-  * 
+  * See: [Process registry in Elixir: a practical example](https://www.brianstorti.com/process-registry-in-elixir/)
 
 If you want to use ':via' and implement your own register, then it must support the four base functions[Cai18,p178], [Cai18,p176]:
 
