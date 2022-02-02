@@ -100,6 +100,10 @@ messages = :erlang.process_info(self(), :messages)
 IO.inspect(messages, label: "messages")
 ```
 
+### Rabbit messaging
+
+* [Part 1: RabbitMQ for beginners - What is RabbitMQ?](https://www.cloudamqp.com/blog/part1-rabbitmq-for-beginners-what-is-rabbitmq.html#:~:text=processing%20the%20PDF.-,Exchanges,a%20queue%20and%20an%20exchange.)
+
 ## Tools
 
 ### crash dump invesigation
