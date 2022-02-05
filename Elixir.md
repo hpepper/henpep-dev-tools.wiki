@@ -40,11 +40,17 @@ Training
     * You can increase this limit by passing options with the --erl flag when starting elixir or iex , as in: iex --erl "+P 10000000"
       * http://erlang.org/doc/man/erl.html
 * behaviours - define a set of functions that a module needs to implement, and are thus tied to a module.
+* ephemeral - lasting for a very short time.
 * ETC - Erlang Term Storage
+* Expressions - each instruction will return something. (in contrast to statements, that does not necessarily return anything.)
+  * we gain some distinct advantages if everything is an expression, namely, in terms of composability[Bal15,p16]. 
+    * That is, with expressions, the concept of program flow and execution becomes more evident because we can compose parts of our programs in a way that is more readable and natural.
 * GenServer - 
+* OTP - Open Telecom Platform. a set of libraries
 * Protocols - define a set of functions that a data type must implement(,p53).
   * This means that, with protocols, we have data type polymorphism, and we're able to write functions that behave differently depending on the type of their arguments.
-* OTP - Open Telecom Platform. a set of libraries
+* Statements - typically refer to instructions where the programmer specifies to the computer or runtime to perform some action
+  * the code, itself, which instructs the performance of such actions, does not necessarily, nor inherently return anything[Bal15,p15].
 
 ## Overview
 
