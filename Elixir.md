@@ -256,6 +256,10 @@ TODO git branches, min versions etc.
     * This makes comparing atoms very efficient.
     * Since atoms are not garbage collected, don't create atoms dynamically from sources you can't control. For instance, if you're parsing a JSON response and creating a map out of it, don't use atoms for its keys—use strings instead
   * a name ended with ':' is a key in e.g. map.
+  * once you define (read use) an atom, it will point to the same memory as all the other occurrences of that atom[Bal15, p20].
+    * they are not garbage-collected,
+    * nor are they mutable.
+    * The memory used by atoms will never be freed up until the termination of the program.
 * Aliases start in upper case and are also atoms:
 * Strings in Elixir are UTF-8 encoded and are wrapped in double quotes
 * boolean operators: 
@@ -265,6 +269,11 @@ TODO git branches, min versions etc.
     * || - it returns the first value that's truthy
     * && - it returns the first falsey value
     * in both cases, in the event the stated conditions never happen, they return the last value.
+  *  In Elixir, boolean expressions return the last evaluated value.
+    * iex(12)> 1 || false
+    * 1
+    * iex(13)> true && 42
+    * 42
 * comparison: Elixir comes with all the comparison operators we’re used to: ==, !=, ===, !==, <=, >=, <, and >.
   * For strict comparison of integers and floats, use ===:
     * 2 == 2.0 - true
