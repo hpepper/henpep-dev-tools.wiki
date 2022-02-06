@@ -278,6 +278,7 @@ TODO git branches, min versions etc.
   * For strict comparison of integers and floats, use ===:
     * 2 == 2.0 - true
     * 2 === 2.0 - false
+      * Compares both the value and the type[Bal15, p22].
 * Sort order: number < atom < reference < function < port < pid < tuple < map < list < bitstring
 * variables
   * Elixir allows you to rebind a variable, which is why the following works:
