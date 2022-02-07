@@ -1063,7 +1063,12 @@ end
   * The attribute only exists at compile time, as it's replaced by its value during this process.
   * you can register attributes, which makes them accessible at runtime. For instance, Elixir registers the @moduledoc and @doc attributes, which can be used to provide documentation for modules and functions, respectively.
 
+## Sub-modules
 
+* Sub-modules are for the convenience of the developer.
+  * Behind the scene the interpetrer or compiler??? splits sub-modules out to modules and then put the proper alias in place. (So the developer wont be the wiser)
+* Sub-modules are not real. They are actually full modules, that run in their own beam.
+* So e.g. @type's defined in the parent module, are not available in the sub-module, unless you use the parent type with the full parent module path.
 
 ## Behaviours
 
