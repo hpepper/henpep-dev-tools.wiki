@@ -330,6 +330,7 @@ TODO git branches, min versions etc.
   * 'in' operator check for the presense: 1 in [0, 1, 1, 2, 3, 5] : true
   * or `if Enum.member?(["sip","sips"], sip_uri_tag) do`
   * `length/1` returns number of elements
+  * Keyword lists are just special syntax for lists of two-element tuples:    assert [foo: "bar"] == [{:foo, "bar"}] (koans)
 * [] - array
   * add element to the end: [1,2,3] ++ [4]
   * add element to at the beginning: [0 | 1,2,3]
