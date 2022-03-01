@@ -952,6 +952,10 @@ On a single line.
 
 'else' is optional.
 
+* The only things that  er falsy are:
+  * nil
+  * 0
+
 #### unless
 
 ```
