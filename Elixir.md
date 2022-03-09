@@ -362,7 +362,9 @@ TODO git branches, min versions etc.
     * `Map.has_key(dictionaryOfMessage, :via)`
   * guard has key
     * `def via_response(dictionaryOfMessage, current_message) when :erlang.is_map_key(:via, dictionaryOfMessage) do`
-* Structs - are an abstraction built on top of maps.
+* %StructName{} - Structs.
+  * the StructName is (freaky) module.
+  * are an abstraction built on top of maps.
   * See the 'Structs' sub-section further down.
 
 
