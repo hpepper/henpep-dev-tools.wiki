@@ -363,9 +363,12 @@ TODO git branches, min versions etc.
   * guard has key
     * `def via_response(dictionaryOfMessage, current_message) when :erlang.is_map_key(:via, dictionaryOfMessage) do`
 * %StructName{} - Structs.
+  * Structs are maps where the keys are pre-determined.
   * the StructName is (freaky) module.
+  * none of the protocols implemented for maps are available for structs.[Getting Started - Structs](https://elixir-lang.org/getting-started/structs.html)
   * are an abstraction built on top of maps.
   * See the 'Structs' sub-section further down.
+  * struct_var.`__struct__` will return the name of the module that defines the struct.
 
 
 
