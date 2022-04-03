@@ -288,6 +288,11 @@ TODO git branches, min versions etc.
       * 7
   * If you prepend a variable name with '_' the you indicate that there is no intention to using the variable.
     * If you use the variable you will get a compiler warning.
+* ~s - create a string
+* ~S - create a string but don't interpolate or escape characters
+* ~c - create a char list
+* ~C - create a char list but don't interpolate or escape characters
+* ~r - create a regex
 * @ - directives
   * @behaviour - TODO (I think it marks the start of @impl implementations?
   * @callback - defined 'Behaviour' (sort of abstract class kind of a thing)
