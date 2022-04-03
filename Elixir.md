@@ -291,6 +291,7 @@ TODO git branches, min versions etc.
 * ~s - create a string
 * ~S - create a string but don't interpolate or escape characters
 * ~c - create a char list
+  * `~c(a charlist created by a sigil)`
 * ~C - create a char list but don't interpolate or escape characters
 * ~r - create a regex
 * @ - directives
