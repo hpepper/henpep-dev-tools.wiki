@@ -381,12 +381,20 @@ std::string testString = "saldina@gmail.com";
 
 bool isValidEmail = regex_match(testString, regexRule);
 
-std::string lowercasePatter = "?=.*[a-z]"
-std::string uppercasePatter = "?=.*[A-Z]"
-std::string numberscasePatter = "?=.*[0-9]"
-std::string specialCharactersPatter = "?=.*[$_@]"
-std::string minCharacters = "?=.{6,}"
+// Paretnthises must be in to be able to combine multiple rules
+std::string lowercasePattern = "(?=.*[a-z])"
+std::string uppercasePattern = "(?=.*[A-Z])"
+std::string numberscasePattern = "(?=.*[0-9])"
+std::string specialCharactersPattern = "(?=.*[$_@])"
+std::string minCharactersn = "(?=.{6,})"
 
+std:string fullPattern = lowercasePattern + uppercasePattern + numberscasePattern + specialCharactersPattern + minCharactersn;
+
+std::string testStringPassword = "V3ryS3cret_";
+
+std::regex regexPasswordRule(fullPattern);
+// Use search because it is a number of rules combined, and not a single pattern.
+bool isValidPassword = regex_search(testStringPassword, regexRule);
 ```
 
 ## C++ features
