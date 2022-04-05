@@ -397,6 +397,12 @@ std::regex regexPasswordRule(fullPattern);
 bool isValidPassword = regex_search(testStringPassword, regexRule);
 ```
 
+* [C++ Weekly - Ep 62 - std::regex](https://www.youtube.com/watch?v=IOxKjqC1Ozo)
+
+```c
+
+```
+
 ## C++ features
 
 ### Lambda expressions
