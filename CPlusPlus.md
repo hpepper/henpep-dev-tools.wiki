@@ -421,7 +421,7 @@ int main()
 
     std::string testString = "123: [error] Hello World";
     std::cmatch match;
-    std::regex_match("123: [error] Hello World", match, regex_pattern);
+    std::regex_match(testString.c_str(), match, regex_pattern);
 
     dump_regex_matches(match);
 
