@@ -355,6 +355,20 @@ See:
 
 Handlers can be registered at the endpoint level and at the connection level. Endpoint handlers are copied into new connections as they are created.
 
+## RegEx
+
+* [REGEX - How to match and search any pattern or validate input? (Regular expressions 30-min course)](https://www.youtube.com/watch?v=dxJHQYtck0k)
+* [RegExStorm](https://bit.ly/RegexStorm)
+
+Special:
+
+* . - any char
+* [] - 
+* ? - 0 or 1
+* + - one or more
+* * - 0 or more
+* {} - match exactly this amount of times
+
 ## C++ features
 
 ### Lambda expressions
