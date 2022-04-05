@@ -380,6 +380,13 @@ std::regex regexRule(regexPattern);
 std::string testString = "saldina@gmail.com";
 
 bool isValidEmail = regex_match(testString, regexRule);
+
+std::string lowercasePatter = "?=.*[a-z]"
+std::string uppercasePatter = "?=.*[A-Z]"
+std::string numberscasePatter = "?=.*[0-9]"
+std::string specialCharactersPatter = "?=.*[$_@]"
+std::string minCharacters = "?=.{6,}"
+
 ```
 
 ## C++ features
