@@ -400,7 +400,40 @@ bool isValidPassword = regex_search(testStringPassword, regexRule);
 * [C++ Weekly - Ep 62 - std::regex](https://www.youtube.com/watch?v=IOxKjqC1Ozo)
 
 ```c
+// see: https://www.youtube.com/watch?v=IOxKjqC1Ozo
 
+#include <regex>
+#include <iostream>
+
+void dump_regex_matches(const std::cmatch &match)
+{
+    std::cout << "Matches:" << std::endl;
+    for (std::size_t index = 0; index < match.size(); ++index)
+    {
+        std::cout << index << ": " << match.str(index) << std::endl;
+    }
+}
+
+int main()
+{
+    // the '[^\]' means everything up until the closing square bracket.
+    std::regex regex_pattern(R"((\d+): \[([^\]]+)\] (.*))");
+
+    std::string testString = "123: [error] Hello World";
+    std::cmatch match;
+    std::regex_match("123: [error] Hello World", match, regex_pattern);
+
+    dump_regex_matches(match);
+
+}
+```
+Output:
+```
+Matches:
+0: 123: [error] Hello World
+1: 123
+2: error
+3: Hello World
 ```
 
 ## C++ features
