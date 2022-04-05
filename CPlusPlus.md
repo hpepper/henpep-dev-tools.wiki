@@ -368,6 +368,19 @@ Special:
 * + - one or more
 * * - 0 or more
 * {} - match exactly this amount of times
+* \w - maybe works [a-zA-Z0-9]+
+
+```c
+#include <string>
+#include <regex>
+
+std::string regexPattern = "\\w+\\.\\w+@\\w+\\.com";
+std::regex regexRule(regexPattern);
+
+std::string testString = "saldina@gmail.com";
+
+bool isValidEmail = regex_match(testString, regexRule);
+```
 
 ## C++ features
 
