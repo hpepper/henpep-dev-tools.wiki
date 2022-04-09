@@ -127,6 +127,11 @@ IO.inspect(messages, label: "messages")
 ```
 
 
+### RegEx
+
+* [^\w] - not word ???
+  * '^' - not
+
 ## Troubleshooting
 
 ### Troubleshooting telemetry
