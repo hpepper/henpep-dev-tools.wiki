@@ -132,6 +132,8 @@ IO.inspect(messages, label: "messages")
 * [^\w] - not word ???
   * '^' - not
 
+* Matching a range of characters using square brackets [] defines a character class. You can also specify a range of characters like a-z, as long as the start and end represent a contiguous range of code points
+
 ## Troubleshooting
 
 ### Troubleshooting telemetry
