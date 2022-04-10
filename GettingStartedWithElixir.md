@@ -138,13 +138,29 @@ IO.inspect(messages, label: "messages")
 * \s - matches spaces, tabs and newlines
 * . - matches everything except newlines.
 
+Regex groups
 * [] - matches a single character with the bracket
   * work as an 'or'
   * e.g. 'gr[ae]y' will match
     * 'gray' and 'grey'
 * [^] - will negate what is in the brackets
+* () - matches whole pattern or multiple patters if separated with '|' And captures it
+  * captures text that can be referenced by $n, where n is the capture group
+  * e.g. 'gr(a|e)y'
+  * can be used to match whole strings within the parentheses.
+  * you can embed capture groups in capture groups. ((\d+) \w)
 
 * Matching a range of characters using square brackets [] defines a character class. You can also specify a range of characters like a-z, as long as the start and end represent a contiguous range of code points
+
+Quantifiers
+
+* '+' - One or more.
+* '*' - zero or more.
+* '?' - none or one. (0 or 1 time)
+* {n,m} - between n and m times.
+  * {1,5}  - between 1 and 5, both included.
+  * {2,} - at least two times, but no upper limit.
+  * {8} - exactly 8 times.
 
 ## Troubleshooting
 
