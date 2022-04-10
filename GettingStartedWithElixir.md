@@ -132,6 +132,18 @@ IO.inspect(messages, label: "messages")
 * [^\w] - not word ???
   * '^' - not
 
+* \w - matches letters, numbers and underscores
+  * [Regex Basics | Match, Extract, and Clean Text](https://www.youtube.com/watch?v=jCAyQ7C71m4)
+* \d - matches digit
+* \s - matches spaces, tabs and newlines
+* . - matches everything except newlines.
+
+* [] - matches a single character with the bracket
+  * work as an 'or'
+  * e.g. 'gr[ae]y' will match
+    * 'gray' and 'grey'
+* [^] - will negate what is in the brackets
+
 * Matching a range of characters using square brackets [] defines a character class. You can also specify a range of characters like a-z, as long as the start and end represent a contiguous range of code points
 
 ## Troubleshooting
