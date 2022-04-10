@@ -162,6 +162,11 @@ Quantifiers
   * {2,} - at least two times, but no upper limit.
   * {8} - exactly 8 times.
 
+Anchors
+
+* '^' - pattern appears at the beginning of the string
+* '$' - pattern appears at the ed of the string
+
 ## Troubleshooting
 
 ### Troubleshooting telemetry
