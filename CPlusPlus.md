@@ -505,6 +505,12 @@ See: 'C++ Templates and the STL' in LinkedIn learning.
   * template <class> T>
   * 'T' is an alias
 
+## WebAssembly
+
+* [WebAssembly](https://webassembly.org/)
+* [Web assembly wikipedia](https://en.wikipedia.org/wiki/WebAssembly)
+* https://developer.mozilla.org/en-US/docs/WebAssembly
+
 ## Troubleshooting
 
 #### error: aggregate ‘std::ofstream cFile’ has incomplete type and cannot be defined
