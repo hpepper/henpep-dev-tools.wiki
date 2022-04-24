@@ -1,3 +1,11 @@
 # Web Assembly (C++)
 
-* https://github.com/emscripten-core/emscripten/wiki/Porting-Examples-and-Demos
+
+## Introduction
+
+### References
+
+* [Porting Examples and Demos](https://github.com/emscripten-core/emscripten/wiki/Porting-Examples-and-Demos)
+
+* [Emscripten Tutorial for Web Developers](https://www.youtube.com/watch?v=WHwl8mqVRUg)
+
