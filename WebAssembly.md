@@ -15,6 +15,10 @@
 
 ### Testing emscript output
 
+#### Tutorial
+
+* https://emscripten.org/docs/getting_started/Tutorial.html#tutorial
+
 * python -m http.server
 
 ## Using Qt
