@@ -1,10 +1,30 @@
+# Qt quick notes
 
-## References
+## Introduction
+
+### References
+
 * http://doc.qt.io/qt-5/qtwidgets-mainwindows-application-example.html
 * http://doc.qt.io/qt-5/qtwidgets-tutorials-notepad-example.html
 * http://doc.qt.io/qt-5/examples-widgets.html
 * http://doc.qt.io/qt-5/mainwindow.html
 
+### Installation
+
+#### Installing Qt 5
+
+* https://doc.qt.io/qt-5.15/
+
+1. Go to https://www.qt.io/download
+2. Click on: 'Go open source'
+3. Click: 'Download the Qt Online Installer' (a fair bit down)
+4. click on 'Download'
+
+### Upgrade to Qt 6
+
+* https://doc.qt.io/qt-6/portingguide.html
+
+### Notes
 
 Source: https://forum.qt.io/topic/47930/main-window-class-vs-widget-class/4
 When working with widgets the practical choice is between QMainWindow, QWidget and QDialog.
@@ -17,8 +37,12 @@ QWidget is the generic choice when you don't need any of the above capabilities.
 
 Depending on an app type there's usually a single QMainWidget used for the main app window, several smaller QWidget based windows as docks, visualization and tool windows and occasional QDialogs for "talking" to the user.
 
+## Tools
 
-## qmake
+* qtdialog
+* qmake
+
+### qmake
 
 * /path/to/qt/installation/5.7/gcc_64/bin/qmake -makefile -o Makefile /path/to/sysinfoproject/ch02-sysinfo.pro
 * make
@@ -28,7 +52,7 @@ Depending on an app type there's usually a single QMainWidget used for the main 
 properly handle your signals and slots.
 
 
-### qmake project file .pro
+#### qmake project file .pro
 
 * '#' : comment line
 * = : This operator sets the variable to the value.
@@ -60,7 +84,7 @@ windows|unix {
 * exists(filename) : This function tests the existence of the filename . qmake also provides the ! operator, which means you can write !exist(myfile)
 * include(filename) : This function includes the content of another .pro file.
 
-### qmake cli
+#### qmake cli
 
 * qmake -makefile -o Makefile project.pro
   * -makefile: generate a 'Makefile' based on your project.pro file.
@@ -107,7 +131,7 @@ A: You have to run the local install instead of the system install
 * By default items will be arranged according to the flow property. The default value of the flow property is GridLayout.LeftToRight.
 
 
-# Troubleshooting
+## Troubleshooting
 
 #### invalid use of incomplete type 'class QStatusBar'
 See: https://forum.qt.io/topic/58057/solved-invalid-use-of-incomplete-type-class-ui-mainwindow/2
