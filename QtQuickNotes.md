@@ -19,6 +19,8 @@
 2. Click on: 'Go open source'
 3. Click: 'Download the Qt Online Installer' (a fair bit down)
 4. click on 'Download'
+5. chmod +x ~/Downloads/qt-unified-linux-x64-4.3.0-1-online.run
+6. ~/Downloads/qt-unified-linux-x64-4.3.0-1-online.run
 
 ### Upgrade to Qt 6
 
