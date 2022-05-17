@@ -44,3 +44,18 @@
 ### RabbitMQ
 
 * https://dev.to/koddr/working-with-rabbitmq-in-golang-by-examples-2dcn
+
+## Networking
+
+### Websocket
+
+* https://github.com/gorilla/websocket
+
+To use it:
+
+1. Add `"github.com/gorilla/websocket"` to the codes `import()` section
+2. run: go mod init example.com/m/v2
+3. go mod tidy
+
+and now you can build.
+
