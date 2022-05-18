@@ -59,3 +59,13 @@ To use it:
 
 and now you can build.
 
+### protobuf
+
+1. go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+2. protoc -I=. --go_out=. ./webrtc.api.proto
+3. go mod tidy
+
+* https://stackoverflow.com/questions/61666805/correct-format-of-protoc-go-package
+* https://stackoverflow.com/questions/70586511/protoc-gen-go-unable-to-determine-go-import-path-for-simple-proto
+* https://software-factotum.medium.com/protobuf-and-go-handling-oneof-field-type-172ca780ec47
+
