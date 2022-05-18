@@ -62,7 +62,7 @@ and now you can build.
 ### protobuf
 
 1. go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
-2. protoc -I=. --go_out=. ./webrtc.api.proto
+2. protoc -I=. --go_out=. ./my.api.proto
 3. go mod tidy
 
 * https://stackoverflow.com/questions/61666805/correct-format-of-protoc-go-package
