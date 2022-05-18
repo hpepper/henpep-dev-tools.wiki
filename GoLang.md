@@ -62,6 +62,7 @@ and now you can build.
 ### protobuf
 
 1. go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+2. add `option go_package = "./mypkgname";` to the .proto file
 2. protoc -I=. --go_out=. ./my.api.proto
 3. go mod tidy
 
