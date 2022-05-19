@@ -1,5 +1,12 @@
 # VoIP
 
+
+```mermaid
+flowchart TD
+  A[Deploy] --> B{Is it friday?};
+  B -- Yes --> C[Do not deploy!];
+```
+
 ## SIP
 
 * https://opensips.org/
