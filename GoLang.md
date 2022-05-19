@@ -40,10 +40,20 @@
 
 ### Structures
 
+#### Bytes
+
+* https://yourbasic.org/golang/convert-string-to-byte-slice/
+
+
 ## Scratch pad notes
 
 * multi threads : https://gobyexample.com/goroutines
 * IPC : https://gobyexample.com/channels
+
+### Tools
+
+* https://go.dev/doc/articles/race_detector
+* https://appdividend.com/2022/01/30/golang-how-to-convert-string-to-byte-array/
 
 ### RabbitMQ
 
@@ -54,6 +64,8 @@
 ### Websocket
 
 * https://github.com/gorilla/websocket
+  * https://github.com/gorilla/websocket/tree/master/examples
+  * documentation - https://pkg.go.dev/github.com/gorilla/websocket
 * https://github.com/SamWolfs/protocol-examples/tree/main/websocket/servers/gorilla_server
 
 To use it:
@@ -79,3 +91,6 @@ and now you can build.
 ### WebRTC
 
 * https://github.com/pion/webrtc
+  * https://github.com/pion/webrtc/blob/master/examples/README.md
+  * https://github.com/pion/webrtc/tree/master/examples/rtp-to-webrtc
+  * 
