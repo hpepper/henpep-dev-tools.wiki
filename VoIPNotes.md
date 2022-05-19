@@ -17,3 +17,8 @@
   * Testing - https://ourcodeworld.com/articles/read/1526/how-to-test-online-whether-a-stun-turn-server-is-working-properly-or-not
   * utils - https://github.com/coturn/coturn/blob/master/README.turnutils
 * https://bloggeek.me/webrtc-turn/
+
+## Scratch pad
+
+* https://dwaves.de/2019/10/14/open-source-voip-for-gnu-linux-voiceoverip-softphones-via-sipgate-twinkle-twinkle-little-star/
+* 
