@@ -7,6 +7,14 @@ flowchart TD
   B -- Yes --> C[Do not deploy!];
 ```
 
+```mermaid
+  graph TD;
+      A-->B;
+      A-->C;
+      B-->D;
+      C-->D;
+```
+
 ## SIP
 
 * https://opensips.org/
