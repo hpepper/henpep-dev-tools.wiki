@@ -44,11 +44,23 @@
 
 * https://yourbasic.org/golang/convert-string-to-byte-slice/
 
+## Files
+
+### JSON
+
+* https://gobyexample.com/json
 
 ## Scratch pad notes
 
 * multi threads : https://gobyexample.com/goroutines
+  * https://github.com/dev-yakuza/study-golang/tree/main/goroutine
+  * https://dev-yakuza.posstree.com/en/golang/goroutine/
+  * https://medium.com/a-journey-with-go/go-goroutine-os-thread-and-cpu-management-2f5a5eaf518a
+  * https://www.geeksforgeeks.org/golang-goroutine-vs-thread/
 * IPC : https://gobyexample.com/channels
+  * https://go.dev/tour/concurrency/2
+  * https://www.educative.io/edpresso/what-are-channels-in-golang
+* sleep - https://ispycode.com/GO/Date-and-Time/Sleep
 
 ### Tools
 
@@ -67,6 +79,7 @@
   * https://github.com/gorilla/websocket/tree/master/examples
   * documentation - https://pkg.go.dev/github.com/gorilla/websocket
 * https://github.com/SamWolfs/protocol-examples/tree/main/websocket/servers/gorilla_server
+* https://yalantis.com/blog/how-to-build-websockets-in-go/
 
 To use it:
 
@@ -86,7 +99,11 @@ and now you can build.
 * https://stackoverflow.com/questions/61666805/correct-format-of-protoc-go-package
 * https://stackoverflow.com/questions/70586511/protoc-gen-go-unable-to-determine-go-import-path-for-simple-proto
 * https://software-factotum.medium.com/protobuf-and-go-handling-oneof-field-type-172ca780ec47
-
+* https://github.com/golang/protobuf/issues/205
+* https://github.com/protocolbuffers/protobuf/tree/main/examples/go/cmd/list_people
+* https://developers.google.com/protocol-buffers/docs/gotutorial
+* https://github.com/golang/protobuf
+* 
 
 ### WebRTC
 
