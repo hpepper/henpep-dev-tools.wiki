@@ -11,6 +11,7 @@
 * https://go.dev/learn/
 * [Packages](https://pkg.go.dev)
 * https://gobyexample.com/http-servers
+* https://go.dev/doc/tutorial/getting-started
 
 ### Installation
 
@@ -39,6 +40,8 @@
 * block comment: `/* */`
 
 ### Structures
+
+* https://stackoverflow.com/questions/47357201/how-to-modify-struct-fields-in-golang/47357229
 
 #### Bytes
 
@@ -72,6 +75,15 @@
 * https://dev.to/koddr/working-with-rabbitmq-in-golang-by-examples-2dcn
 
 ## Networking
+
+* DNS
+  * https://jameshfisher.com/2017/08/03/golang-dns-lookup/
+
+### TCP
+
+* https://pkg.go.dev/net/http#ListenAndServe
+* https://go.dev/src/net/lookup.go
+
 
 ### Websocket
 
