@@ -40,6 +40,10 @@
 
 ### Structures
 
+## Scratch pad notes
+
+* multi threads : https://gobyexample.com/goroutines
+* IPC : https://gobyexample.com/channels
 
 ### RabbitMQ
 
@@ -50,6 +54,7 @@
 ### Websocket
 
 * https://github.com/gorilla/websocket
+* https://github.com/SamWolfs/protocol-examples/tree/main/websocket/servers/gorilla_server
 
 To use it:
 
@@ -70,3 +75,7 @@ and now you can build.
 * https://stackoverflow.com/questions/70586511/protoc-gen-go-unable-to-determine-go-import-path-for-simple-proto
 * https://software-factotum.medium.com/protobuf-and-go-handling-oneof-field-type-172ca780ec47
 
+
+### WebRTC
+
+* https://github.com/pion/webrtc
