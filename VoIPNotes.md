@@ -18,6 +18,30 @@
   * utils - https://github.com/coturn/coturn/blob/master/README.turnutils
 * https://bloggeek.me/webrtc-turn/
 
+In order to get the coturn 'relay' to work I had to define and use the 
+/etc/turnserver.conf
+* lt-cred-mech
+* user=guest:secret
+
+* run_coturn.sh 
+```
+#!/usr/bin/bash
+
+/usr/bin/turnserver -c /etc/turnserver.conf --pidfile /run/turnserver/turnserver.pid --log-file=stdout --listening-ip=10.5.0.4 --verbose
+
+# --external-ip=  I think I needs this as well, when running in Azure, but not sure. the Tickle ICE shows the internal 10.5.0.4 IP in relay, and I'm thinking it should probably be the public IP instead shown.
+```
+
+Installstion (from memory)
+
+1. sudo apt install coturn
+2. sudo systemctl stop coturn
+3. sudo systemctl disable coturn
+
+
+
+
+
 ## Scratch pad
 
 * https://dwaves.de/2019/10/14/open-source-voip-for-gnu-linux-voiceoverip-softphones-via-sipgate-twinkle-twinkle-little-star/
