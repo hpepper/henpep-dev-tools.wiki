@@ -1,5 +1,6 @@
 # VoIP
 
+https://github.blog/2022-02-14-include-diagrams-markdown-files-mermaid/
 
 ```mermaid
 flowchart TD
@@ -13,6 +14,18 @@ flowchart TD
       A-->C;
       B-->D;
       C-->D;
+```
+
+```stl
+solid cube_corner
+  facet normal 0.0 -1.0 0.0
+    outer loop
+      vertex 0.0 0.0 0.0
+      vertex 1.0 0.0 0.0
+      vertex 0.0 0.0 1.0
+    endloop
+  endfacet
+  ...
 ```
 
 ## SIP
