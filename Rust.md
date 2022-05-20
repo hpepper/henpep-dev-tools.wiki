@@ -13,3 +13,7 @@
 * WebSocket
 * GUI
 * Audio
+
+## Unit tests
+
+* https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html
