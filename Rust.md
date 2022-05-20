@@ -24,9 +24,15 @@ https://doc.rust-lang.org/rust-by-example/hello/comment.html
 * /// - Single line documentation
 * //! - documentation block start
 
+https://doc.rust-lang.org/rust-by-example/meta/doc.html
+
+* `cargo doc` to generate documentation
+
 ## Unit tests
 
 * https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html
+
+* `cargo test` - to run unit tests.
 
 ## Installation
 
