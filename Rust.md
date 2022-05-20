@@ -15,6 +15,15 @@
 * GUI
 * Audio
 
+## Documentation
+
+https://doc.rust-lang.org/rust-by-example/hello/comment.html
+
+* // - line comment
+* /* ... */ - block comment 
+* /// - Single line documentation
+* //! - documentation block start
+
 ## Unit tests
 
 * https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html
@@ -28,3 +37,7 @@
 * ~/.cargo - 
   * This can be modified with the CARGO_HOME environment variable.
 * ~/.cargo/bin - The cargo, rustc, rustup and other commands will be added here
+
+## Scratchpad
+
+* println! is a [macro](https://doc.rust-lang.org/rust-by-example/macros.html) that prints text to the console.
