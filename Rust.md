@@ -8,6 +8,7 @@
 * How to do unit tests
 * How to do Documentation
 
+* CLI
 * Multi-threading
 * TCP/UDP
 * WebSocket
