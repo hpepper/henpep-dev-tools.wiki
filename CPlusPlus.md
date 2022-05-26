@@ -183,6 +183,7 @@ memcheck: all
 #### Open file for write
 
 ```
+#include <fstream> 
 std::ofstream cFile;
 cFile.open("myfile.txt");
 cFile << "Test text line" << std::endl;
