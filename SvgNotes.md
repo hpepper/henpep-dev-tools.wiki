@@ -1,5 +1,15 @@
 # SVG Notes
 
+## Introduction
+
+### References
+
+* https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Basic_Shapes
+
+
+
+#### Paths
+
 * https://www.w3.org/TR/SVG/paths.html
 
 
