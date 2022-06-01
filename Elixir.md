@@ -915,6 +915,29 @@ iex> division = fn
 
 ### Protocols?
 
+* https://elixir-lang.org/getting-started/protocols.html
+  * define the protocol using defprotocol 
+    * its functions and specs may look similar to interfaces or abstract base classes in other languages.
+  * add implementation using defimpl.
+    * `defimpl PROTOCOL, for: TYPE do`
+  * The output is exactly the same as if we had a single module with multiple functions.
+
+#### Example
+
+```
+defprotocol MyProtocol do
+  @spec mysize(t) :: int.t()
+  def mysize(input)
+end
+
+defimpl MyProtocol, for: BitString do
+  def mysize(string), do: byte_size(string)
+end
+```
+
+Call the above: `MyProtocol.size("test")`
+
+
 #### Enumerable
 
 * The Enum module is referred to as being eager. 
