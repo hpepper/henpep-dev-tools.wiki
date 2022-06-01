@@ -47,7 +47,8 @@ Training
     * That is, with expressions, the concept of program flow and execution becomes more evident because we can compose parts of our programs in a way that is more readable and natural.
 * GenServer - 
 * OTP - Open Telecom Platform. a set of libraries
-* Protocols - define a set of functions that a data type must implement(,p53).
+* Protocols - Allows independent developers to add new type for handling by a module.
+  * define a set of functions that a data type must implement(,p53).
   * This means that, with protocols, we have data type polymorphism, and we're able to write functions that behave differently depending on the type of their arguments.
 * Statements - typically refer to instructions where the programmer specifies to the computer or runtime to perform some action
   * the code, itself, which instructs the performance of such actions, does not necessarily, nor inherently return anything[Bal15,p15].
