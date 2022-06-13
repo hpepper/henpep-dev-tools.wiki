@@ -1452,6 +1452,7 @@ and config tuples: https://hexdocs.pm/config_tuples/readme.html
 ## Metaprogramming
 
 * https://blog.appsignal.com/2021/09/07/an-introduction-to-metaprogramming-in-elixir.html
+* Mcc15 - https://pragprog.com/titles/cmelixir/metaprogramming-elixir/
 
 Used for:
 
@@ -1464,7 +1465,10 @@ Used for:
 
 * In Elixir, metaprogramming allows developers to leverage existing features to build new features that suit their individual business requirements.
 
+* Elixir exposes the AST in a form that can be represented by Elixir’s own data structures and gave us a natural syntax to interact with it(Mcc15, p3).
+
 * When a macro is first declared, the arguments of that macro are automatically converted into AST so that you don't need to parse the arguments manually. The arguments will not be evaluated beforehand.
+
 
 AST
 ```
@@ -1484,6 +1488,8 @@ AST
     * In a macro, this is equivalent to binding the variable to the caller context, as the variable is initialized during the evaluation of the callsite.
 * location - This option controls whether run-time errors from a macro are reported from the caller or inside the quote.
   * By setting this option to :keep, error messages report specific lines in the macro that cause the error, rather than the line of the callsite.
+
+You can access the AST representation of any Elixir expression by using the quote macro(Mcc15,p3).
 
 ### Compilation
 
