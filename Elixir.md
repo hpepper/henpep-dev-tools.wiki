@@ -275,6 +275,10 @@ TODO git branches, min versions etc.
     * 1
     * iex(13)> true && 42
     * 42
+* match operator (=): is like an assertion. It succeeds if Elixir can find a way of making the left-hand side equal the right-hand side(Mcc15,p15).
+  * `a = 1` Elixir can make the match true by binding the variable a to value 1.
+  * Elixir will only change the value of a variable on the left side of an equals sign.
+    * thus `1 = a` will fail.
 * comparison: Elixir comes with all the comparison operators we’re used to: ==, !=, ===, !==, <=, >=, <, and >.
   * For strict comparison of integers and floats, use ===:
     * 2 == 2.0 - true
