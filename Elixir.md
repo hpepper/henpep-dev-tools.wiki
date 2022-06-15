@@ -6,6 +6,7 @@
 
 * Bal15 - Learning Elixir; Kenny Ballou
 * Cai18 - Mastering Elixir; André Albuquerque, Daniel Caixinha
+* Tho18 - Programming Elixir; Dave Thomas
 * Cheat sheet: https://devhints.io/elixir
 * https://livebook.manning.com/book/elixir-in-action/chapter-1/
 * https://serokell.io/blog/learn-elixir
