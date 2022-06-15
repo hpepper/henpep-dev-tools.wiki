@@ -1366,6 +1366,22 @@ See [Bal15,p174]
 
 ## Mix Bag
 
+### Regular expression
+
+Regular Expressions works same as [Perl Compatible Regular Expressions](http://www.pcre.org/)
+
+From Tho18, p28
+```
+iex> Regex.run ~r{[aeiou]}, "caterpillar"
+["a"]
+iex> Regex.scan ~r{[aeiou]}, "caterpillar"
+[["a"], ["e"], ["i"], ["a"]]
+iex> Regex.split ~r{[aeiou]}, "caterpillar"
+["c", "t", "rp", "ll", "r"]
+iex> Regex.replace ~r{[aeiou]}, "caterpillar", "*"
+"c*t*rp*ll*r"
+```
+
 ### Plug
 
 #### Purpose
