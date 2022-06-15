@@ -356,6 +356,7 @@ TODO git branches, min versions etc.
     * However, updating or adding elements to tuples is expensive because it requires creating a new tuple in memory.
   * elem(tuple,x) is zero based.
   * The general recommendation in Elixir is that tuples should hold up to four elements—anything more than that and you probably should be using another type.
+  * If you put more than four elements in a tuple you might want to start looking at Maps or Structs(Tho18,p28)
 * %{} - Map
   * similar to hashes in Ruby and dictionaries in Python.
   * To create a map, you enclose your key-value pairs in %{} , and put a => between the key and the value.
