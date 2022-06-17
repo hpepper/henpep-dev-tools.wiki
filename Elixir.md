@@ -344,6 +344,7 @@ TODO git branches, min versions etc.
   * or `if Enum.member?(["sip","sips"], sip_uri_tag) do`
   * `length/1` returns number of elements
   * Keyword lists are just special syntax for lists of two-element tuples:    assert [foo: "bar"] == [{:foo, "bar"}] (koans)
+    * Maps allow only one entry for a particular key, whereas keyword lists allow the key to be repeated(Thi18,p31).
 * [] - array
   * add element to the end: [1,2,3] ++ [4]
   * add element to at the beginning: [0 | 1,2,3]
@@ -376,6 +377,7 @@ TODO git branches, min versions etc.
     * `Map.has_key(dictionaryOfMessage, :via)`
   * guard has key
     * `def via_response(dictionaryOfMessage, current_message) when :erlang.is_map_key(:via, dictionaryOfMessage) do`
+  * Maps allow only one entry for a particular key, whereas keyword lists allow the key to be repeated(Thi18,p31).
 * %StructName{} - Structs.
   * Structs are maps where the keys are pre-determined.
   * the StructName is (freaky) module.
