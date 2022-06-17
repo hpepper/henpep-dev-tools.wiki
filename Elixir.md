@@ -378,6 +378,7 @@ TODO git branches, min versions etc.
   * guard has key
     * `def via_response(dictionaryOfMessage, current_message) when :erlang.is_map_key(:via, dictionaryOfMessage) do`
   * Maps allow only one entry for a particular key, whereas keyword lists allow the key to be repeated(Thi18,p31).
+  * In general, use keyword lists for things such as command-line parameters and passing around options, and use maps when you want an associative array(Tho18,p31).
 * %StructName{} - Structs.
   * Structs are maps where the keys are pre-determined.
   * the StructName is (freaky) module.
