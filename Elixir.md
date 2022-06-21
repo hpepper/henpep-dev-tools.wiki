@@ -285,6 +285,9 @@ TODO git branches, min versions etc.
     * 2 == 2.0 - true
     * 2 === 2.0 - false
       * Compares both the value and the type[Bal15, p22].
+* naming:
+  * Module, record, protocol, and behavior names start with an uppercase letter and are BumpyCase.
+  ' All other identifiers start with a lowercase letter and is [snake_case](https://en.wikipedia.org/wiki/Snake_case)
 * Sort order: number < atom < reference < function < port < pid < tuple < map < list < bitstring
 * variables
   * Elixir allows you to rebind a variable, which is why the following works:
