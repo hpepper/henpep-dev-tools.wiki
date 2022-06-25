@@ -15,6 +15,11 @@
 * GUI
 * Audio
 
+## Quick commands
+
+* Create a new project: `cargo new MY_PROJECT`
+
+
 ## Documentation
 
 https://doc.rust-lang.org/rust-by-example/hello/comment.html
@@ -34,7 +39,7 @@ https://doc.rust-lang.org/rust-by-example/meta/doc.html
 
 * `cargo test` - to run unit tests.
 
-## Installation
+## Installing rust
 
 * https://www.rust-lang.org/tools/install
 
