@@ -111,6 +111,8 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
 
 #### mix
 
+* mix help [TASK]
+  * e.g. `mix help new`
 * mix compile
 * mix docs - generate html and epub documentation.
   * See: https://hexdocs.pm/ex_doc/Mix.Tasks.Docs.html
@@ -121,6 +123,7 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
 * mix format [LIST_OF_FILES]
   * Alternatively, the project's root folder can have a .formatter.exs configuration file, indicating which files should be formatted.
 * mix new sample_project --sup
+  * create a OTP project with a supervisor.
 * mix new elixir_drip --module ElixirDrip.Umbrella --app elixir_drip_umbrella --umbrella
 * mix archive.install hex phx_new
   * mix phx.new.ecto elixir_drip --database postgres
