@@ -15,9 +15,18 @@
 * GUI
 * Audio
 
-## Quick commands
+## Introduction
+
+### References
+
+### Vocabulary
+
+* borrowing - call by reference
+
+### Quick commands
 
 * Create a new project: `cargo new MY_PROJECT`
+
 
 
 ## Documentation
