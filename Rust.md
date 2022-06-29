@@ -26,6 +26,7 @@
 ### Quick commands
 
 * Create a new project: `cargo new MY_PROJECT`
+* compile and run an aplication: `cargo run`
 
 
 
