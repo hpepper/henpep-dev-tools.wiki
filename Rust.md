@@ -19,6 +19,8 @@
 
 ### References
 
+* Wol21: Wolverson Hands-on Rust
+
 ### Vocabulary
 
 * borrowing - call by reference
@@ -62,3 +64,6 @@ https://doc.rust-lang.org/rust-by-example/meta/doc.html
 ## Scratchpad
 
 * println! is a [macro](https://doc.rust-lang.org/rust-by-example/macros.html) that prints text to the console.
+* a line that doesn’t end with a semicolon is Rust shorthand for return(,p25).
+  * Any expression may return this way. It’s the same as typing return your_name;.
+  * Clippy will complain if you type return when you don’t need it.
