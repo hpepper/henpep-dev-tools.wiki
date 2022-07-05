@@ -47,11 +47,52 @@ https://doc.rust-lang.org/rust-by-example/meta/doc.html
 
 ## base info
 
-#### Types
+### Types
 
 * str - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
 * String - dynamic because they store a location, length, and capacity. You can append Strings and edit them(Wol21,p27).
 
+#### struct
+
+```rust
+struct Visitor {
+  name: String,
+  greeting: String,
+}
+
+impl Visitor {
+    fn new(name: &str, greeting: &str) -> Self {
+        Self {
+            name: name.to_lowercase(),
+            greeting: greeting.to_string(),
+        }
+    }
+    fn greet_visitor(&self) {
+        println!("{}", self.greeting);
+    }
+}
+```
+
+* Structures can also have associated functions and methods(wol21,p30).
+* Associated functions that operate on an instance of the struct are sometimes called methods.
+  * In Rust, `&self` as a parameter denotes a method that has access to the instance contents(Wol21,p30)
+
+### Operations
+
+#### loops
+
+* `for i in 0..10 { println!("{}", i) }`
+  * loop from 0 to 9(Wol21,p28)
+  * `0..=10` loop 0 to 10
+
+Iterate an array(Wol21,p28)
+
+```rust
+for visitor in &visitor_list {
+  if visitor == your_name { ... }
+}
+``` 
+'&' means “borrow a reference.”
 
 ## Unit tests
 
