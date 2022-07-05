@@ -45,6 +45,14 @@ https://doc.rust-lang.org/rust-by-example/meta/doc.html
 
 * `cargo doc` to generate documentation
 
+## base info
+
+#### Types
+
+* str - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
+* String - dynamic because they store a location, length, and capacity. You can append Strings and edit them(Wol21,p27).
+
+
 ## Unit tests
 
 * https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html
