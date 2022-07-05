@@ -58,10 +58,14 @@ https://doc.rust-lang.org/rust-by-example/meta/doc.html
 
 ### Types
 
+* array -
+  * fixed size
 * str - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
 * String - dynamic because they store a location, length, and capacity. You can append Strings and edit them(Wol21,p27).
-* lsit - 
+* list - 
   * Rust ignores any trailing commas at the end of a list(Wol21,p32).
+* vector - 
+  * dynamic size
 
 #### struct
 
@@ -113,6 +117,9 @@ for visitor in &visitor_list {
 * Create an iterator with iter() that contains all of the data from the list(Wol21,p32).
   * find() runs a closure. If the closure returns true, find() returns the matching
 value. The semicolon finishes the statement.
+* Iterators are also very fast, often faster than writing equivalent loops yourself(Wol21,p34).
+  * The compiler can be certain that you aren’t trying dangerous operations such as reading beyond the
+end of an array. It’s able to make a number of optimizations as a result(Wol21,p34).
 
 
 ## Unit tests
