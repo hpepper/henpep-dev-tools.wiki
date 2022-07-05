@@ -24,6 +24,15 @@
 ### Vocabulary
 
 * borrowing - call by reference
+* Closure - seems to be a lambda function?
+  * For now, think of a closure as a function you define in place. The inline closure |visitor| visitor.name == name is the same as defining a function: FirstStepsWithRust/inline_closure_include.rs
+fn check_visitor_name(visitor: &Visitor, name: &String) -> bool { return visitor.name == name;
+}(Wol21,p33)
+* Options - Options either contain a value or they don’t(Wol21,p33).
+  * Rust options are an enumeration
+  * Options have two possible values:
+    * Some(x)
+    * None
 
 ### Quick commands
 
@@ -51,6 +60,8 @@ https://doc.rust-lang.org/rust-by-example/meta/doc.html
 
 * str - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
 * String - dynamic because they store a location, length, and capacity. You can append Strings and edit them(Wol21,p27).
+* lsit - 
+  * Rust ignores any trailing commas at the end of a list(Wol21,p32).
 
 #### struct
 
@@ -76,6 +87,8 @@ impl Visitor {
 * Structures can also have associated functions and methods(wol21,p30).
 * Associated functions that operate on an instance of the struct are sometimes called methods.
   * In Rust, `&self` as a parameter denotes a method that has access to the instance contents(Wol21,p30)
+  * You can’t access new with name.new(); instead, it’s available in the structure’s
+namespace. You can call it with Visitor::new()(Wol21,p31).
 
 ### Operations
 
@@ -93,6 +106,14 @@ for visitor in &visitor_list {
 }
 ``` 
 '&' means “borrow a reference.”
+
+#### iterators
+
+(Wol21,p32)
+* Create an iterator with iter() that contains all of the data from the list(Wol21,p32).
+  * find() runs a closure. If the closure returns true, find() returns the matching
+value. The semicolon finishes the statement.
+
 
 ## Unit tests
 
