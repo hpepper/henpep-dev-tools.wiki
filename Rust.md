@@ -56,6 +56,13 @@ https://doc.rust-lang.org/rust-by-example/meta/doc.html
 
 ## base info
 
+### debug
+
+* println
+  * {:} - take 
+  * {:?} - raw printing
+  * {:#?} - prtty print anyt type that supports the debug trait(Wol21,35)
+
 ### Types
 
 * array -
