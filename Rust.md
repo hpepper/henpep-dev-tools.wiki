@@ -128,6 +128,11 @@ value. The semicolon finishes the statement.
   * The compiler can be certain that you aren’t trying dangerous operations such as reading beyond the
 end of an array. It’s able to make a number of optimizations as a result(Wol21,p34).
 
+### other syntax
+
+* #[derive(Debug)] - Derive macros are a very powerful mechanism to save you from typing
+repetitive boilerplate code(Wol21,p35).
+  * Once you’ve derived Debug, you can use the println! placeholder {:?} to print your entire struct(Wol21,p35).
 
 ## Unit tests
 
