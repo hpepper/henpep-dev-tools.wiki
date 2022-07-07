@@ -621,7 +621,7 @@ TODO sort these '###' sections
 * https://inquisitivedeveloper.com/lwm-elixir-39/
 * https://hexdocs.pm/elixir/1.13/List.html
 
-#### keytake
+#### List.keytake
 
 * List.keytake(list_of_tuple, value, tuple_index)
   * list_of_tuple - list of tuples
@@ -637,6 +637,18 @@ TODO sort these '###' sections
   * the tuple that matched is returned in the first index of a tuple
   * the list without the tuple is returned in the second index of that same tuple.
 
+### Map
+
+* https://inquisitivedeveloper.com/lwm-elixir-49/
+* https://hexdocs.pm/elixir/1.13.4/Map.html
+
+
+#### Map.pop
+
+#### Map.put
+
+* Add key-value, if key does not exist
+* Update key-value, if the key does exist
 
 
 ## Process
