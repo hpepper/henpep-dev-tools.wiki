@@ -614,6 +614,29 @@ process_xml(Model, Xml) ->
   persist(Model2).
 ```
 
+### List
+
+TODO sort these '###' sections
+
+* https://inquisitivedeveloper.com/lwm-elixir-39/
+* https://hexdocs.pm/elixir/1.13/List.html
+
+#### keytake
+
+* List.keytake(list_of_tuple, value, tuple_index)
+  * list_of_tuple - list of tuples
+    * e.g. `[:a 8, :b 9, :c 10]`
+  * value - value to look for, in each of the tuple, at the tuple_index position of each tuple
+    * e.g. 8
+  * tuple_index - the index inside the tuple
+    * e.g. 1
+  * e.g. List.keytake([:a 8, :b 9, :c 10], 8, 1)
+    * will look for 8 at the second element of each tuple (looking at 8,9,10)
+
+* If a match occurs return a tuple with two elements;
+  * the tuple that matched is returned in the first index of a tuple
+  * the list without the tuple is returned in the second index of that same tuple.
+
 
 
 ## Process
