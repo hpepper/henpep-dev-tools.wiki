@@ -33,6 +33,10 @@ fn check_visitor_name(visitor: &Visitor, name: &String) -> bool { return visitor
   * Options have two possible values:
     * Some(x)
     * None
+* Result type - Results are Rust’s standard method for handling errors. Results are an enumeration(Wol21,p51).
+  * The only requirement to use ? is that your function must return a Result type(Wol21,p51).
+* Traits - are a way to define shared functionality for objects.2 Traits are similar to interfaces found in other languages, which you use to define a contract(Wol21,p49).
+  * https://doc.rust-lang.org/book/ch10-02-traits.html
 
 ### Quick commands
 
