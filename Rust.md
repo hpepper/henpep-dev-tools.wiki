@@ -37,9 +37,18 @@ fn check_visitor_name(visitor: &Visitor, name: &String) -> bool { return visitor
 ### Quick commands
 
 * Create a new project: `cargo new MY_PROJECT`
-* compile and run an aplication: `cargo run`
+* compile and run an application: `cargo run`
 
+### Cargo
 
+#### Cargo.toml
+
+```text
+[dependencies]
+bracket-lib = "~0.8.1"
+```
+
+* The tilde (~) in the version number means: favor version 0.8.1, but accept patches from the 0.8 base.(wol21,p48)
 
 ## Documentation
 
