@@ -170,3 +170,23 @@ repetitive boilerplate code(Wol21,p35).
 * a line that doesn’t end with a semicolon is Rust shorthand for return(,p25).
   * Any expression may return this way. It’s the same as typing return your_name;.
   * Clippy will complain if you type return when you don’t need it.
+
+## Troubleshooting
+
+### Troubleshooting compiler error
+
+#### error: linker `cc` not found
+
+See: https://unixcop.com/how-to-fix-rust-linker-cc-not-found-error-on-linux/
+
+* `sudo apt install build-essential`
+
+```
+error: linker `cc` not found
+  |
+  = note: No such file or directory (os error 2)
+
+error: could not compile `libc` due to previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proc-macro2` due to previous error
+```
