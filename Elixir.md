@@ -22,6 +22,8 @@ To read:
 
 * https://elixir-lang.org/getting-started/typespecs-and-behaviours.html
 
+* use and `__using__` https://brooklinmyers.medium.com/using-use-usefully-in-elixir-and-phoenix-b59a5ea08ad2
+
 Training
 
 * https://exercism.org/tracks/elixir
