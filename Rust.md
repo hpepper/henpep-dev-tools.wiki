@@ -67,6 +67,8 @@ https://doc.rust-lang.org/rust-by-example/meta/doc.html
 
 * `cargo doc` to generate documentation
 
+## Unit testing
+
 ## base info
 
 ### debug
@@ -113,6 +115,17 @@ impl Visitor {
   * In Rust, `&self` as a parameter denotes a method that has access to the instance contents(Wol21,p30)
   * You can’t access new with name.new(); instead, it’s available in the structure’s
 namespace. You can call it with Visitor::new()(Wol21,p31).
+
+### Modules
+
+(Wol21,p77)
+
+Things in modules are by default private.
+
+* modules branching from crate are visible throughout your program(Wol21,p77).
+* Publicly using the bracket_lib prelude re-exports it inside your prelude. Anything that uses your prelude also uses bracket_lib.
+  * TODO go into understanding and describing the `prelude` thing
+* Adding pub to constants makes them public. Declaring them in your prelude makes them available to any section of code that uses your prelude(Wol21,p77).
 
 ### Operations
 
