@@ -88,6 +88,9 @@ https://doc.rust-lang.org/rust-by-example/meta/doc.html
   * Rust ignores any trailing commas at the end of a list(Wol21,p32).
 * vector - 
   * dynamic size
+* i32 - 32 bit signed integer
+* u64 - 64 bit unsigned integer
+* usize - bit size is picked on what the CPU supports/prefers(Wol21,p79).
 
 #### struct
 
@@ -126,6 +129,11 @@ Things in modules are by default private.
 * Publicly using the bracket_lib prelude re-exports it inside your prelude. Anything that uses your prelude also uses bracket_lib.
   * TODO go into understanding and describing the `prelude` thing
 * Adding pub to constants makes them public. Declaring them in your prelude makes them available to any section of code that uses your prelude(Wol21,p77).
+
+* Modules are organized as a tree(Wol21,p79). 
+  * When you import access to other modules with use, you have several ways of accessing different parts of the module tree(Wol21,p79).
+    * super:: accesses the module immediately above your module in the tree(Wol21,p79).
+    * crate:: accesses the root of the tree, main.rs(Wol21,p79).
 
 ### Operations
 
