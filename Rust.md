@@ -184,6 +184,10 @@ repetitive boilerplate code(Wol21,p35).
   * This can be modified with the CARGO_HOME environment variable.
 * ~/.cargo/bin - The cargo, rustc, rustup and other commands will be added here
 
+### Update rust
+
+* rustup update
+
 ## Scratchpad
 
 * println! is a [macro](https://doc.rust-lang.org/rust-by-example/macros.html) that prints text to the console.
@@ -191,6 +195,17 @@ repetitive boilerplate code(Wol21,p35).
 * a line that doesn’t end with a semicolon is Rust shorthand for return(,p25).
   * Any expression may return this way. It’s the same as typing return your_name;.
   * Clippy will complain if you type return when you don’t need it.
+
+## Best practices
+
+### Borrow
+
+
+Rust’s borrow/lending system makes it easy to share data. 
+It is always tempting to store the borrowed data in case you need it later.
+Rust’s borrow checker makes your life difficult when you do this, it has to be able to prove that no unsafe behavior occurs.
+Keeping your borrows as short as they can be prevents this frustration, and also avoids a whole class of common bugs that Rust was designed to prevent(Wol21,p132).
+
 
 ## Troubleshooting
 
