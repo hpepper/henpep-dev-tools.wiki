@@ -5,7 +5,9 @@
 
 ## Things to learn about the language
 
-* How to do unit tests
+* How to do unit testsRust allows us to use multiple let statements to create new
+variables with the same names as old variables, but we can't just assign a new value to an
+existing variable, unless that variable is mutable.
 * How to do Documentation
 
 * CLI
@@ -89,12 +91,16 @@ https://doc.rust-lang.org/rust-by-example/meta/doc.html
 * vector - 
   * dynamic size
 * i32 - 32 bit signed integer
+* isize - integers that take up the same number of bits as a memory address on the target architecture;(Arb18,p31)
+* shadowing - Creating a new variable with the same name as an existing variable(Arb18,p31)
+  * A shadowed variable still contains the value it did before, but cannot be accessed by name any more, because that name now belongs to a different variable. ???
 * str - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
 * String - dynamic because they store a location, length, and capacity. You can append Strings and edit them(Wol21,p27).
 * tuple - (Arb18,p24)
   * a_tuple = (1, "wow", true)`
   * `a_tuple.1` is "wow"
   * `(5,)` a tuple container only a single value(Arb18,p25)
+* type inference - rust infers(guesses) what type the variable should be(Arb18,p32).
 
 * u64 - 64 bit unsigned integer
 * usize - bit size is picked on what the CPU supports/prefers(Wol21,p79).
@@ -152,6 +158,15 @@ else {
 
 
 * for(Arb18,p27)
+ * A for loop runs its block expression once for each value produced by an iterator(Arb18,p28).
+
+```rust
+for num in 3..7 {
+  println!("for loop {}", num);
+}
+```
+
+3..=7 will include the 7
 
 ### Modules
 
@@ -187,7 +202,7 @@ else {
 
 items are functions, structures etc.
 
-* if it has `pub`in front of it, it is accessible outside the module.
+* if it has `pub` in front of it, it is accessible outside the module.
 * if not, it is only accessible inside the module.
   * private is default.
 
@@ -263,6 +278,8 @@ repetitive boilerplate code(Wol21,p35).
 * a line that doesn’t end with a semicolon is Rust shorthand for return(,p25).
   * Any expression may return this way. It’s the same as typing return your_name;.
   * Clippy will complain if you type return when you don’t need it.
+* let - 
+  * Rust allows us to use multiple let statements to create new variables with the same names as old variables, but we can't just assign a new value to an existing variable, unless that variable is mutable(Arb18.p30).
 
 ## Best practices
 
