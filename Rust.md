@@ -83,13 +83,19 @@ https://doc.rust-lang.org/rust-by-example/meta/doc.html
 
 * array -
   * fixed size
-* str - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
-* String - dynamic because they store a location, length, and capacity. You can append Strings and edit them(Wol21,p27).
+  * [0; 1000] - create an array with 1000 elements, all set to 0.
 * list - 
   * Rust ignores any trailing commas at the end of a list(Wol21,p32).
 * vector - 
   * dynamic size
 * i32 - 32 bit signed integer
+* str - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
+* String - dynamic because they store a location, length, and capacity. You can append Strings and edit them(Wol21,p27).
+* tuple - (Arb18,p24)
+  * a_tuple = (1, "wow", true)`
+  * `a_tuple.1` is "wow"
+  * `(5,)` a tuple container only a single value(Arb18,p25)
+
 * u64 - 64 bit unsigned integer
 * usize - bit size is picked on what the CPU supports/prefers(Wol21,p79).
 
@@ -150,7 +156,15 @@ namespace. You can call it with Visitor::new()(Wol21,p31).
   * super:: accesses the module immediately above your module in the tree(Wol21,p79).
   * crate:: accesses the root of the tree, main.rs(Wol21,p79).
 
-#### Public and private functions
+#### Public and private items
+
+items are functions, structures etc.
+
+* if it has `pub`in front of it, it is accessible outside the module.
+* if not, it is only accessible inside the module.
+  * private is default.
+
+* The private/public only shows intent, a private function in not protected in any way. We just don't how to provide any API stability to private items(Arb18,p21).
 
 #### usefulness of modules
  
