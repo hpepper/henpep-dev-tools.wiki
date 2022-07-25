@@ -134,7 +134,7 @@ namespace. You can call it with Visitor::new()(Wol21,p31).
   * If we put a ; after the final expression in a block, we're saying that the block doesn't have a meaningful resulting value at all. In that case, it ends up having () as its resulting value(Arb18,p26).
     * That's an empty tuple, which is a pretty good way of saying: Nothing to see here, folks. () is used that way throughout the Rust language and libraries(Arb18,p26).
 
-* if
+* if(Arb18,p26)
 
 ```rust
 if my_value > 4 {
@@ -147,6 +147,11 @@ else {
   println!("value {} is less than four.", my_value);
 };
 ```
+
+* while(Arb18,p27)
+
+
+* for(Arb18,p27)
 
 ### Modules
 
