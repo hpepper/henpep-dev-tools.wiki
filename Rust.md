@@ -135,12 +135,20 @@ namespace. You can call it with Visitor::new()(Wol21,p31).
       * `module_b/mod.rs`
 
 
-#### Accessing modules
+#### Accessing functions in modules
+
+* accessing using Full name
+  * `module_a::a_second_thing();` (Arb18,p20)
+  * `std::path::Path()`
+* using short name(Arb18,p21)
+  * `use std::path::Path;`
+    * You can now access the function using: `Path();`
+  * The use lasts until the closing '}' or the end of the module.
 
 * Modules are organized as a tree(Wol21,p79). 
-  * When you import access to other modules with use, you have several ways of accessing different parts of the module tree(Wol21,p79).
-    * super:: accesses the module immediately above your module in the tree(Wol21,p79).
-    * crate:: accesses the root of the tree, main.rs(Wol21,p79).
+* When you import access to other modules with use, you have several ways of accessing different parts of the module tree(Wol21,p79).
+  * super:: accesses the module immediately above your module in the tree(Wol21,p79).
+  * crate:: accesses the root of the tree, main.rs(Wol21,p79).
 
 #### usefulness of modules
  
