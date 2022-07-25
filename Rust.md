@@ -20,6 +20,7 @@
 ### References
 
 * Wol21: Wolverson Hands-on Rust
+* Arb18: Rust quick start guide
 
 ### Vocabulary
 
@@ -121,19 +122,29 @@ namespace. You can call it with Visitor::new()(Wol21,p31).
 
 ### Modules
 
-(Wol21,p77)
+* A module as a section of a file(Arb18,p19)
+  * `pub mod module_a {`
+    * The pub keyword means that module_a is part of the public interface of the current module(Arb18,p19).
 
-Things in modules are by default private.
+#### Creating modules
 
-* modules branching from crate are visible throughout your program(Wol21,p77).
-* Publicly using the bracket_lib prelude re-exports it inside your prelude. Anything that uses your prelude also uses bracket_lib.
-  * TODO go into understanding and describing the `prelude` thing
-* Adding pub to constants makes them public. Declaring them in your prelude makes them available to any section of code that uses your prelude(Wol21,p77).
+
+#### Accessing modules
 
 * Modules are organized as a tree(Wol21,p79). 
   * When you import access to other modules with use, you have several ways of accessing different parts of the module tree(Wol21,p79).
     * super:: accesses the module immediately above your module in the tree(Wol21,p79).
     * crate:: accesses the root of the tree, main.rs(Wol21,p79).
+
+#### usefulness of modules
+ 
+Things in modules are by default private(Wol21,p77).
+
+* modules branching from crate are visible throughout your program(Wol21,p77).
+* Publicly using the bracket_lib prelude re-exports it inside your prelude. Anything that uses your prelude also uses bracket_lib(Wol21,p77).
+  * TODO go into understanding and describing the `prelude` thing
+* Adding pub to constants makes them public. Declaring them in your prelude makes them available to any section of code that uses your prelude(Wol21,p77).
+
 
 ### Operations
 
