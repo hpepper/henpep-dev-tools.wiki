@@ -150,6 +150,8 @@ namespace. You can call it with Visitor::new()(Wol21,p31).
   * super:: accesses the module immediately above your module in the tree(Wol21,p79).
   * crate:: accesses the root of the tree, main.rs(Wol21,p79).
 
+#### Public and private functions
+
 #### usefulness of modules
  
 Things in modules are by default private(Wol21,p77).
