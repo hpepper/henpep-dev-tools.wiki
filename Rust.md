@@ -122,11 +122,17 @@ namespace. You can call it with Visitor::new()(Wol21,p31).
 
 ### Modules
 
+#### Creating modules
+
 * A module as a section of a file(Arb18,p19)
   * `pub mod module_a {`
     * The pub keyword means that module_a is part of the public interface of the current module(Arb18,p19).
-
-#### Creating modules
+* A module as a separate file(Arb18,p19)
+  * `pub mod module_b;`
+    * this is used in the file that wants to access the module.
+    * the compiler will look for either of:
+      * `module_b.rs`
+      * `module_b/mod.rs`
 
 
 #### Accessing modules
