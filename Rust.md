@@ -126,6 +126,14 @@ impl Visitor {
   * You can’t access new with name.new(); instead, it’s available in the structure’s
 namespace. You can call it with Visitor::new()(Wol21,p31).
 
+#### Syntax
+
+* the semicolon tells Rust that the expression before it should be treated as a statement(Arb18,p25),
+  * which basically means that it won't produce a value, or if it does, we don't care what that value is(Arb18,p25).
+  * In some cases, the semicolon can be left off of expressions prior to the last one in a block, but I don't recommend it, because explicitly discarding the results of expressions whose results we're not going to use allows the compiler more freedom to make inferences and optimizations, and can help avoid some fairly obscure compiler errors(Arb18,p25).
+  * If we put a ; after the final expression in a block, we're saying that the block doesn't have a meaningful resulting value at all. In that case, it ends up having () as its resulting value(Arb18,p26).
+    * That's an empty tuple, which is a pretty good way of saying: Nothing to see here, folks. () is used that way throughout the Rust language and libraries(Arb18,p26).
+
 ### Modules
 
 #### Creating modules
