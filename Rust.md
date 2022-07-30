@@ -23,10 +23,11 @@ existing variable, unless that variable is mutable.
 
 * Wol21: Wolverson Hands-on Rust
 * Arb18: Rust quick start guide
+* Bal17: Rust Essentials
 
 ### Vocabulary
 
-* borrowing - call by reference
+* borrowing - see: reference
   * TODO understand this: Rust’s safety features make a mutable borrow exclusive. If a variable is mutably borrowed, it cannot be borrowed—mutably or immutably—by other statements while the borrow remains.(Wol21,p112)
 * Closure - seems to be a lambda function? [Closures](https://doc.rust-lang.org/1.18.0/book/first-edition/closures.html)
   * For now, think of a closure as a function you define in place. The inline closure |visitor| visitor.name == name is the same as defining a function: FirstStepsWithRust/inline_closure_include.rs
@@ -40,11 +41,13 @@ fn check_visitor_name(visitor: &Visitor, name: &String) -> bool { return visitor
     * e.g. position, RenderComponent descritption
     * Components don’t have logic associated with them(Wol21,p104).
   * Systems query the entities and components and provide one element of game-play/world simulation.(Wol21,p104)
+* dereferencing - see 'Lending' later in the topic(Arb18,p49).
 * Options - Options either contain a value or they don’t(Wol21,p33).
   * Rust options are an enumeration
   * Options have two possible values:
     * Some(x) - in a match you can now operate on 'x'(Wol21,p33).
     * None -
+* Reference - you can reference/borrow data as read or as write. See the 'Borrow' section later in this topic.
 * Result type - Results are Rust’s standard method for handling errors. Results are an enumeration(Wol21,p51).
   * The only requirement to use ? is that your function must return a Result type(Wol21,p51).
 * striding - transforming a map location (x,y) into a vector indices(Wol21,p81)
@@ -121,7 +124,124 @@ bracket-lib = "~0.8.1"
 * u64 - 64 bit unsigned integer
 * usize - bit size is picked on what the CPU supports/prefers(Wol21,p79).
 
+#### Error handling
+
+A function that can fail will have a return type something like this:
+Result<i32, &'static str>. This looks kind of nuts at first glance, I admit. Let's break
+it down. The type starts off with Result followed by a <, then i32, then a ,, then
+&'static str, and finally a >. What that means is that the function will produce an i32 if
+it succeeds, and an &'static str if it fails. &'static str happens to be the type for a
+literal text expression, like oops, it broke, so what we're really saying here is that the
+function will return an integer or an error message(Arb18,p36).
+
+The simplest way to deal with a Result is to use the ? operator, which extracts the stored
+value from a successful Result, or returns a Result containing the error value if the
+Result it's looking at indicates an error. Because ? might return from the current function
+in the same way that a return statement would, ? can only be used in functions that
+themselves return Result and use the same data type to represent errors(Arb18,p37). Using ? looks
+like this:
+let mut cons: Constrained = new_constrained(0, 10, 5)?;
+
+The next easiest way to deal with a returned Result is to use the expect function. This
+function does something similar to the ?, pulling out the success value if Result indicates
+success, but it handles failure differently. Instead of returning an error from the current
+function, expect terminates the whole program and prints out an error message(Arb18,p38).
+
+Finally, we can actually handle the errors ourselves, by checking whether the returned
+Result is an Ok or an Err. That is done by using the match or if let expressions, which
+we will learn about in Chapter 4, the Making Decisions by Pattern Matching(Arb18,p38).
+
+#### Scope / Ownership
+
+* every data value has a single owning scope(Arb18,p41)
+  * including implied temporary values such as the result of 2 + 2 when we ask Rust to compute (2 + 2) * 3(Arb18,p41).
+* a scope is the place where a block expression stores its variables(Arb18,p41).
+  * a scope begins when a block expression begins, with a { symbol, and ends when the block expression ends, with } (or
+when a return statement is run before the block reaches its end)(Arb18,p41).
+  * The scope is the chunk of memory where the block's variables are stored(Arb18,p41).
+  * Scopes are not directly represented in the source code(Arb18,p41).
+
+When Rust is done with a scope, all of the data values that scope owns are discarded and
+the memory that was used to store them is freed up for other uses(Arb18,p41).
+
+In Rust, even when a data value uses heap memory, it is represented on the stack and controlled by the rules of ownership(Arb18,p43).
+
+#### ownership
+
+(Arb18,p43)
+
+* seems like if a variable is used as a parm, in a function call, then the variable can no longer be used in the current function(scope)
+  * the onwership has been transferred to the function called.
+  * unless the data has the 'Copy' trait(Arb18,p46).
+  * it seems like interger has the 'copy' trait by default.
+
+#### Lending
+
+(Arb18,p47)
+
+* it is possible to lend immutably to more than one borrower at the same time(Arb18,p47)
+
+* Borrow
+  * `borrow_ownership(&main_3);`  The '&' signifies the borrow/lending
+    * at the receiving end: `pub fn borrow_ownership(point: &Point2D) {`(Arb18,p49).
+    * This process is called dereferencing(Arb18,p49)
+  * We can't lend mutably unless the data value we're lending is stored in a mutable variable, which means that the mut keyword was used when we declared the variable(Arb18,p48)
+    * like so: `let mut main_4 = main_2;`
+    * Given that we have a mutable variable to lend, we can create a mutable borrow of that variable's value, by using the mut keyword again, in a different context:(Arb18,p48)
+      * `borrow_ownership_mutably(&mut main_4);`
+        * at the receiving end: `pub fn borrow_ownership_mutably(point: &mut Point2D) {`(Arb18,p49).
+  * If there's a mutable borrow of a data value, creating another borrow for it (of either sort) is impossible(Arb18,p48)
+  * if there are any immutable borrows, then creating a mutable borrow is impossible(Arb18,p48).
+  * Combined with the rule we discussed earlier that prevents borrowed data from being changed by its real owner, that means that as long as there's a mutable borrow active, that borrow is the only way to modify the borrowed data value(Arb18,p48).
+
+#### Lifetime
+
+* all lifetime names start with the ' symbol(Arb18,p51).
+* When we write something such as 'static or 'a after an & symbol, we're telling Rust that the lifetime of that reference has a name, which it recognizes because all lifetime names start with the ' symbol(Arb18,p51).
+* If we say that a borrow's lifetime is named "`'a,`" then we can use that name elsewhere to describe the relationship of that lifetime with the lifetimes of other borrows(Arb18,p51).
+* The static lifetime is special, because it's used for data values that are always available, as long as the program is running(Arb18,p52)
+* It's most useful to give names to lifetimes when we're defining functions, because we don't know what data values are going to be filled in to the function's parameter variables(Arb18,p52).
+  * If some of those parameters are borrows, we need to be able to tell Rust what our expectations are about the lifetimes of those borrows, so it can make sure that the code that calls our functions is doing it correctly(Arb18,p52).
+* Specifying a lifetime name never changes the actual lifetime of a borrow(Arb18,p53).
+  * If value1 and value2 have different lifetimes, specifying 'a for them here doesn't make one of them last longer(Arb18,p53),
+    * nor does it shorten the span of the other one(Arb18,p53).
+  * When applied to the parameters, a lifetime name tells Rust that the named lifetime must be compatible with that parameter(Arb18,p53),
+    * meaning that the named lifetime must be wholly contained within the actual lifetime of the parameter(Arb18,p53).
+    * Then, when we use the same name for the return value's lifetime, we're telling Rust that the return value will only be guaranteed to be valid within the same limits—in this case, while both of the parameters are still valid(Arb18,p53).
+
+```rust
+let main_4 = Point2D {x: 25.0, y: 25.0};
+let smaller;
+{
+  let main_5 = Point2D {x: 50.0, y: 50.0};
+  smaller = smaller_x(&main_4, &main_5);
+}
+println!("The smaller x is {}", smaller);
+```
+
+* This is a block expression between the { and the }, 
+  * which means it has its own scope, which owns the main_5 variable.
+  * That means that, 
+    * when we create a borrow of main_5, it has a shorter lifetime than
+    * a borrow of the main_4 variable.
+  * Rust looks at the function definition for smaller_x and sees that the return value is only guaranteed valid within the lifetimes of both main_4 and main_5, so trying to use it after the block expression has ended produces a compiler error.
+
+* use with `self`(Arb18,p54)
+  * The same rules apply to moving, borrowing, and mutably borrowing the self value as they apply to any other value.
+  * If we currently have any borrows of a value, we can't mutably borrow it into self, nor can we move it (because that would invalidate the existing borrows).
+  * If we currently have a mutable borrow of the value, we can't borrow it or move it into self, because mutable borrows do not allow anyone else to borrow or change the value.
+  * Similarly, borrowing into a function's self affects how we can access the data in other places, because it is a borrow, and there are rules about how borrows coexist.
+
+* A very common use of functions that consume self is the builder pattern(Arb18,p55).
+  * The builder pattern is essentially a way to use Rust's syntax to achieve the same things that are achieved by keyword arguments and default values in some other languages(Arb18,p55).
+* Any time the value of self will be invalidated by what the function does, either literally or conceptually, it makes sense to move self into the function's scope(Arb18,p55).
+  * `self` - move?
+  * `&self` - immutable borrow.
+  * `&mut self` - mutable borrow.
+
 #### struct
+
+* Struct names always use camel case()
 
 ```rust
 struct Visitor {
@@ -145,8 +265,13 @@ impl Visitor {
 * Structures can also have associated functions and methods(wol21,p30).
 * Associated functions that operate on an instance of the struct are sometimes called methods.
   * In Rust, `&self` as a parameter denotes a method that has access to the instance contents(Wol21,p30)
-  * You can’t access new with name.new(); instead, it’s available in the structure’s
-namespace. You can call it with Visitor::new()(Wol21,p31).
+  * You can’t access new with name.new(); instead, it’s available in the structure’s namespace. You can call it with Visitor::new()(Wol21,p31).
+* The variable ;struct has to be declared as mutable if the field values can change, for example, when the player enters a new level
+* [defining struct](https://doc.rust-lang.org/book/ch05-01-defining-structs.html)
+
+#### String
+
+* does string start with substring? `string.starts_with(substring)`
 
 #### Syntax
 
@@ -170,8 +295,11 @@ else {
 };
 ```
 
-* while(Arb18,p27)
+* match(switch/case)
 
+[match](https://doc.rust-lang.org/rust-by-example/flow_control/match.html)
+
+* while(Arb18,p27)
 
 * for(Arb18,p27)
  * A for loop runs its block expression once for each value produced by an iterator(Arb18,p28).
@@ -197,7 +325,6 @@ for num in 3..7 {
     * the compiler will look for either of:
       * `module_b.rs`
       * `module_b/mod.rs`
-
 
 #### Accessing functions in modules
 
@@ -225,7 +352,7 @@ items are functions, structures etc.
 * The private/public only shows intent, a private function in not protected in any way. We just don't how to provide any API stability to private items(Arb18,p21).
 
 #### usefulness of modules
- 
+
 Things in modules are by default private(Wol21,p77).
 
 * modules branching from crate are visible throughout your program(Wol21,p77).
@@ -331,12 +458,10 @@ match known_visitor {
 
 ### Borrow
 
-
-Rust’s borrow/lending system makes it easy to share data. 
+Rust’s borrow/lending system makes it easy to share data.
 It is always tempting to store the borrowed data in case you need it later.
 Rust’s borrow checker makes your life difficult when you do this, it has to be able to prove that no unsafe behavior occurs.
 Keeping your borrows as short as they can be prevents this frustration, and also avoids a whole class of common bugs that Rust was designed to prevent(Wol21,p132).
-
 
 ## Troubleshooting
 
