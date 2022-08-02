@@ -61,6 +61,8 @@ fn check_visitor_name(visitor: &Visitor, name: &String) -> bool { return visitor
 
 ### Cargo
 
+* cargo tree - list depencies tree [deps tree doc](https://doc.rust-lang.org/cargo/commands/cargo-tree.html)
+
 #### Cargo.toml
 
 ```text
@@ -69,13 +71,15 @@ bracket-lib = "~0.8.1"
 ```
 
 * The tilde (~) in the version number means: favor version 0.8.1, but accept patches from the 0.8 base.(wol21,p48)
+* it seems that it will update last number mentioned in the version number
+  * [Specefying deps](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)
 
 ## Documentation
 
 [Example of rust comment](https://doc.rust-lang.org/rust-by-example/hello/comment.html)
 
 * // - line comment
-* /* ... */ - block comment
+* /*_*/ - block comment
 * /// - Single line documentation
 * //! - documentation block start
 
@@ -99,7 +103,7 @@ bracket-lib = "~0.8.1"
 * array -
   * fixed size
   * [0; 1000] - create an array with 1000 elements, all set to 0.
-* list - 
+* list - TODO
 * str - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
 * String - dynamic because they store a location, length, and capacity. You can append Strings and edit them(Wol21,p27).
 * list -
@@ -219,9 +223,9 @@ let smaller;
 println!("The smaller x is {}", smaller);
 ```
 
-* This is a block expression between the { and the }, 
+* This is a block expression between the { and the },
   * which means it has its own scope, which owns the main_5 variable.
-  * That means that, 
+  * That means that,
     * when we create a borrow of main_5, it has a shorter lifetime than
     * a borrow of the main_4 variable.
   * Rust looks at the function definition for smaller_x and sees that the return value is only guaranteed valid within the lifetimes of both main_4 and main_5, so trying to use it after the block expression has ended produces a compiler error.
@@ -299,10 +303,25 @@ else {
 
 [match](https://doc.rust-lang.org/rust-by-example/flow_control/match.html)
 
+```rust
+match number {
+        // Match a single value
+        1 => println!("One!"),
+        // Match several values
+        2 | 3 | 5 | 7 | 11 => println!("This is a prime"),
+        // TODO ^ Try adding 13 to the list of prime values
+        // Match an inclusive range
+        13..=19 => println!("A teen"),
+        // Handle the rest of cases
+        _ => println!("Ain't special"),
+        // TODO ^ Try commenting out this catch-all arm
+    }
+```
+
 * while(Arb18,p27)
 
 * for(Arb18,p27)
- * A for loop runs its block expression once for each value produced by an iterator(Arb18,p28).
+  * A for loop runs its block expression once for each value produced by an iterator(Arb18,p28).
 
 ```rust
 for num in 3..7 {
@@ -313,6 +332,14 @@ for num in 3..7 {
 3..=7 will include the 7
 
 ### Modules
+
+* [Modules](https://doc.rust-lang.org/reference/items/modules.html)
+* [Explaining Rust’s Modules](https://betterprogramming.pub/explaining-rusts-modules-420d38eed6c5)
+* [Module system](https://www.sheshbabu.com/posts/rust-module-system/)
+  * rust module function
+
+* A module without a body is loaded from an external file.
+  * `mod something;`
 
 #### Creating modules
 
@@ -325,6 +352,36 @@ for num in 3..7 {
     * the compiler will look for either of:
       * `module_b.rs`
       * `module_b/mod.rs`
+      * It is encouraged to use the `module_b.rs` naming convention as it is more consistent, and avoids having many files named mod.rs within a project.[Module Source Filenames](https://doc.rust-lang.org/reference/items/modules.html#module-source-filenames)
+
+#### Creating single file module
+
+* src/map.rs
+
+```rust
+pub struct Map {
+    svg_base_unit: isize,
+}
+
+impl Map {
+    pub fn new() -> Map {
+        Map {svg_base_unit: 0}
+    }
+    
+    // TODO 
+    pub fn render() {
+
+    }
+}
+```
+
+* main.rs
+
+```rust
+mod map;
+
+use map::Map;
+```
 
 #### Accessing functions in modules
 
@@ -336,7 +393,7 @@ for num in 3..7 {
     * You can now access the function using: `Path();`
   * The use lasts until the closing '}' or the end of the module.
 
-* Modules are organized as a tree(Wol21,p79). 
+* Modules are organized as a tree(Wol21,p79).
 * When you import access to other modules with use, you have several ways of accessing different parts of the module tree(Wol21,p79).
   * super:: accesses the module immediately above your module in the tree(Wol21,p79).
   * crate:: accesses the root of the tree, main.rs(Wol21,p79).
@@ -451,7 +508,7 @@ match known_visitor {
 * a line that doesn’t end with a semicolon is Rust shorthand for return(,p25).
   * Any expression may return this way. It’s the same as typing return your_name;.
   * Clippy will complain if you type return when you don’t need it.
-* let - 
+* let - TODO
   * Rust allows us to use multiple let statements to create new variables with the same names as old variables, but we can't just assign a new value to an existing variable, unless that variable is mutable(Arb18.p30).
 
 ## Best practices
@@ -462,6 +519,62 @@ Rust’s borrow/lending system makes it easy to share data.
 It is always tempting to store the borrowed data in case you need it later.
 Rust’s borrow checker makes your life difficult when you do this, it has to be able to prove that no unsafe behavior occurs.
 Keeping your borrows as short as they can be prevents this frustration, and also avoids a whole class of common bugs that Rust was designed to prevent(Wol21,p132).
+
+## File access
+
+* [reading a file](https://doc.rust-lang.org/book/ch12-02-reading-a-file.html)
+* [three ways to read text files](https://linuxhint.com/read-a-file-in-rust/)
+
+### text files
+
+* [Read & Write](https://rust-lang-nursery.github.io/rust-cookbook/file/read-write.html)
+* [Struct std::fs::File](https://doc.rust-lang.org/std/fs/struct.File.html)
+
+#### write text files
+
+```rust
+use std::{fs::File, os::unix::prelude::FileExt};
+use std::io::Write;
+
+        let mut file_handle = File::create("test.txt").expect("Error encountered while creating file!");
+        file_handle.write(b"Hi, Welcome to Rust Programming!").expect("Error while writing to file");
+```
+
+#### Write string with values into text file
+
+```rust
+    file_handle.write(&format!(" width=\"{}\" height=\"{}\"\n", map_width, map_height).as_bytes()).expect("file write error");
+```
+
+### XML files
+
+* [XML parsing in Rust](https://simplabs.com/blog/2020/12/31/xml-and-rust/)
+* [minidom](https://docs.rs/minidom/latest/minidom/)
+
+* Minidom requires: an `xmlns=""` present, at least on the root Element.
+* Mindom will fail if it sees `<!--`, even if that is inside a valid `<comment></comment>` tag set (hmmm)
+
+Example:
+
+```rust
+use minidom::Element;
+use std::fs;
+
+const DEFAULT_NAME_SPACE: &str = "minidom";
+
+fn main() {
+    let xml_string = fs::read_to_string("test_lab.xml").expect("File not found");
+    println!("DDD {}", xml_string);
+
+    let xml_root: Element = xml_string.parse().unwrap();
+    let version = xml_root.attr("version").unwrap();
+    println!("DDD XML structure version: {}", version);
+    let base_unit_svg = xml_root.get_child("BaseUnitInSvg", DEFAULT_NAME_SPACE).unwrap();
+    let baseunit_text = base_unit_svg.text();
+    let base_unit_in_svg: usize = baseunit_text.parse().unwrap();
+    println!("DDD SVG base unit: {}", base_unit_in_svg);
+}
+```
 
 ## Troubleshooting
 
