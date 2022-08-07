@@ -21,18 +21,27 @@ existing variable, unless that variable is mutable.
 
 ### References
 
-* Wol21: Wolverson Hands-on Rust
 * Arb18: Rust quick start guide
-* Bal17: Rust Essentials
+* Bal17: Rust Essentials {Ivo Balbaert}
+* Kai17: Mastering Rust {Vesa Kaihlavirta}
+* Wol21: Wolverson Hands-on Rust
 
 ### Vocabulary
 
 * borrowing - see: reference
   * TODO understand this: Rust’s safety features make a mutable borrow exclusive. If a variable is mutably borrowed, it cannot be borrowed—mutably or immutably—by other statements while the borrow remains.(Wol21,p112)
 * Closure - seems to be a lambda function? [Closures](https://doc.rust-lang.org/1.18.0/book/first-edition/closures.html)
-  * For now, think of a closure as a function you define in place. The inline closure |visitor| visitor.name == name is the same as defining a function: FirstStepsWithRust/inline_closure_include.rs
-fn check_visitor_name(visitor: &Visitor, name: &String) -> bool { return visitor.name == name;
-}(Wol21,p33)
+  * aka anonymous function(Bal17, p94).
+  * For now, think of a closure as a function you define in place. The inline closure `|visitor| visitor.name == name` is the same as defining a function: FirstStepsWithRust/inline_closure_include.rs fn check_visitor_name(visitor: &Visitor, name: &String) -> bool { return visitor.name == name;}(Wol21,p33)
+  * `let square_c3 = |x: u32| -> u32 { x*x };`(Kai17, p141)
+  * `println!("square of 4 = {}", square_c3(4));`
+  * The closure print_add() has one argument and returns a 32 bit integer(Bal17, p94).
+    * The closure print_add() knows the value of x and all other variables that are available in its surrounding scope; it closes them in.
+    * A closure with no arguments has the empty parameter list ||.
+  * There is also a special kind of closure, called a moving closure, indicated by the move keyword(Bal17, p94).
+    * A normal closure only takes a reference to the variables it encloses, but a moving closure takes ownership of all the enclosing variables.
+    * It is self-contained and has its own stack-frame.
+* consuming adaptors - Methods that call next are called consuming adaptors, because calling them uses up the iterator[Methods that Consume the Iterator](https://doc.rust-lang.org/book/ch13-02-iterators.html#methods-that-consume-the-iterator).
 * ECS - Entity Component System. managing game data
   * Entity can be anything: an adventurer, an orc, or a pair of shoes.
     * The game map is usually not an entity, but rather a resource entity’s reference to travel(Wol21,p103)
@@ -42,6 +51,16 @@ fn check_visitor_name(visitor: &Visitor, name: &String) -> bool { return visitor
     * Components don’t have logic associated with them(Wol21,p104).
   * Systems query the entities and components and provide one element of game-play/world simulation.(Wol21,p104)
 * dereferencing - see 'Lending' later in the topic(Arb18,p49).
+* generic function - (Seems like templating)
+  * `fn second<T>(pair: Pair<T>) { pair.second; }`
+  * Note the type <T> right after the function name second; this is how generic functions are declared(Bal17, p100).
+* higher order function - The function again is an example of a higher order function, which is a function that takes another function (or more than one) as parameter(Bal17, p93).
+  * e.g. `fn again<F: Fn(i32) -> i32>(f: F , s: i32) -> i32 { f(f(s)) }`
+    * [Trait std::ops::Fn](https://doc.rust-lang.org/std/ops/trait.Fn.html)
+    * [Higher-Rank Trait Bounds (HRTBs)](https://doc.rust-lang.org/nomicon/hrtb.html)
+* Iterators - An iterator is an object that returns the items of a collection in sequence, from the first to the last(Bal17, p95).
+* iterator adaptors - allow you to change iterators into different kinds of iterators[Methods that Produce Other Iterators](https://doc.rust-lang.org/book/ch13-02-iterators.html#methods-that-produce-other-iterators).
+* Method - a function in an 'impl struct' that has &self as firt parameter(Bal17, p118)
 * Options - Options either contain a value or they don’t(Wol21,p33).
   * Rust options are an enumeration
   * Options have two possible values:
@@ -51,7 +70,8 @@ fn check_visitor_name(visitor: &Visitor, name: &String) -> bool { return visitor
 * Result type - Results are Rust’s standard method for handling errors. Results are an enumeration(Wol21,p51).
   * The only requirement to use ? is that your function must return a Result type(Wol21,p51).
 * striding - transforming a map location (x,y) into a vector indices(Wol21,p81)
-* Traits - are a way to define shared functionality for objects.2 Traits are similar to interfaces found in other languages, which you use to define a contract(Wol21,p49).
+* Traits - are a way to define shared functionality for objects.
+  * Traits are similar to interfaces found in other languages, which you use to define a contract(Wol21,p49).
   * [Rust traits](https://doc.rust-lang.org/book/ch10-02-traits.html)
 
 ### Quick commands
@@ -73,6 +93,11 @@ bracket-lib = "~0.8.1"
 * The tilde (~) in the version number means: favor version 0.8.1, but accept patches from the 0.8 base.(wol21,p48)
 * it seems that it will update last number mentioned in the version number
   * [Specefying deps](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)
+
+## GMP - Good manufacturing process
+
+* it is nice to put the function main() at the start of the code to get a better overview.(Bal17,p51)
+* Struct names always use camel case()
 
 ## Documentation
 
@@ -97,6 +122,11 @@ bracket-lib = "~0.8.1"
   * {:} - take
   * {:?} - raw printing
   * {:#?} - prtty print anyt type that supports the debug trait(Wol21,35)
+
+### Functions
+
+In Rust, you can also write a function inside another function (called a nested function),
+contrary to C or Java. This should only be used for small helper functions needed locally(Bal17,p59).
 
 ### Types
 
@@ -128,7 +158,11 @@ bracket-lib = "~0.8.1"
 * u64 - 64 bit unsigned integer
 * usize - bit size is picked on what the CPU supports/prefers(Wol21,p79).
 
-#### Error handling
+#### String
+
+* does string start with substring? `string.starts_with(substring)`
+
+### Error handling
 
 A function that can fail will have a return type something like this:
 Result<i32, &'static str>. This looks kind of nuts at first glance, I admit. Let's break
@@ -155,10 +189,11 @@ Finally, we can actually handle the errors ourselves, by checking whether the re
 Result is an Ok or an Err. That is done by using the match or if let expressions, which
 we will learn about in Chapter 4, the Making Decisions by Pattern Matching(Arb18,p38).
 
-#### Scope / Ownership
+### Scope / Ownership
 
 * every data value has a single owning scope(Arb18,p41)
   * including implied temporary values such as the result of 2 + 2 when we ask Rust to compute (2 + 2) * 3(Arb18,p41).
+  * The ownership of a variable follows the same pattern every time: assigning a value to another variable moves it[Return Values and Scope](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#return-values-and-scope).
 * a scope is the place where a block expression stores its variables(Arb18,p41).
   * a scope begins when a block expression begins, with a { symbol, and ends when the block expression ends, with } (or
 when a return statement is run before the block reaches its end)(Arb18,p41).
@@ -247,6 +282,13 @@ println!("The smaller x is {}", smaller);
 
 * Struct names always use camel case()
 
+* [Understanding struct, impl, methods and self](https://blog.knoldus.com/working-with-rust-understanding-struct-impl-methods-and-self/)
+  * struct: A struct (also called structure), is a custom data type that lets you name and package multiple related values. It starts with the keyword “struct”.
+  * impl: An impl is an implementation block that has the keyword “impl”  followed by the same name as that of the struct. It is used to comprise methods, and functions. A struct is allowed to have multiple impl blocks.
+  * Methods: Methods are similar to functions, they’re declared with the “fn” keyword followed by their name, they can have parameters and a return value. However, methods are different from functions because they’re defined within the context of a struct and their first parameter is always “self”.
+  * Associated Functions: Functions inside an impl block that do not take “self” as a parameter are called associated functions because they’re associated with the struct. They’re still functions, not methods, because they don’t have an instance of the struct to work with. Associated functions are often used for constructors that will return a new instance of the struct.
+  * self: “self” keyword represents the instance of the struct, the method is being called on. “self” when used as the first method argument, is a shorthand for “self: Self”. There are also “&self”, which is equivalent to “self: &Self”, and “&mut self”, which is equivalent to “self: &mut Self”. Self in method arguments is syntactic sugar for the receiving type of the method (i.e. the type whose impl this method is in). This also allows for generic types without too much repetition.
+
 ```rust
 struct Visitor {
   name: String,
@@ -266,6 +308,8 @@ impl Visitor {
 }
 ```
 
+* The `new` name is not a 
+mandatory, you can call it anything your want(Bal17,)
 * Structures can also have associated functions and methods(wol21,p30).
 * Associated functions that operate on an instance of the struct are sometimes called methods.
   * In Rust, `&self` as a parameter denotes a method that has access to the instance contents(Wol21,p30)
@@ -273,9 +317,124 @@ impl Visitor {
 * The variable ;struct has to be declared as mutable if the field values can change, for example, when the player enters a new level
 * [defining struct](https://doc.rust-lang.org/book/ch05-01-defining-structs.html)
 
-#### String
+#### Trait
 
-* does string start with substring? `string.starts_with(substring)`
+* The compiler will enforce that any type that has the Summary trait will have the method summarize defined with this signature exactly.
+  * how is 'Summary' references? what is 'Summary' used for?
+* A trait can have multiple methods in its body: the method signatures are listed one per line and each line ends in a semicolon.
+* What is the trait used for?,  couldn't i simply achieve the same result simply by defining a summarize() function for each struct, or does the compiler prevent that???
+* One restriction to note is that we can implement a trait on a type only if at least one of the trait or the type is local to our crate.
+  * For example[Implementing a Trait on a Type](https://doc.rust-lang.org/book/ch10-02-traits.html#implementing-a-trait-on-a-type),
+    * we can implement standard library traits like Display on a custom type like Tweet as part of our aggregator crate functionality, because the type Tweet is local to our aggregator crate.
+    * We can also implement Summary on Vec<T> in our aggregator crate, because the trait Summary is local to our aggregator crate.
+* users of the crate can call the trait methods on instances of NewsArticle and Tweet in the same way we call regular methods.
+  * The only difference is that the user must bring the trait into scope as well as the types
+  * `use aggregator::{Summary, Tweet};`
+* You can create a default Trait `pub trait Summary {...}`
+  * A type can use the complete default trait by doing `impl Summary for NewsArticle {};`
+  * Creating a default trait would allow the default trait to implement details on how to get specific information from the type
+    * e.g. the Default could implement the format of the summary and then `get_author()` could be implemented in the impl for the type
+  * seems a bit like base clases and virtual functions in C++
+  * is this related to 'Protocol' in elixir?
+* Traits as Parameters: `pub fn notify(item: &impl Summary) { println!("Breaking news! {}", item.summarize());}`
+  * This meansh that any type that implements 'Summary' can be the parameter to `notify()`
+  * the parm will be the an instance of the type. e.g. `notify(tweet);`
+  * [Traits as Parameters](https://doc.rust-lang.org/book/ch10-02-traits.html#traits-as-parameters)
+* Trait bound syntax:(a more verbose version of 'Traits as Parameters'?)  `pub fn notify<T: Summary>(item: &T) {println!("Breaking news! {}", item.summarize());}`
+  * I guess 'T' is set to the 'Summary' trait
+  * and then 'item' is defined as a reference to 'Summary'
+  * I wonder why 'impl' is not mentioned???
+  * [Trait Bound Syntax](https://doc.rust-lang.org/book/ch10-02-traits.html#trait-bound-syntax)
+* Multiple Trait bounds: `pub fn notify(item: &(impl Summary + Display)) {`
+  * [Specifying Multiple Trait Bounds with the + Syntax](https://doc.rust-lang.org/book/ch10-02-traits.html#specifying-multiple-trait-bounds-with-the--syntax)
+* using `where` to make it easier to read
+  * [Clearer Trait Bounds with where Clauses](https://doc.rust-lang.org/book/ch10-02-traits.html#clearer-trait-bounds-with-where-clauses)
+  * replace: `fn some_function<T: Display + Clone, U: Clone + Debug>(t: &T, u: &U) -> i32 {` with the below code
+
+```rust
+fn some_function<T, U>(t: &T, u: &U) -> i32
+    where T: Display + Clone,
+          U: Clone + Debug
+{
+```
+
+* Returning Types that Implement Traits: `fn returns_summarizable() -> impl Summary {`
+  * [Returning Types that Implement Traits](https://doc.rust-lang.org/book/ch10-02-traits.html#returning-types-that-implement-traits)
+  * However, you can only use impl Trait if you’re returning a single type. For example, this code that returns either a NewsArticle or a Tweet with the return type specified as impl Summary.
+    * Returning either a NewsArticle or a Tweet isn’t allowed due to restrictions around how the impl Trait syntax is implemented in the compiler.
+
+#### Iterators
+
+* [Iterator provided by the std lib](https://doc.rust-lang.org/core/iter/trait.Iterator.html)
+* [Returning Rust Iterators](https://depth-first.com/articles/2020/06/22/returning-rust-iterators/)
+* [Processing a Series of Items with Iterators](https://doc.rust-lang.org/book/ch13-02-iterators.html)
+
+* An iterator is an object that returns the items of a collection in sequence, from the first to the last(Bal17, p95).
+  * To return the following item, it uses a next() method(Bal17, p95).
+  * Here, we have an opportunity to use an Option(Bal17, p95).
+    * Because an iterator can have no more values at the last next() call, next() always returns an Option(Bal17, p95),
+      * Some(value) when there is a value(Bal17, p95) and
+      * None when there are no more values to return(Bal17, p95).
+* iterators are lazy - an iterator does nothing by itself, it has to be called in order to produce something[Methods that Produce Other Iterators](https://doc.rust-lang.org/book/ch13-02-iterators.html#methods-that-produce-other-iterators)
+  * .next() provide next item
+  * use in `for` loop
+  * .collect() - This method consumes the iterator and collects the resulting values into a collection data type.
+    * `let v2: Vec<_> = v1.iter().map(|x| x + 1).collect();`
+* [The Iterator Trait and the next Method](https://doc.rust-lang.org/book/ch13-02-iterators.html#the-iterator-trait-and-the-next-method)
+  * when doing `v1_iter.next()` we needed to make v1_iter mutable:
+    * calling the next method on an iterator changes internal state that the iterator uses to keep track of where it is in the sequence.
+    * Each call to next eats up an item from the iterator.
+  * v1_iter does not have to be made mutable when used in a for loop, since that will be done behind the scene
+    * the loop takes ownership of v1_iter and make it mutable behind the scenes.
+* 0..7 is an iterator.
+* .iter() - provides an ummutable reference
+* .into_iter() - provide owned values.
+* .iter_mut() - provides mutable references.
+* consuming adaptors - Methods that call next are called consuming adaptors, because calling them uses up the iterator.
+
+```rust
+let aliens = ["Cherfer", "Fynock", "Shirack", "Zuxu"];
+for alien in aliens.iter() {
+  print!("{} / ", alien)
+} // outputs: Cherfer / Fynock / Shirack / Zuxu /
+```
+
+* This is much more performant and safe than using an index, because now Rust doesn't need to do index-bounds checking, we're always certain to move
+within the memory of the array(Bal17, p96).
+
+Shorter method(Bal17, p96):
+
+```rust
+for alien in &aliens {
+  print!("{} / ", alien)
+}
+```
+
+```rust
+fn evens<T>(iter: impl Iterator<Item = T>) -> impl Iterator<Item = T> { ... }
+```
+
+* T - this is the type, e.g. `i32` or a struct.
+* `Iterator` what is this?
+  * Maybe 'Iterator' is a trait??? (but what the `<Item = T>` means, I do no know...)
+  * Random function name?
+  * Special name? that has special meaning?
+* `<Item = T>` what on earth does this do?
+  * Does it set 'Item' to 'T' but why not just have `<T>` then???
+
+* A composite data structure is generic if the type of its items can be of a general type <T>.
+  * The type T can for example be an i32 value, an f64, a String, but also a struct type like Person that we have coded ourselves. So, we can have a vector Vec<f64>, but also a vector Vec<Person>.
+  * If you make T a concrete type, then you must substitute the type T with that type everywhere T appears in the definition of the data structure.
+  * Our data structure can be parametrized with a generic type <T>, and so has multiple concrete definitions--it is polymorphic.
+  * Rust makes extensive use of this concept, which we encountered already in Chapter 4, Structuring Data and Matching Patterns when we talked about arrays, vectors, slices and the Result and Option types.
+
+```rust
+// see code in Chapter 5/code/generics.rs
+struct Pair<T> {
+  first: T,
+  second: T,
+}
+```
 
 #### Syntax
 
@@ -489,7 +648,8 @@ match known_visitor {
 
 ## Installing rust
 
-* [How to install rust](https://www.rust-lang.org/tools/install)
+1. [How to install rust](https://www.rust-lang.org/tools/install)
+2. sudo apt install build-essential
 
 * ~/.rustup - Rustup metadata and toolchains will be installed into this directory.
   * This can be modified with the RUSTUP_HOME environment variable.
@@ -510,6 +670,20 @@ match known_visitor {
   * Clippy will complain if you type return when you don’t need it.
 * let - TODO
   * Rust allows us to use multiple let statements to create new variables with the same names as old variables, but we can't just assign a new value to an existing variable, unless that variable is mutable(Arb18.p30).
+
+```rust
+fn again<F: Fn(i32) -> i32>(f: F , s: i32) -> i32 {
+  f(f(s))
+}
+```
+
+* The expression between < > (angle brackets) tells us that F is of type function Fn that takes an i32 as parameter and returns an i32 value(Bal17, p93).
+
+It seems:
+
+* `F` is the var for the type(macro)
+* `Fn` is that code for 'fn' aka function, or is the 'F' of the 'Fn' related to the `Fn`?
+* What does the `< >` mean? what are they called?
 
 ## Best practices
 
