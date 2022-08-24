@@ -29,6 +29,8 @@ Training
 * https://exercism.org/tracks/elixir
 * https://alchemist.camp/episodes
 
+* https://www.openmymind.net/
+
 ### Vocabulary
 
 * BEAM - Bogdan/Björn’s Erlang Abstract Machine.
