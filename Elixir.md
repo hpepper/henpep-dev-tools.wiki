@@ -961,6 +961,7 @@ my_function = fn a, b -> a + b end
   * is_function(my_function, 1) returns false.
 
 #### An anonymous function can also have multiple implementations
+
 An anonymous function can also have multiple implementations , depending on the value and/or type of the arguments provided. Let's see this in action with an example:
 ```
 iex> division = fn
@@ -968,6 +969,12 @@ iex> division = fn
 ...>   (dividend, divisor) -> dividend / divisor
 ...> end
 ```
+
+#### The & and anonymous functions
+
+* The & operator converts the expression that follows into a function(Tho18, p49).
+  * Inside that expression, the placeholders &1, &2, and so on correspond to the first, second, and subsequent parameters of the function. 
+  * So &(&1 + &2) will be converted to `fn p1, p2 -> p1 + p2 end`.
 
 ### Protocols?
 
