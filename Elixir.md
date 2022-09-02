@@ -972,9 +972,11 @@ iex> division = fn
 
 #### The & and anonymous functions
 
-* The & operator converts the expression that follows into a function(Tho18, p49).
+* The & operator converts the expression that follows into a function(Tho18,p49).
   * Inside that expression, the placeholders &1, &2, and so on correspond to the first, second, and subsequent parameters of the function. 
   * So &(&1 + &2) will be converted to `fn p1, p2 -> p1 + p2 end`.
+* There’s a second form of the & function capture operator(Tho18,p50).
+  * You can give it the name and arity (number of parameters) of an existing function, and it will return an anonymous function that calls it.
 
 ### Protocols?
 
