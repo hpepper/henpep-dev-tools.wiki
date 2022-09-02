@@ -1174,6 +1174,13 @@ end
     * `@default_mark "!"`
   * The attribute only exists at compile time, as it's replaced by its value during this process.
   * you can register attributes, which makes them accessible at runtime. For instance, Elixir registers the @moduledoc and @doc attributes, which can be used to provide documentation for modules and functions, respectively.
+  * See also (Tho18, p67)
+
+* Internally, module names are just atoms(Tho18,p68).
+  * When you write a name starting with an uppercase letter, such as IO, Elixir converts it internally into an atom of the same name with Elixir. prepended(Tho18,p68).
+    * So `IO` becomes `Elixir.IO`(Tho18,p68).
+
+
 
 ## Sub-modules
 
