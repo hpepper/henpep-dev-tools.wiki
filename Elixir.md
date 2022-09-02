@@ -1151,10 +1151,12 @@ end
     * lets you reference functions via 'StrHlp'
   * `alias Helpers.StringHelper`
     * lets you reference functions via 'StringHelper'
-* require - is used when we want to invoke what's defined as macros in a given module.
+* require - This ensures that the macro definitions are available when your code is compiled(Tho18,p67).
 * import - When we import a given module, we're also automatically requiring it.
   * import String, only: [reverse: 1].
     * Now we can just use reverse directly in our module
+    * You provide a list of function name, arity pairs(Tho18,,p67)
+      * e.g. `import List, only: [ flatten: 1, duplicate: 2 ]`
   * except: to import all but a given number of functions from a module.
   * only: and except: also accept :modules and :functions.
   * always try to pass the only: option when using import.
