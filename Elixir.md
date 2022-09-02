@@ -924,6 +924,8 @@ Example of a function parameter set (for stun response message):
   * Note that there's a trade-off here: On one hand, this optimization is important when dealing with large collections (since function calls don't consume additional memory);
     * on the other hand, code that doesn't use this optimization is usually easier to read and comprehend, as it's usually more concise.
 * When doing recursion, consider the advantages and disadvantages of each solution.
+* First look for the simplest possible case, one that has a definite answer. This will be the anchor(Tho18,p56).
+ Then look for a recursive solution that will end up calling the anchor case(Tho18,p56).
 
 ```
 def multiply(list, accum \\ 1)
