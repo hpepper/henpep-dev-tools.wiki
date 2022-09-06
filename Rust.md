@@ -26,6 +26,8 @@ existing variable, unless that variable is mutable.
 * Kai17: Mastering Rust {Vesa Kaihlavirta}
 * Wol21: Wolverson Hands-on Rust
 
+* [Trigonometry](https://rust-lang-nursery.github.io/rust-cookbook/science/mathematics/trigonometry.html)
+
 ### Vocabulary
 
 * borrowing - see: reference
@@ -61,7 +63,7 @@ existing variable, unless that variable is mutable.
 * Iterators - An iterator is an object that returns the items of a collection in sequence, from the first to the last(Bal17, p95).
 * iterator adaptors - allow you to change iterators into different kinds of iterators[Methods that Produce Other Iterators](https://doc.rust-lang.org/book/ch13-02-iterators.html#methods-that-produce-other-iterators).
 * Method - a function in an 'impl struct' that has &self as firt parameter(Bal17, p118)
-* Options - Options either contain a value or they don’t(Wol21,p33).
+* Option - Options either contain a value or they don’t(Wol21,p33).
   * Rust options are an enumeration
   * Options have two possible values:
     * Some(x) - in a match you can now operate on 'x'(Wol21,p33).
@@ -82,6 +84,7 @@ existing variable, unless that variable is mutable.
 ### Cargo
 
 * cargo tree - list depencies tree [deps tree doc](https://doc.rust-lang.org/cargo/commands/cargo-tree.html)
+* When you’re compiling in release mode with the --release flag, Rust does not include checks for integer overflow that cause panics. Instead, if overflow occurs, Rust performs two’s complement wrapping[Integer Overflow](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow).
 
 #### Cargo.toml
 
@@ -93,6 +96,16 @@ bracket-lib = "~0.8.1"
 * The tilde (~) in the version number means: favor version 0.8.1, but accept patches from the 0.8 base.(wol21,p48)
 * it seems that it will update last number mentioned in the version number
   * [Specefying deps](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)
+
+#### .cargo/config.toml
+
+See:
+* [Cargo configuration](https://doc.rust-lang.org/cargo/reference/config.html)
+* [Environment variables Cargo reads](https://doc.rust-lang.org/cargo/reference/environment-variables.html)
+
+TODO:
+
+* [cargo-new]
 
 ## GMP - Good manufacturing process
 
@@ -161,6 +174,10 @@ contrary to C or Java. This should only be used for small helper functions neede
 #### String
 
 * does string start with substring? `string.starts_with(substring)`
+* return a formated String: `format!("[INFO]: {}", message)`
+  * [std::fmt](https://doc.rust-lang.org/std/fmt/)
+* convert from String to &str: `name.as_str()`
+  * [Converting between &str and String](https://users.rust-lang.org/t/converting-between-str-and-string/53595)
 
 ### Error handling
 
@@ -204,6 +221,22 @@ When Rust is done with a scope, all of the data values that scope owns are disca
 the memory that was used to store them is freed up for other uses(Arb18,p41).
 
 In Rust, even when a data value uses heap memory, it is represented on the stack and controlled by the rules of ownership(Arb18,p43).
+
+* When your code calls a function, the values passed into the function (including, potentially, pointers to data on the heap) and the function’s local variables get pushed onto the stack. When the function is over, those values get popped off the stack[The Stack and the Heap](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html).
+
+* Move aka. Shallow Copy. But because Rust also invalidates the first variable, instead of calling it a shallow copy, it’s known as a [move](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#ways-variables-and-data-interact-move).
+
+```rust
+  let s1 = String::from("hello");
+  let s2 = s1;
+```
+
+* Clone aka. deep copy: [clone](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#ways-variables-and-data-interact-clone)
+
+* copy vs move
+  * So what types implement the Copy trait? You can check the documentation for the given type to be sure, but as a general rule, any group of simple scalar values can implement Copy, and nothing that requires allocation or is some form of resource can implement Copy[copy vs move](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#stack-only-data-copy).
+  * The mechanics of passing a value to a function are similar to those when assigning a value to a variable. Passing a variable to a function will move or copy, just as assignment does[Ownership and functions](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#ownership-and-functions).
+  * The ownership of a variable follows the same pattern every time: assigning a value to another variable moves it. When a variable that includes data on the heap goes out of scope, the value will be cleaned up by drop unless ownership of the data has been moved to another variable[Return Values and Scope](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#return-values-and-scope).
 
 #### ownership
 
@@ -436,6 +469,18 @@ struct Pair<T> {
 }
 ```
 
+#### Vectors
+
+* using vectors
+* adding to vector
+* returning a vector
+* what happens to the content that is added to a vector?
+
+* Create a vector
+  * `let mut my_vector:usize = Vec::new();`
+* iterate through vector
+  * 
+
 #### Syntax
 
 * the semicolon tells Rust that the expression before it should be treated as a statement(Arb18,p25),
@@ -475,6 +520,26 @@ match number {
         _ => println!("Ain't special"),
         // TODO ^ Try commenting out this catch-all arm
     }
+```
+
+For match on enums, you have to include the Enum name [The match Control Flow Construct](https://doc.rust-lang.org/book/ch06-02-match.html)
+
+```rust
+enum Coin {
+    Penny,
+    Nickel,
+    Dime,
+    Quarter,
+}
+
+fn value_in_cents(coin: Coin) -> u8 {
+    match coin {
+        Coin::Penny => 1,
+        Coin::Nickel => 5,
+        Coin::Dime => 10,
+        Coin::Quarter => 25,
+    }
+}
 ```
 
 * while(Arb18,p27)
@@ -749,6 +814,14 @@ fn main() {
     println!("DDD SVG base unit: {}", base_unit_in_svg);
 }
 ```
+
+## Math
+
+### Trigonomertry
+
+#### sqrt of a**2 + b**2
+
+
 
 ## Troubleshooting
 
