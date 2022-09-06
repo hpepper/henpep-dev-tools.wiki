@@ -178,3 +178,18 @@ Anchors
 
 16:32:29.343 [warn]  Metric type summary is unsupported. Dropping measure. metric_name:=[:event, :reception, :deltatime]
 ```
+
+### Troubleshooting compilation errors
+
+#### The function call will not succeed
+
+See: 
+
+* [The Call Breaks the Contract](https://grantwinney.com/common-dialyzer-errors-and-solutions-in-erlang/#the-call-breaks-the-contract)
+* 
+
+```
+The function call will not succeed
+...
+breaks the contract
+```

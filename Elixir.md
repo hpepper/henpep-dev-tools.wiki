@@ -29,6 +29,8 @@ Training
 * https://exercism.org/tracks/elixir
 * https://alchemist.camp/episodes
 
+* https://www.openmymind.net/
+
 ### Vocabulary
 
 * BEAM - Bogdan/Björn’s Erlang Abstract Machine.
@@ -411,7 +413,9 @@ TODO git branches, min versions etc.
 * `|>` - (pipe operator) This operator allows you to chain function calls.
   * This operator takes the term that's at its left, and injects it as the first argument on the function at its right.
   * i.e. the output, of the statement before the `|>`, becomes the first parameter in the function after the `|>`.
+  * you should always use parentheses around function parameters in pipelines(Tho18, p64).
 * '->' - same as '|>'
+
 
 * `size` used when calculation will be constant time. (tuple?)
 * `length` if the operation is linear (list)
@@ -922,6 +926,8 @@ Example of a function parameter set (for stun response message):
   * Note that there's a trade-off here: On one hand, this optimization is important when dealing with large collections (since function calls don't consume additional memory);
     * on the other hand, code that doesn't use this optimization is usually easier to read and comprehend, as it's usually more concise.
 * When doing recursion, consider the advantages and disadvantages of each solution.
+* First look for the simplest possible case, one that has a definite answer. This will be the anchor(Tho18,p56).
+ Then look for a recursive solution that will end up calling the anchor case(Tho18,p56).
 
 ```
 def multiply(list, accum \\ 1)
@@ -959,6 +965,7 @@ my_function = fn a, b -> a + b end
   * is_function(my_function, 1) returns false.
 
 #### An anonymous function can also have multiple implementations
+
 An anonymous function can also have multiple implementations , depending on the value and/or type of the arguments provided. Let's see this in action with an example:
 ```
 iex> division = fn
@@ -966,6 +973,14 @@ iex> division = fn
 ...>   (dividend, divisor) -> dividend / divisor
 ...> end
 ```
+
+#### The & and anonymous functions
+
+* The & operator converts the expression that follows into a function(Tho18,p49).
+  * Inside that expression, the placeholders &1, &2, and so on correspond to the first, second, and subsequent parameters of the function. 
+  * So &(&1 + &2) will be converted to `fn p1, p2 -> p1 + p2 end`.
+* There’s a second form of the & function capture operator(Tho18,p50).
+  * You can give it the name and arity (number of parameters) of an existing function, and it will return an anonymous function that calls it.
 
 ### Protocols?
 
@@ -1136,10 +1151,12 @@ end
     * lets you reference functions via 'StrHlp'
   * `alias Helpers.StringHelper`
     * lets you reference functions via 'StringHelper'
-* require - is used when we want to invoke what's defined as macros in a given module.
+* require - This ensures that the macro definitions are available when your code is compiled(Tho18,p67).
 * import - When we import a given module, we're also automatically requiring it.
   * import String, only: [reverse: 1].
     * Now we can just use reverse directly in our module
+    * You provide a list of function name, arity pairs(Tho18,,p67)
+      * e.g. `import List, only: [ flatten: 1, duplicate: 2 ]`
   * except: to import all but a given number of functions from a module.
   * only: and except: also accept :modules and :functions.
   * always try to pass the only: option when using import.
@@ -1157,6 +1174,13 @@ end
     * `@default_mark "!"`
   * The attribute only exists at compile time, as it's replaced by its value during this process.
   * you can register attributes, which makes them accessible at runtime. For instance, Elixir registers the @moduledoc and @doc attributes, which can be used to provide documentation for modules and functions, respectively.
+  * See also (Tho18, p67)
+
+* Internally, module names are just atoms(Tho18,p68).
+  * When you write a name starting with an uppercase letter, such as IO, Elixir converts it internally into an atom of the same name with Elixir. prepended(Tho18,p68).
+    * So `IO` becomes `Elixir.IO`(Tho18,p68).
+
+
 
 ## Sub-modules
 
