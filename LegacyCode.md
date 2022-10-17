@@ -19,3 +19,9 @@
   * Code purpose
   * Code scope
   * Context diagram
+
+Scratch pad
+  * What functions calls 'the work'
+  * What modules uses 'the work' module
+  * What function does 'the work' call
+  * What modules does 'the work' use
