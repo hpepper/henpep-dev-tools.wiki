@@ -25,3 +25,7 @@ Scratch pad
   * What modules uses 'the work' module
   * What function does 'the work' call
   * What modules does 'the work' use
+
+### Run all tests to verify the current code and tests work
+
+### Map current code call tree
