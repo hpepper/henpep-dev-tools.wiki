@@ -1146,7 +1146,7 @@ end
   * this should be used in situations where it is not possible to retrieve a value unless by using throw and catch.
     * See: http:/​ / ​ elixir-​ lang.​ github.​ io/​ getting-started/​ try-​ catch-​ and-​ rescue.​ html
 
-# Modules
+## Modules
 
 * alias - is used to create aliases for other modules.
   * `alias Helpers.StringHelper, as: StrHlp`
@@ -1183,9 +1183,24 @@ end
     * So `IO` becomes `Elixir.IO`(Tho18,p68).
 * nested modules are an illusion - all modules are defined at the top level. When we define a module inside another, Elixir simply prepends the outer module name to the inner module name, putting a dot between the two(Tho18, p66).
 
+#### Module directives
+
+Modules have three directives
+
+* the executed as your program runs,
+  * the effect of all three is lexically scoped; starting at the point the directive is encountered, and stops at the end of the enclosing scope(Tho18, p66)
+  * a directive in a function definition runs to the end of the function(Tho18, p66).
+
+* alias directive - creates an alias for a module(Tho18, p67).
+  * to cut down on typing(Tho18, p67).
+  * `alias My.Other.Module.Parser`
+  * `alias My.Other.Module.SuperRunner, as: Runner`
+* import directive - brings a module’s functions and/or macros into the current scope(Tho18, p66)
+  * eliminating the need to repeat the module name time and again(Tho18, p66)
+  * `import List, only: [ flatten: 1, duplicate: 2 ]`
 
 
-## Sub-modules
+### Sub-modules
 
 * Sub-modules are for the convenience of the developer.
   * Behind the scene the interpetrer or compiler??? splits sub-modules out to modules and then put the proper alias in place. (So the developer wont be the wiser)
