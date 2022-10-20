@@ -51,6 +51,8 @@ Training
   * we gain some distinct advantages if everything is an expression, namely, in terms of composability[Bal15,p16]. 
     * That is, with expressions, the concept of program flow and execution becomes more evident because we can compose parts of our programs in a way that is more readable and natural.
 * GenServer - 
+* lexical scope - Lexical scoping, also known as static scoping, refers to setting the scope, or range of functionality, of a variable so that it may be called (referenced) from within the block of code in which it is defined. The scope is determined when the code is compiled[lexical scoping](https://www.techtarget.com/whatis/definition/lexical-scoping-static-scoping).
+  * A variable declared in this fashion is sometimes called a private variable.
 * OTP - Open Telecom Platform. a set of libraries
 * Protocols - Allows independent developers to add new type for handling by a module.
   * define a set of functions that a data type must implement(,p53).
