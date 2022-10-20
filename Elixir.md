@@ -1198,7 +1198,15 @@ Modules have three directives
 * import directive - brings a module’s functions and/or macros into the current scope(Tho18, p66)
   * eliminating the need to repeat the module name time and again(Tho18, p66)
   * `import List, only: [ flatten: 1, duplicate: 2 ]`
+* require directive - ensures that the macro definitions are available when your code is compiled(Tho18, p67).
 
+#### Module attributes
+
+`@name value`(Tho18, p67)
+
+* works only at the top level of a module—you can’t set an attribute inside a function definition.
+* You can set the same attribute multiple times in a module(Tho18, p67).
+  * If you access that attribute in a named function in that module, the value you see will be the value in effect when the function is defined(Tho18, p68).
 
 ### Sub-modules
 
