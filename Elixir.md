@@ -1179,6 +1179,7 @@ end
 * Internally, module names are just atoms(Tho18,p68).
   * When you write a name starting with an uppercase letter, such as IO, Elixir converts it internally into an atom of the same name with Elixir. prepended(Tho18,p68).
     * So `IO` becomes `Elixir.IO`(Tho18,p68).
+* nested modules are an illusion - all modules are defined at the top level. When we define a module inside another, Elixir simply prepends the outer module name to the inner module name, putting a dot between the two(Tho18, p66).
 
 
 
