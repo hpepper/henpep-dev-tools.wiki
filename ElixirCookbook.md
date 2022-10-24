@@ -167,6 +167,14 @@ Anchors
 * '^' - pattern appears at the beginning of the string
 * '$' - pattern appears at the ed of the string
 
+
+### Generate call graphs
+
+See: [mix xref](https://hexdocs.pm/mix/master/Mix.Tasks.Xref.html)
+
+* mix xref callers MyMod
+
+
 ## Troubleshooting
 
 ### Troubleshooting telemetry
