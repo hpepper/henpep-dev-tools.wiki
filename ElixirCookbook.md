@@ -173,6 +173,7 @@ Anchors
 See: [mix xref](https://hexdocs.pm/mix/master/Mix.Tasks.Xref.html)
 
 * mix xref callers MyMod
+* mix xref graph --label runtime --only-direct
 
 
 ## Troubleshooting
