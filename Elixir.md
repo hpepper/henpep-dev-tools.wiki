@@ -1685,3 +1685,11 @@ e.g. `{:system, "TCP_PERF_SERVER_ENABLED", [type: :boolean, default: false]}`
 
 See 'Providing run-time configuration to the application' above.
 
+### Troubleshooting run-time issues
+
+Switching from `Supervisor.start_link(children, strategy: :one_for_one)` to `Supervisor.init(children, strategy: :one_for_one)` seems to fix the problem
+
+```text
+** (Mix) Could not start application my_service: MyService.Application.start(:normal, []) returned an error: shutdown: failed to start child: MyService.Supervisor
+    ** (EXIT) MyService.Supervisor.init/1 returned a bad value: {:ok, #PID<0.826.0>}
+```
