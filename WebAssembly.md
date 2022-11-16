@@ -9,6 +9,8 @@
 
 ### References
 
+* Hof19 - Programming WebAssembly with Rust, Kevin Hoffman
+
 * [Porting Examples and Demos](https://github.com/emscripten-core/emscripten/wiki/Porting-Examples-and-Demos)
 * [Emscripten docs](https://emscripten.org/)
 
@@ -17,7 +19,6 @@
 
 ## WebAssembly tools
 
-
 * wasm-objdump - show information about a wasb file.
   * e.g. `wasm-objdump add.wasm  -x`
 * wasm2wat - convert wasm object file to wat text file
@@ -25,6 +26,9 @@
 * wat2wasm - compile wat to wasm code.
   * e.g. `wasm-objdump add.wasm`
 
+## Notes
+
+* If a web browser has access to both the binary format and the original source code, then you can expose a source map through the developer tools(Hof19,p32).
 
 ## Using Emscripten
 
