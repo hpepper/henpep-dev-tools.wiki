@@ -28,7 +28,7 @@
 
 ## Notes
 
-* If a web browser has access to both the binary format and the original source code, then you can expose a source map through the developer tools(Hof19,p32).
+* If a web browser has access to both the binary format and the original source code, then you can expose a source map through the developer tools(Hof19,p16).
 
 ## Using Emscripten
 
