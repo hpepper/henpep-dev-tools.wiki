@@ -24,7 +24,7 @@
 * wasm2wat - convert wasm object file to wat text file
   * e.g. `wasm2wat add.wasm -o back_to_text_add.wat`
 * wat2wasm - compile wat to wasm code.
-  * e.g. `wasm-objdump add.wasm`
+  * e.g. `wat2wasm add1.wat -o add.wasm`
 
 ## Notes
 
