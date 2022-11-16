@@ -3,12 +3,27 @@
 
 ## Introduction
 
+### Vocabulary
+
+* WAT - Web Assembly Text
+
 ### References
 
 * [Porting Examples and Demos](https://github.com/emscripten-core/emscripten/wiki/Porting-Examples-and-Demos)
 * [Emscripten docs](https://emscripten.org/)
 
 * [Emscripten Tutorial for Web Developers](https://www.youtube.com/watch?v=WHwl8mqVRUg)
+
+
+## WebAssembly tools
+
+
+* wasm-objdump - show information about a wasb file.
+  * e.g. `wasm-objdump add.wasm  -x`
+* wasm2wat - convert wasm object file to wat text file
+  * e.g. `wasm2wat add.wasm -o back_to_text_add.wat`
+* wat2wasm - compile wat to wasm code.
+  * e.g. `wasm-objdump add.wasm`
 
 
 ## Using Emscripten
