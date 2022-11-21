@@ -86,6 +86,9 @@ existing variable, unless that variable is mutable.
 * cargo tree - list depencies tree [deps tree doc](https://doc.rust-lang.org/cargo/commands/cargo-tree.html)
 * When you’re compiling in release mode with the --release flag, Rust does not include checks for integer overflow that cause panics. Instead, if overflow occurs, Rust performs two’s complement wrapping[Integer Overflow](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow).
 * cargo-watch - subcommand on cargo. This will monitor the changes made to the files of your project and restart the other commands you have chosen(Fol19,p27).
+  * cargo install cargo-watch
+  * cargo watch -x "run"
+    * You can add extra arguments to the run command between quotes or add extra arguments after the -- characters(Fol19,p28).
 
 #### Cargo.toml
 
