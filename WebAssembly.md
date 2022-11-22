@@ -1,6 +1,5 @@
 # Web Assembly (C++)
 
-
 ## Introduction
 
 ### Vocabulary
@@ -16,7 +15,6 @@
 
 * [Emscripten Tutorial for Web Developers](https://www.youtube.com/watch?v=WHwl8mqVRUg)
 
-
 ## WebAssembly tools
 
 * wasm-objdump - show information about a wasb file.
@@ -29,6 +27,12 @@
 ## Notes
 
 * If a web browser has access to both the binary format and the original source code, then you can expose a source map through the developer tools(Hof19,p16).
+
+## Syntax
+
+* local - the keyword declares a temporary variable that will only be visible within
+its enclosing scope(Hof19,p35).
+  * you can’t declare and set a local in the same line of code(Hof19,p35).
 
 ## Using Emscripten
 

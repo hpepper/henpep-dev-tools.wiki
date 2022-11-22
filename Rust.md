@@ -2,6 +2,8 @@
 
 * [get started with rust](https://www.rust-lang.org/learn/get-started)
 * [Rust training](https://exercism.org/tracks/rust)
+* [Rust and WebAssembly](https://rustwasm.github.io/docs/book/)
+* [Edge - Rust and WebAssembly](https://rustwasm.github.io/book/)
 
 ## Things to learn about the language
 
@@ -90,6 +92,8 @@ existing variable, unless that variable is mutable.
   * cargo watch -x "run"
     * You can add extra arguments to the run command between quotes or add extra arguments after the -- characters(Fol19,p28).
 
+### Cargo files
+
 #### Cargo.toml
 
 ```text
@@ -104,12 +108,19 @@ bracket-lib = "~0.8.1"
 #### .cargo/config.toml
 
 See:
+
 * [Cargo configuration](https://doc.rust-lang.org/cargo/reference/config.html)
 * [Environment variables Cargo reads](https://doc.rust-lang.org/cargo/reference/environment-variables.html)
 
 TODO:
 
 * [cargo-new]
+
+### cargo generate
+
+https://github.com/cargo-generate/cargo-generate
+
+* cargo install cargo-generate
 
 ## GMP - Good manufacturing process
 
@@ -473,6 +484,17 @@ struct Pair<T> {
 }
 ```
 
+### list/tuple/array/vector data types
+
+#### Array
+
+* `let arr = [1.0, 2.5, 3.14];`
+* `let arr: [f64;3] = [1.0, 2.5, 3.14];`
+
+#### Tuple
+
+Can hold mix if types
+
 #### Vectors
 
 * using vectors
@@ -700,7 +722,10 @@ repetitive boilerplate code(Wol21,p35).
 
 #### Options - Some(x)/None
 
-Source: (Wol21,p33)
+Source:
+
+* (Wol21,p33)
+* https://doc.rust-lang.org/std/option/
 
 ```rust
 match known_visitor {
@@ -725,6 +750,11 @@ match known_visitor {
 * ~/.cargo -
   * This can be modified with the CARGO_HOME environment variable.
 * ~/.cargo/bin - The cargo, rustc, rustup and other commands will be added here
+
+## Rust commands
+
+* rustup toolchain list
+* rustup target list
 
 ### Update rust
 
@@ -825,6 +855,14 @@ fn main() {
 
 #### sqrt of a**2 + b**2
 
+## Rust WebAssembly
+
+1. sudo apt install wabt
+2. rustup target add wasm32-unknown-unknown
+
+### Rust WebAssembly tutorial
+
+* [Tutorial: Conway's Game of Life](https://rustwasm.github.io/docs/book/game-of-life/introduction.html)
 
 
 ## Troubleshooting
@@ -845,4 +883,32 @@ error: linker `cc` not found
 error: could not compile `libc` due to previous error
 warning: build failed, waiting for other jobs to finish...
 error: could not compile `proc-macro2` due to previous error
+```
+
+### Troubleshooting webassembly
+
+#### sh: create-wasm-app: not found
+
+Missing git: `apk add git`
+
+See: [npm init wasm-app #44](https://github.com/rustwasm/create-wasm-app/issues/44)
+
+```text
+/ # npm init wasm-app www
+Need to install the following packages:
+  create-wasm-app@0.1.0
+Ok to proceed? (y) y
+events.js:377
+      throw er; // Unhandled 'error' event
+...
+npm ERR! code 1
+npm ERR! path /
+npm ERR! command failed
+npm ERR! command sh -c create-wasm-app www
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     /root/.npm/_logs/2022-11-18T08_30_45_545Z-debug-0.log
+/ # create-wasm-app
+sh: create-wasm-app: not found
+/ # git
 ```
