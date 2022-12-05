@@ -25,6 +25,8 @@ existing variable, unless that variable is mutable.
 
 * Arb18: Rust quick start guide
 * Bal17: Rust Essentials {Ivo Balbaert}
+* Hof19: Programming WebAssembly with Rust; Kevin Hoffman
+* Kol19: Hands-On Microservices with Rust; Denis Kolodin
 * Kai17: Mastering Rust {Vesa Kaihlavirta}
 * Wol21: Wolverson Hands-on Rust
 
@@ -32,20 +34,33 @@ existing variable, unless that variable is mutable.
 
 ### Vocabulary
 
+* adapter - produces a new iterator from the old iterator(Bal17,p98)
+  * `filter()`(Bal17,p98)
+  * `map()`transforms the item in the range(Bal17,p98)
+  * For the rest see the docs of module std::iter
 * borrowing - see: reference
   * TODO understand this: Rust’s safety features make a mutable borrow exclusive. If a variable is mutably borrowed, it cannot be borrowed—mutably or immutably—by other statements while the borrow remains.(Wol21,p112)
 * Closure - seems to be a lambda function? [Closures](https://doc.rust-lang.org/1.18.0/book/first-edition/closures.html)
   * aka anonymous function(Bal17, p94).
+  * `let triples = |n| { 3 * n };`
+    * `||` - mark the start of a closure, and contains the parameters passed to the closure(Bal17,p94).
+  * There is no need to indicate the type of the parameters or that of the return value: a closure can infer these types from the context in which it is called(Bal17,p94).
+  * knows the value of x and all other variables that are available in its
+surrounding scope; it closes them in(Bal17,p94).
   * For now, think of a closure as a function you define in place. The inline closure `|visitor| visitor.name == name` is the same as defining a function: FirstStepsWithRust/inline_closure_include.rs fn check_visitor_name(visitor: &Visitor, name: &String) -> bool { return visitor.name == name;}(Wol21,p33)
   * `let square_c3 = |x: u32| -> u32 { x*x };`(Kai17, p141)
   * `println!("square of 4 = {}", square_c3(4));`
   * The closure print_add() has one argument and returns a 32 bit integer(Bal17, p94).
-    * The closure print_add() knows the value of x and all other variables that are available in its surrounding scope; it closes them in.
     * A closure with no arguments has the empty parameter list ||.
   * There is also a special kind of closure, called a moving closure, indicated by the move keyword(Bal17, p94).
     * A normal closure only takes a reference to the variables it encloses, but a moving closure takes ownership of all the enclosing variables.
     * It is self-contained and has its own stack-frame.
+    * Moving closures are mostly used when your program works with different concurrent threads(Bal17,p95).
 * consuming adaptors - Methods that call next are called consuming adaptors, because calling them uses up the iterator[Methods that Consume the Iterator](https://doc.rust-lang.org/book/ch13-02-iterators.html#methods-that-consume-the-iterator).
+  * `collect()`(Bal17,p97)
+  * `find()`(Bal17,p97)
+  * For the rest see the docs of module std::iter
+* Dynamic dispatch - see dispatch, Dynamic.
 * ECS - Entity Component System. managing game data
   * Entity can be anything: an adventurer, an orc, or a pair of shoes.
     * The game map is usually not an entity, but rather a resource entity’s reference to travel(Wol21,p103)
@@ -55,6 +70,15 @@ existing variable, unless that variable is mutable.
     * Components don’t have logic associated with them(Wol21,p104).
   * Systems query the entities and components and provide one element of game-play/world simulation.(Wol21,p104)
 * dereferencing - see 'Lending' later in the topic(Arb18,p49).
+* dispatch, dynamic - (also called runtime polymorphism), using so called trait objects(Bal17,p123).
+  * e.g. `fn logd(figure: &Figure) {` (where 'Figure' is a trait)(Bal17,p123).
+  * used when the precise type on which a function is called can only be known at runtime(Bal17,p124).
+  * See also: [Static and dynamic dispatch](https://doc.rust-lang.org/1.0.0-beta/book/static-and-dynamic-dispatch.html)
+* dispatch, static - at compile time it is resolved which of hte polymorphic instances of a function is called(Bal17,p123)
+  * e.g. if 'sqroot()' is defined to handle both f32 and f64 as parms
+    * rust creates two different executable sqroot functions.
+    * at compile time it is resolved which function gets called, based on the parm type of the call(Bal17,p123).
+  * With static dispatch, there is a compiled version for each specific type for which the function is called. These calls can be inlined, which guarantees the best performance. On the other hand the binary code size is increased(Bal17,p124).
 * generic function - (Seems like templating)
   * `fn second<T>(pair: Pair<T>) { pair.second; }`
   * Note the type <T> right after the function name second; this is how generic functions are declared(Bal17, p100).
@@ -62,6 +86,12 @@ existing variable, unless that variable is mutable.
   * e.g. `fn again<F: Fn(i32) -> i32>(f: F , s: i32) -> i32 { f(f(s)) }`
     * [Trait std::ops::Fn](https://doc.rust-lang.org/std/ops/trait.Fn.html)
     * [Higher-Rank Trait Bounds (HRTBs)](https://doc.rust-lang.org/nomicon/hrtb.html)
+* Generic structs/functions - seems like templates(Bal17,p99)
+  * `fn second<T>(pair: Pair<T>) {`
+    * 'second<T>' Define the generic function (where 'T' is the generic type)
+    * 'Pair' is a struct previously defined as generic.
+* Heap - a program can request memory space on its heap, which is a much bigger piece of memory than the stack(Bal17,p133).
+  * Dynamically sized-types, like strings or vectors(Bal17,p133).
 * Iterators - An iterator is an object that returns the items of a collection in sequence, from the first to the last(Bal17, p95).
 * iterator adaptors - allow you to change iterators into different kinds of iterators[Methods that Produce Other Iterators](https://doc.rust-lang.org/book/ch13-02-iterators.html#methods-that-produce-other-iterators).
 * Method - a function in an 'impl struct' that has &self as firt parameter(Bal17, p118)
@@ -70,27 +100,37 @@ existing variable, unless that variable is mutable.
   * Options have two possible values:
     * Some(x) - in a match you can now operate on 'x'(Wol21,p33).
     * None -
+* Ownership - Every resource is given a name when we make a binding to it with let; in Rust speak we say that the resource gets an owner(Bal17,p147).
 * Reference - you can reference/borrow data as read or as write. See the 'Borrow' section later in this topic.
 * Result type - Results are Rust’s standard method for handling errors. Results are an enumeration(Wol21,p51).
   * The only requirement to use ? is that your function must return a Result type(Wol21,p51).
+* Stack - When a program starts up, by default a 2 Mb chunk of memory called the stack is granted to it. The program will use its stack to store all its local variables and function parameters(Bal17,p133).
+  * hen our program calls a function, a new stack frame is allocated to it(Bal17,p133).
+  * When possible, stack allocation is preferred in Rust over heap allocation, because accessing the stack is a lot more efficient(Bal17,p133).
+* Static dispatch - see dispatch, static.
 * striding - transforming a map location (x,y) into a vector indices(Wol21,p81)
 * Traits - are a way to define shared functionality for objects.
   * Traits are similar to interfaces found in other languages, which you use to define a contract(Wol21,p49).
+  * A trait mostly contains a description of methods, that is, their type declarations or signatures, but no real implementation(Bal17,p117)
+  * You define the functions that all structs, with this trait, has to implement.
+    * I guess it is like virtual functions in C++?
+  * So there is no code body between {} after the function signature(Bal17,p117)
   * [Rust traits](https://doc.rust-lang.org/book/ch10-02-traits.html)
 
 ### Quick commands
 
 * Create a new project: `cargo new MY_PROJECT`
 * compile and run an application: `cargo run`
+  * `cargo run -- --help` use '--' to provide cli parms to app that you cargo run(Kol19,p64)
 
-### Cargo
+## Cargo
 
 * cargo tree - list depencies tree [deps tree doc](https://doc.rust-lang.org/cargo/commands/cargo-tree.html)
 * When you’re compiling in release mode with the --release flag, Rust does not include checks for integer overflow that cause panics. Instead, if overflow occurs, Rust performs two’s complement wrapping[Integer Overflow](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow).
-* cargo-watch - subcommand on cargo. This will monitor the changes made to the files of your project and restart the other commands you have chosen(Fol19,p27).
+* cargo-watch - subcommand on cargo. This will monitor the changes made to the files of your project and restart the other commands you have chosen(Kol19,p27).
   * cargo install cargo-watch
   * cargo watch -x "run"
-    * You can add extra arguments to the run command between quotes or add extra arguments after the -- characters(Fol19,p28).
+    * You can add extra arguments to the run command between quotes or add extra arguments after the -- characters(Kol19,p28).
 
 ### Cargo files
 
@@ -121,6 +161,15 @@ TODO:
 https://github.com/cargo-generate/cargo-generate
 
 * cargo install cargo-generate
+
+### cargo operations
+
+#### Build single file
+
+See: [Build and run single-file programs](https://users.rust-lang.org/t/announcing-cargo-single-conveniently-build-and-run-single-file-programs-with-dependencies/45824)
+
+* cargo install cargo-single
+* cargo single run single_file.rs
 
 ## GMP - Good manufacturing process
 
@@ -160,17 +209,39 @@ contrary to C or Java. This should only be used for small helper functions neede
 
 * array -
   * fixed size
+  * All items must be of the same type(Bal17,p69).
   * [0; 1000] - create an array with 1000 elements, all set to 0.
+  * an unmutable array  is stored in one contiguous piece of memory in stack memory(Bal17,p69).
+  * Pointers to arrays use automatic dereferencing so that you do not need to use * explicitly(Bal17,p70).
+  * Iteration: `for element in my_array.iter()`(Bal17,p96).
+    * This is much more performant and safe than using an index, because now Rust doesn't need to do index-bounds checking, we're always certain to move within the memory of the array(Bal17,p96).
+    * or: `for element in &my_array`(Bal17,p96).
+* enum - 
+  * (Bal17,p79)
+  * enums are sometimes called union types or algebraic data types in other languages(Bal17,p80).
 * list - TODO
-* str - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
+* &str(String slice) - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
+  * Fixed size: view on string reference(&)(Bal17,p69)
+  * Module: std::str(Bal17,p69)
+  * You can use '+' on str(string slices)(Bal17,p67)
+  * When writing a function that takes a string as argument, always declare it as a string slice, The reason is that passing a string str1 as an argument allocates memory, and passing it as a slice does not allocate(Bal17,p68).
 * String - dynamic because they store a location, length, and capacity. You can append Strings and edit them(Wol21,p27).
+  * Mutable: heap memory allocation(Bal17,p69)
+  * Module: std::string(Bal17,p69)
+  * You can use '+' if you have a &str(string slices) as the second part(Bal17,p67)
 * list -
   * Rust ignores any trailing commas at the end of a list(Wol21,p32).
 * vector -
   * dynamic size
+  * is allocated on the heap(Bal17,p71)
+  * all elements must be of the same size(Bal17,p71)
   * vectors are indexed by a variable of type usize(Wol21,p82)
 * i32 - 32 bit signed integer
 * isize - integers that take up the same number of bits as a memory address on the target architecture;(Arb18,p31)
+* Option - 
+  * Actually an enum(Bal17,p80).
+* Result - 
+  * Actually an enum(Bal17,p80).
 * shadowing - Creating a new variable with the same name as an existing variable(Arb18,p31)
   * A shadowed variable still contains the value it did before, but cannot be accessed by name any more, because that name now belongs to a different variable. ???
 * str - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
@@ -180,9 +251,20 @@ contrary to C or Java. This should only be used for small helper functions neede
   * `a_tuple.1` is "wow"
   * `(5,)` a tuple container only a single value(Arb18,p25)
 * type inference - rust infers(guesses) what type the variable should be(Arb18,p32).
-
+* slices - (Bal17,p73)
+  * You can slice:
+    * Vectors
+    * Arrays
+    * Strings (&str)
+* Struct -
+  * Tupple structs(Bal17,p77).
+  * Named fields(Bal17,p78).
+  * By convention the name of a struct always starts with a capital letter and follows CamelCase(Bal17,p78).
+CamelCase.
 * Tuples - group multiple values, unlike stucts their fields aren't named(Wol21,p93).
   * let tuple = (a, b, c);
+  * `tupple.0` is a
+  * A function that needs to return some values of different types can collect them in a tuple and return that tuple(Bal17,p76)
 * u64 - 64 bit unsigned integer
 * usize - bit size is picked on what the CPU supports/prefers(Wol21,p79).
 
@@ -193,6 +275,7 @@ contrary to C or Java. This should only be used for small helper functions neede
   * [std::fmt](https://doc.rust-lang.org/std/fmt/)
 * convert from String to &str: `name.as_str()`
   * [Converting between &str and String](https://users.rust-lang.org/t/converting-between-str-and-string/53595)
+* Raw strings are prefixed with r or r#. They are printed out literally - new lines or escaped characters are not interpreted(Bal17,p68)
 
 ### Error handling
 
@@ -262,6 +345,17 @@ In Rust, even when a data value uses heap memory, it is represented on the stack
   * unless the data has the 'Copy' trait(Arb18,p46).
   * it seems like interger has the 'copy' trait by default.
 
+* Only the owner can change the object it points to(Bal17,p147)
+  * there can only be one owner at a time(Bal17,p147)
+    * because the owner is also responsible for freeing the object's resources(Bal17,p147).
+* When the owner's lifetime has passed, the compiler frees the memory automatically(Bal17,p147).
+* The owner can move the ownership of the object to another variable like this(Bal17,p148):
+  * `let kl2 = klaatu;`
+  * the ownership has moved from klaatu to kl2, but no data is actually copied(Bal17,p148).
+  * The original owner klaatu cannot be used anymore(Bal17,p148)
+* A borrow is a temporary reference, passing the address of the data structure through `&`. The borrowed reference can access the contents of the memory location, but does not own the value. The owner gives up full control over a borrowed value while it is being borrowed(Bal17,p149).
+* whenever an object goes out of scope and it doesn't have an owner anymore, its destructor is automatically called and the resources owned by it are freed(Bal17,p151).
+
 #### Lending
 
 (Arb18,p47)
@@ -283,8 +377,9 @@ In Rust, even when a data value uses heap memory, it is represented on the stack
 
 #### Lifetime
 
-* all lifetime names start with the ' symbol(Arb18,p51).
+* all lifetime names start with the ' symbol(Arb18,p51)(Bal17,p134).
 * When we write something such as 'static or 'a after an & symbol, we're telling Rust that the lifetime of that reference has a name, which it recognizes because all lifetime names start with the ' symbol(Arb18,p51).
+  * `'static` is special/reserved and meand the run time of the application(Bal17,p134)
 * If we say that a borrow's lifetime is named "`'a,`" then we can use that name elsewhere to describe the relationship of that lifetime with the lifetimes of other borrows(Arb18,p51).
 * The static lifetime is special, because it's used for data values that are always available, as long as the program is running(Arb18,p52)
 * It's most useful to give names to lifetimes when we're defining functions, because we don't know what data values are going to be filled in to the function's parameter variables(Arb18,p52).
@@ -295,6 +390,16 @@ In Rust, even when a data value uses heap memory, it is represented on the stack
   * When applied to the parameters, a lifetime name tells Rust that the named lifetime must be compatible with that parameter(Arb18,p53),
     * meaning that the named lifetime must be wholly contained within the actual lifetime of the parameter(Arb18,p53).
     * Then, when we use the same name for the return value's lifetime, we're telling Rust that the return value will only be guaranteed to be valid within the same limits—in this case, while both of the parameters are still valid(Arb18,p53).
+* The lifetime of a pointer must always be shorter or equal than that of the value which it points to, thus avoiding dangling (or null) references(Bal17,p135).
+
+```rust
+struct MagicNumbers<'a> {
+  magn1: &'a u32,
+  magn2: &'a u32
+}
+```
+
+This is to specify that both the struct and the fields have the same lifetime 'a(Bal17,p136).
 
 ```rust
 let main_4 = Point2D {x: 25.0, y: 25.0};
@@ -326,16 +431,26 @@ println!("The smaller x is {}", smaller);
   * `&self` - immutable borrow.
   * `&mut self` - mutable borrow.
 
-#### struct
+### struct
 
 * Struct names always use camel case()
 
 * [Understanding struct, impl, methods and self](https://blog.knoldus.com/working-with-rust-understanding-struct-impl-methods-and-self/)
-  * struct: A struct (also called structure), is a custom data type that lets you name and package multiple related values. It starts with the keyword “struct”.
+  * struct: A struct (also called structure), is a custom data type that lets you name and package multiple related values. It starts with the keyword 'struct'.
   * impl: An impl is an implementation block that has the keyword “impl”  followed by the same name as that of the struct. It is used to comprise methods, and functions. A struct is allowed to have multiple impl blocks.
-  * Methods: Methods are similar to functions, they’re declared with the “fn” keyword followed by their name, they can have parameters and a return value. However, methods are different from functions because they’re defined within the context of a struct and their first parameter is always “self”.
-  * Associated Functions: Functions inside an impl block that do not take “self” as a parameter are called associated functions because they’re associated with the struct. They’re still functions, not methods, because they don’t have an instance of the struct to work with. Associated functions are often used for constructors that will return a new instance of the struct.
-  * self: “self” keyword represents the instance of the struct, the method is being called on. “self” when used as the first method argument, is a shorthand for “self: Self”. There are also “&self”, which is equivalent to “self: &Self”, and “&mut self”, which is equivalent to “self: &mut Self”. Self in method arguments is syntactic sugar for the receiving type of the method (i.e. the type whose impl this method is in). This also allows for generic types without too much repetition.
+* Associated Functions: Associated with the struct(not the instance)
+  * Referred to by: `structName::associated_function()`(Bal17,p112).
+  * Functions inside an impl block that do not take “self” as a parameter are called associated functions because they’re associated with the struct.
+  * They’re still functions, not methods, because they don’t have an instance of the struct to work with.
+  * Associated functions are often used for constructors that will return a new instance of the struct.
+  * new - (not required to be called new, but by convention) used so values can be validated before setting them(Bal17,p110).
+    * e.g. `let mut berserk = Alien::new(150, 15);`
+    * It is a static function because we don't call it on an Alien struct instance(Bal17,p110).
+* Methods: called on the struct instance(Bal17,p112).
+  * Referred to by: `struct_instance.method_name()`
+  * The first parameter is always '&self'(bal117.p112).
+  * Methods are similar to functions, they’re declared with the “fn” keyword followed by their name, they can have parameters and a return value. However, methods are different from functions because they’re defined within the context of a struct and their first parameter is always “self”.
+* self: “self” keyword represents the instance of the struct, the method is being called on. “self” when used as the first method argument, is a shorthand for “self: Self”. There are also “&self”, which is equivalent to “self: &Self”, and “&mut self”, which is equivalent to “self: &mut Self”. Self in method arguments is syntactic sugar for the receiving type of the method (i.e. the type whose impl this method is in). This also allows for generic types without too much repetition.
 
 ```rust
 struct Visitor {
@@ -367,14 +482,20 @@ mandatory, you can call it anything your want(Bal17,)
 
 #### Trait
 
-* The compiler will enforce that any type that has the Summary trait will have the method summarize defined with this signature exactly.
-  * how is 'Summary' references? what is 'Summary' used for?
-* A trait can have multiple methods in its body: the method signatures are listed one per line and each line ends in a semicolon.
 * What is the trait used for?,  couldn't i simply achieve the same result simply by defining a summarize() function for each struct, or does the compiler prevent that???
+* analogous to an interface or superclass in other languages(Bal17,p117).
+* A trait can have multiple methods in its body: the method signatures are listed one per line and each line ends in a semicolon.
+* A trait can provide default code for a method(Bal17,p118)
+  * The implementor type can choose to take this default code or override it with its own version(Bal17.p119).
+* Traits are not limited to structs, they can be implemented on any type(Bal17.p119).
+* A type can also implement many different traits(Bal17.p119).
 * One restriction to note is that we can implement a trait on a type only if at least one of the trait or the type is local to our crate.
   * For example[Implementing a Trait on a Type](https://doc.rust-lang.org/book/ch10-02-traits.html#implementing-a-trait-on-a-type),
     * we can implement standard library traits like Display on a custom type like Tweet as part of our aggregator crate functionality, because the type Tweet is local to our aggregator crate.
     * We can also implement Summary on Vec<T> in our aggregator crate, because the trait Summary is local to our aggregator crate.
+* Traits can also inherit from other traits, indicated with the ':' operator: `trait Trait1 : SuperTrait`(Bal17,p127)
+* The compiler will enforce that any type that has the Summary trait will have the method summarize defined with this signature exactly.
+  * how is 'Summary' references? what is 'Summary' used for?
 * users of the crate can call the trait methods on instances of NewsArticle and Tweet in the same way we call regular methods.
   * The only difference is that the user must bring the trait into scope as well as the types
   * `use aggregator::{Summary, Tweet};`
@@ -411,7 +532,43 @@ fn some_function<T, U>(t: &T, u: &U) -> i32
   * However, you can only use impl Trait if you’re returning a single type. For example, this code that returns either a NewsArticle or a Tweet with the return type specified as impl Summary.
     * Returning either a NewsArticle or a Tweet isn’t allowed due to restrictions around how the impl Trait syntax is implemented in the compiler.
 
-#### Iterators
+```rust
+trait Monster {
+  // (purely virtual)
+  fn attack(&self);
+  // (default behaviour.)
+  fn attacks_with_sound(&self) {
+    println!("The Monster attacks by making an awkward sound {}",
+    self.noise());
+  }
+}
+
+#[derive(Debug)]
+struct Alien { health: u32, damage: u32 }
+
+impl Monster for Alien {
+  fn attack(&self) {
+    println!("I attack! Your health lowers with {} damage points.",
+      self.damage);
+  }
+}
+```
+
+Source: (Bal17,p118)
+
+#### Using traits in generic types
+
+```rust
+fn sqroot<T: num::traits::Float>(r: T) -> Result<T, String> {...}
+```
+
+* The `<T: num::traits::Float>`
+  * This is called putting a 'trait constraint' or a 'trait bound' on the type T(Bal17,121).
+  * We assert that type T implements the trait num::traits::Float, and it ensures that the function can use all methods of the specified trait.
+
+Another way to do that: `fn sqroot<T>(r: T) -> Result<T, String> where T: Float { ... }` (Bal17,122).
+
+### Iterators
 
 * [Iterator provided by the std lib](https://doc.rust-lang.org/core/iter/trait.Iterator.html)
 * [Returning Rust Iterators](https://depth-first.com/articles/2020/06/22/returning-rust-iterators/)
@@ -439,6 +596,7 @@ fn some_function<T, U>(t: &T, u: &U) -> i32
 * .into_iter() - provide owned values.
 * .iter_mut() - provides mutable references.
 * consuming adaptors - Methods that call next are called consuming adaptors, because calling them uses up the iterator.
+* The function collect() loops through the entire iterator, collecting all of the elements into a container(Bakl17,p97)
 
 ```rust
 let aliens = ["Cherfer", "Fynock", "Shirack", "Zuxu"];
@@ -539,9 +697,8 @@ match number {
         1 => println!("One!"),
         // Match several values
         2 | 3 | 5 | 7 | 11 => println!("This is a prime"),
-        // TODO ^ Try adding 13 to the list of prime values
         // Match an inclusive range
-        13..=19 => println!("A teen"),
+        13...=19 => println!("A teen"),
         // Handle the rest of cases
         _ => println!("Ain't special"),
         // TODO ^ Try commenting out this catch-all arm
@@ -739,6 +896,9 @@ match known_visitor {
 * [Unit testing](https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html)
 
 * `cargo test` - to run unit tests.
+  * The command cargo test runs tests in parallel whenever possible(Bal17,p60).
+  * `cargo test - - - -test-threads=1` - execute all tests in a single thread(Bal17,p60).
+* `cargo test it_works` - run the given test(Bal17,p60)
 
 ## Installing rust
 
@@ -769,6 +929,10 @@ match known_visitor {
   * Clippy will complain if you type return when you don’t need it.
 * let - TODO
   * Rust allows us to use multiple let statements to create new variables with the same names as old variables, but we can't just assign a new value to an existing variable, unless that variable is mutable(Arb18.p30).
+* unwrap() - seems to be a chain of `ok().expect()`(Bal17,p83)
+  * This unwraps a value Result, yielding the content of a value Ok (or of a value Some in the case of a value Option), but panics if the value is an Err (or a None for Option), with a panic message provided by the Err's value(Bal17,p83).
+* `..` - exclusive range, used in `for in`(Bal17,p86)
+* `...` - inclusive range, used in `match`(Bal17,p86)
 
 ```rust
 fn again<F: Fn(i32) -> i32>(f: F , s: i32) -> i32 {
@@ -783,6 +947,73 @@ It seems:
 * `F` is the var for the type(macro)
 * `Fn` is that code for 'fn' aka function, or is the 'F' of the 'Fn' related to the `Fn`?
 * What does the `< >` mean? what are they called?
+
+* Ending an expression with a semicolon like a + b; suppresses this behaviour, thus throwing away the return value and making it an expression statement returning the unit value `()`(Bal17,p40).
+* Primitive values as numbers (like 32 in the figure), characters, or true or false values are stored on the stack, but the value of more complex objects that could grow in size are stored in heap memory. Heap values are referenced by a variable on the stack, which contains the memory address of the object on the heap(Bal17,p4x).
+* A function that never returns is called a diverging function and it has return type !(Bal17,p53).
+
+* You can have a function as a parameter of another function. (Aka Higher order functions)
+  * `fn again<F: Fn(i32) -> i32>(f: F , s: i32) -> i32 { f(f(s)) }`(Bal17,p93)
+    * `F` is a type (defined as 'Fn(i32)')
+    * `Fn` 
+    * The expression between < > (angle brackets) tells us that F is of type function Fn that takes an i32 as parameter and returns an i32 value(Bal17,p93).
+
+### Subjects to investigate
+
+* `#[derive(Debug)]` and set the `#![deny(missing_debug_implementations)]` attribute for the whole crate(Fol18,p54).
+  * Find out how to use the `#[derive(Debug)]`
+
+* XXX TODO Make a list of a2 = mut a1 etc for each compbination and list who can acces what and how
+  * and also call to functions (Bal17,p156)
+  * See also 'Overview of pointers'(Bal17,p159)
+
+#### Pointers/references ????
+
+* De-reference - `*`
+* Pointers - A pointer is a variable that contains the memory address of some value(Bal17,p141).
+  * To access the value it points to, dereference the pointer with `*`(Bal17,p141).
+    * This happens automatically in simple cases like in println! macro or when a pointer is given as a parameter to a method(Bal17,p141).
+  * The compiler automatically takes care of the memory allocation of pointers, and the freeing up of memory when their lifetime ends(Bal17,p142).
+  * When passing a pointer value to a function, it is always better to use the reference-dereference &* mechanism(Bal17,p142).
+* Reference - `&` or borrowed pointer(Bal17,p143).
+
+* in order to change a value through a reference, both the variable and its reference have to be mutable, like in the following code snippet(Bal17,p144):
+  * But note that we now cannot change (or even print) that value anymore by using the variable u(Bal17,p144)
+  * We say that borrowing a variable (by taking a reference to it, here v) freezes that variable(Bal17,p144)
+  * the original variable u is frozen (no longer usable), until the v reference goes out of scope(Bal17,p144).
+  * we can only have one mutable reference(Bal17,p145).
+  * This is logical--the compiler is concerned that a change to the value of u through one reference might change its memory location(Bal17,p145).
+    * because the variable u might change in size (in case of a more complex variable than an integer) and so not fit anymore in its previous location, and would have to be relocated to another address(Bal17,p145).
+    * This would render all other references to u invalid, and even dangerous, because through them we might inadvertently change another variable that has taken up the u variable's previous location!(Bal17,p145)
+
+```rust
+let mut u = 3.14f64;
+let v = &mut u;
+*v = 3.15;
+```
+
+* References are frequently used as function parameters: they avoid moving (which means in most cases copying) the value to the function, which could decrease performance when the value is large. Instead passing a reference only copies the address of the value to the function, not the value, thereby saving unnecessary memory usage(Bal17,p145).
+
+```rust
+let mag = Magician { name: "Gandalf", power: 4625};
+let name = {
+  let Magician { name: ref ref_to_name, power: _ } = mag;
+  *ref_to_name
+};
+println!("The magician's name is {}", name);
+```
+
+### Closure
+
+* After the moving closure is defined, the variable(s) reference in the closure can no longer be accessed(Bal17,152).
+
+### Boxes
+
+* a pointer type `Box<T>, A box is a non-copyable value. This pointer type is used to allocate objects on the heap(Bal17,p153).
+
+### Reference counting Rc<T>
+
+(Bal17,p157)
 
 ## Best practices
 
@@ -849,11 +1080,60 @@ fn main() {
 }
 ```
 
+### Environment variables
+
+* env::vars() (Bal17,p90)
+### Configuration
+
+* dotenv crate(Kol19,p59)
+
+### Command line parameters
+
+* clap crate(Kol19,p61)
+* std::env::args() (Bal17,p89).
+
+#### Combining all sources
+
+(Kol19,p68)
+
+```rust
+let addr = matches.value_of("address")
+.map(|s| s.to_owned())
+.or(env::var("ADDRESS").ok())
+.and_then(|addr| addr.parse().ok())
+.or(config.map(|config| config.address))
+.or_else(|| Some(([127, 0, 0, 1], 8080).into()))
+.unwrap();
+```
+
 ## Math
 
 ### Trigonomertry
 
 #### sqrt of a**2 + b**2
+
+## Logging
+
+source: (Kol19,p54)
+```rust
+if log_enabled!(Debug) {
+  let data = get_data_which_requires_resources();
+  debug!("expensive data: {}", data);
+}
+```
+
+* RUST_LOG=trace cargo run
+  * (Kol19,p56)
+* RUST_LOG=random_service=trace,warn cargo run
+  * This value of the RUST_LOG variable filters all records by the warn level and uses the trace level for targets starting with the random_service prefix(Kol19,p56).
+* RUST_LOG_STYLE=auto cargo run
+  * (Kol19,p57)
+
+## Networking
+
+### Network serialsation
+
+* serde crate(Kol19,p72)
 
 ## Rust WebAssembly
 
@@ -863,7 +1143,6 @@ fn main() {
 ### Rust WebAssembly tutorial
 
 * [Tutorial: Conway's Game of Life](https://rustwasm.github.io/docs/book/game-of-life/introduction.html)
-
 
 ## Troubleshooting
 
