@@ -23,6 +23,8 @@ existing variable, unless that variable is mutable.
 
 ### References
 
+#### Books
+
 * Arb18: Rust quick start guide
 * Bal17: Rust Essentials {Ivo Balbaert}
 * Hof19: Programming WebAssembly with Rust; Kevin Hoffman
@@ -30,7 +32,21 @@ existing variable, unless that variable is mutable.
 * Kai17: Mastering Rust {Vesa Kaihlavirta}
 * Wol21: Wolverson Hands-on Rust
 
+#### Websites
+
+* [Rust code formatting RFCs](https://github.com/rust-lang-nursery/fmt-rfcs)
+* [The rust programming language](https://doc.rust-lang.org/stable/book/index.html)
+* [The Rust reference](https://doc.rust-lang.org/stable/reference/introduction.html)
+* [Rust Cookbook](https://rust-lang-nursery.github.io/rust-cookbook/)
+* [Documentation of crates](http://docs.rs)
+* [24 Days of rust](http://zsiciarz.github.io/24daysofrust/book/vol1/day1.html)
+  * There is night mode under the 'A' at the top line.
 * [Trigonometry](https://rust-lang-nursery.github.io/rust-cookbook/science/mathematics/trigonometry.html)
+* [Crate list](https://crates.io/)
+* [Game dev resources](http://arewegameyet.com)
+* [Rust OS comparison](https://github.com/flosse/rust-os-comparison)
+* [A curated list of Rust code and resources](https://github.com/rust-unofficial/awesome-rust)
+* [A bunch of links to blog posts, articles, videos, etc for learning Rust.](https://github.com/ctjhoa/rust-learning)
 
 ### Vocabulary
 
@@ -145,6 +161,24 @@ bracket-lib = "~0.8.1"
 * it seems that it will update last number mentioned in the version number
   * [Specefying deps](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)
 
+```text
+[dependencies.gtk]
+git = "https://github.com/rust-gnome/gtk"(Bal17,p173)
+```
+
+* 1.* means all versions >= 1.0.0 but < 2.0.0
+* 1.2.* means all versions >= 1.2.0 but < 1.3.0
+* = 1.2.3 means exactly that version
+* >= 1.2.3 means bigger than or equal to that version
+* >1.2.3 means bigger than that version
+* ^1.2.3 means all versions starting from 1.2.3 but < 2.0.0
+* ^0 means all versions starting from 0.0.0 but < 1.0.0
+* ~1.2.3 means all versions starting from 1.2.3 but < 1.3.0
+
+See: [SW Versioning](https://en.wikipedia.org/wiki/Software_versioning)(Bal17p173)
+
+* Get the 'gtk' crate from github
+
 #### .cargo/config.toml
 
 See:
@@ -175,6 +209,10 @@ See: [Build and run single-file programs](https://users.rust-lang.org/t/announci
 
 * it is nice to put the function main() at the start of the code to get a better overview.(Bal17,p51)
 * Struct names always use camel case()
+* Avoid 'use game1::*;'(Bal17,p168)
+  * makes it harder to see where names are bound(Bal17,p168)
+  * forward-incompatible, since new upstream exports can clash with
+existing names.(Bal17,p168)
 
 ## Documentation
 
@@ -748,6 +786,17 @@ for num in 3..7 {
 * A module without a body is loaded from an external file.
   * `mod something;`
 
+* `self::` a function in the current module itself(Bal17,p168)
+* `super::` a function in the parent scope outside of the module(Bal17,p168)
+* The `use` statements are preferably written at the top of the code file, so that they work for the whole of the code(Bal17,p168).
+* `pub use game1::{func2, func3};` export these definitions (in other words, you make them visible) to the super level(Bal17,p168).
+* `mod modul1;` - In Rust, we can insert the entire contents of a module source file into the current file by declaring the module at the top of the code (but after any use statements)(Bal17,p168).
+  * This statement will look for a file, modul1.rs, in the same folder as the current source file, and import its code in the current code inside a module, `modul1`(Bal17,p168).
+  * If a modul1.rs file is not found, it will look for a mod.rs file in a subfolder modul1, and insert its code(Bal17,p168).
+* `extern crate` (Bal17,p172)
+  * Think of extern crate as a declaration inside your code that tells the compiler you want to link to another crate so you can use its functionality, kinda like the -l argument for clang or gcc. Whereas the [dependencies] section in Cargo.toml will orchestrate the downloading and building of your dep...[Usage of `extern crate`?](https://users.rust-lang.org/t/usage-of-extern-crate/73619)
+    * XXX Is this for internal crates? (created with this source code?)
+
 #### Creating modules
 
 * A module as a section of a file(Arb18,p19)
@@ -891,6 +940,54 @@ match known_visitor {
 }
 ```
 
+### Macros
+
+* the macro expands the original code into new code(Bal17,p177).
+  * This expansion happens early in compilation, before any static checking is done, so the resulting code is compiled together with the original code(Bal17,p177).
+* So, as a Rust developer, you can also write your own macros, replacing repetitive code with much simpler code and thereby automating tasks(Bal17,p177).
+* Macro code itself is harder to understand than normal Rust code, so it is not that easy to make(Bal17,p177).
+
+```rust
+macro_rules! mac1 {
+  (pattern) => (expansion);
+  (pattern) => (expansion);
+  ...
+}
+```
+
+* the definition of a macro is also done through a macro; `macro macro_rules!`(Bal17,p177)
+  * a macro is similar to a match block, defining one or more rules for pattern matching, each rule ending on a semicolon(Bal17,p177).
+* The macro can be called as either:
+  * `mac1!()`
+  * `mac1![]`
+  * the braces contain the arguments(Bal17,p177).
+
+```rust
+macro_rules! welcome {
+  () => (
+    println!("Welcome to the Game!");
+  )
+}
+```
+
+* Parameters - see (Bal17,p179)
+
+* Debugging macros(Bal17,p182)
+
+```rust
+#![feature(trace_macros)]
+#![feature(log_syntax)]
+```
+
+* Using macros from a crate(Bal17,p182)
+
+```rust
+#[macro_use(mac1, mac2)]
+extern crate abc;
+```
+
+* only macros defined with the `#[macro_export]` attribute can be loaded in another module(Bal17,p182).
+
 ## Unit tests
 
 * [Unit testing](https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html)
@@ -915,6 +1012,7 @@ match known_visitor {
 
 * rustup toolchain list
 * rustup target list
+* `rustc main.rs --pretty=expanded` - show expanded macros
 
 ### Update rust
 
@@ -933,6 +1031,7 @@ match known_visitor {
   * This unwraps a value Result, yielding the content of a value Ok (or of a value Some in the case of a value Option), but panics if the value is an Err (or a None for Option), with a panic message provided by the Err's value(Bal17,p83).
 * `..` - exclusive range, used in `for in`(Bal17,p86)
 * `...` - inclusive range, used in `match`(Bal17,p86)
+* `unimplemented!();` - use as a placeholde in code; the code compiles but panics at run-time(Bal17,p183).
 
 ```rust
 fn again<F: Fn(i32) -> i32>(f: F , s: i32) -> i32 {
@@ -957,6 +1056,7 @@ It seems:
     * `F` is a type (defined as 'Fn(i32)')
     * `Fn` 
     * The expression between < > (angle brackets) tells us that F is of type function Fn that takes an i32 as parameter and returns an i32 value(Bal17,p93).
+* Compared to other languages, you will see that there is a tendency in Rust to move functionalities out of the core language into their own crates. It serves to keep the standard library small, thereby reducing the size of compiled apps(Bal17,p227).
 
 ### Subjects to investigate
 
@@ -966,6 +1066,11 @@ It seems:
 * XXX TODO Make a list of a2 = mut a1 etc for each compbination and list who can acces what and how
   * and also call to functions (Bal17,p156)
   * See also 'Overview of pointers'(Bal17,p159)
+* `try!` (Bal17.p219)
+* `#![no_std]` - Using Rust without the Standard Library(Bal17,p225)
+  * [Executable without stdlib](https://doc.rust-lang.org/unstable-book/language-features/lang-items.html)
+* Hasmap - (bal17,p214)
+
 
 #### Pointers/references ????
 
@@ -1015,6 +1120,23 @@ println!("The magician's name is {}", name);
 
 (Bal17,p157)
 
+### Interfacing with C
+
+* use the cargo 'libc'(Bal17,p207)
+  * Though it might be enough with `#![feature(libc)]` now(Bal17,p208)
+* you will have to use the Foreign Function Interface (FFI); its utilities are in the std::ffi module(Bal17,p208).
+* The signatures of the C functions we want to use must be listed in an extern{} block(Bal17,p210).
+  * The compiler cannot check these signatures, so it is important to specify them accurately to make the correct bindings at runtime(Bal17,p210).
+  * This block can also declare global variables exported by C to be used in Rust(Bal17,p210).
+  * These must be marked with static or static mut, for example, static mut version: libc::c_int(Bal17,p210)
+* The extern block must be preceded by a #[link(name = "m")] attribute to link in the libm library(Bal17,p210).
+* This instructs rustc to link to that native library so that symbols from that
+library are resolved(Bal17,p210).
+
+### Calling rust from other languages
+
+* Rust code can be called from any language that can call C. The Rust library should have the crate-type value "dylib"(Bal17,p211)
+
 ## Best practices
 
 ### Borrow
@@ -1028,6 +1150,9 @@ Keeping your borrows as short as they can be prevents this frustration, and also
 
 * [reading a file](https://doc.rust-lang.org/book/ch12-02-reading-a-file.html)
 * [three ways to read text files](https://linuxhint.com/read-a-file-in-rust/)
+
+* Working with files(Bal17,p216)
+  * Path(Bal17,p216)
 
 ### text files
 
@@ -1083,6 +1208,7 @@ fn main() {
 ### Environment variables
 
 * env::vars() (Bal17,p90)
+
 ### Configuration
 
 * dotenv crate(Kol19,p59)
@@ -1115,6 +1241,7 @@ let addr = matches.value_of("address")
 ## Logging
 
 source: (Kol19,p54)
+
 ```rust
 if log_enabled!(Debug) {
   let data = get_data_which_requires_resources();
