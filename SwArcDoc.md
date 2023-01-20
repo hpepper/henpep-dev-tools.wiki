@@ -65,7 +65,7 @@ classDiagram
 stateDiagram-v2
     [*] --> Still
     Still --> [*]
-    Moving : Move text\nnewline
+    Moving : Move text\n+ On entry/entry code()
     Still --> Moving : Trigger[Guard]/Effect
     Moving --> Still
     Moving --> Crash
