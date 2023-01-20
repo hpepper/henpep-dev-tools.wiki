@@ -67,7 +67,7 @@ stateDiagram-v2
     Still --> [*]
 
     Still --> Moving
-    Moving {
+    class Moving {
      +onEntry
     }
     Moving --> Still
