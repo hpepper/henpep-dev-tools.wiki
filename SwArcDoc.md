@@ -66,10 +66,7 @@ stateDiagram-v2
     [*] --> Still
     Still --> [*]
 
-    Still --> Moving
-    class Moving {
-     +onEntry
-    }
+    Still --> Moving : Trigger[Guard]/Effect
     Moving --> Still
     Moving --> Crash
     Crash --> [*]
