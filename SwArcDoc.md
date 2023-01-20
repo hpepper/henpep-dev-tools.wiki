@@ -82,7 +82,7 @@ stateDiagram-v2
     ChooseTeam --> PlayGame : player ready[>=2 players]
     PlayGame --> PlayGame : tick
     PlayGame --> Exit : players done[no more]
-    PlayGame --> Exit : players done[want more]
+    PlayGame --> ChooseTeam : players done[want more]
     Exit --> [*]
 ```
 
