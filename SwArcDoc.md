@@ -63,10 +63,9 @@ classDiagram
 
 ```mermaid
 stateDiagram-v2
-    Moving : Move text
     [*] --> Still
     Still --> [*]
-
+    Moving : Move text
     Still --> Moving : Trigger[Guard]/Effect
     Moving --> Still
     Moving --> Crash
