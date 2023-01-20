@@ -63,6 +63,7 @@ classDiagram
 
 ```mermaid
 stateDiagram-v2
+    Moving : Move text
     [*] --> Still
     Still --> [*]
 
