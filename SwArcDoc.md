@@ -59,12 +59,15 @@ classDiagram
 
 ### State progress example
 
+[UML2 state diagram](https://sparxsystems.com/resources/tutorials/uml2/state-diagram.html)
+
 ```mermaid
 stateDiagram-v2
     [*] --> Still
     Still --> [*]
 
     Still --> Moving
+    Moving : +onEntry
     Moving --> Still
     Moving --> Crash
     Crash --> [*]
