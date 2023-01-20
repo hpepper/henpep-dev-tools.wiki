@@ -71,3 +71,17 @@ stateDiagram-v2
     Moving --> Crash
     Crash --> [*]
 ```
+
+```mermaid
+stateDiagram-v2
+    [*] --> setup : start_application
+    ChooseTeam : Choose team \n\n+ On Entry / team_choice_state_on_enter\n+ On Exit / team_choice_state_on_exit
+    setup --> ChooseTeam
+    ChooseTeam --> ChooseTeam : tick
+    PlayGame : Play game \n\n+ On Entry / gameplay_state_on_enter\n+ On Exit / gameplay_state_on_exit
+    ChooseTeam --> PlayGame : player ready[>=2 players]
+    ChooseTeam --> ChooseTeam : tick
+    ChooseTeam --> Exit : players done[no more]
+    ChooseTeam --> Exit : players done[want more]
+    Exit --> [*]
+```
