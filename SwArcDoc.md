@@ -67,7 +67,9 @@ stateDiagram-v2
     Still --> [*]
 
     Still --> Moving
-    Moving : +onEntry
+    Moving {
+     +onEntry
+    }
     Moving --> Still
     Moving --> Crash
     Crash --> [*]
