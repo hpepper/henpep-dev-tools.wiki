@@ -13,7 +13,6 @@ Design patterns good and bad:
   * religion
   * Dont let it impede your creativity
 
-
 The usefulness of patterns really comes to fruition when you combine them.
 
 * Strategy - Define a family of algorithms, encapsulate each one and make then interchangeable

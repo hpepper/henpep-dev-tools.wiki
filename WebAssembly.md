@@ -17,7 +17,7 @@
 
 ## WebAssembly tools
 
-* wasm-objdump - show information about a wasb file.
+* wasm-objdump - show information about a wasm file.
   * e.g. `wasm-objdump add.wasm  -x`
 * wasm2wat - convert wasm object file to wat text file
   * e.g. `wasm2wat add.wasm -o back_to_text_add.wat`
