@@ -32,3 +32,49 @@
 
 * [Introduction to Karnaugh Maps - Combinational Logic Circuits, Functions, & Truth Tables](https://www.youtube.com/watch?v=RO5alU6PpSU)
 * [Karnaugh map](https://en.wikipedia.org/wiki/Karnaugh_map)
+
+## Mathematics in games
+
+### Mechanic
+
+#### 2-D Rotational energy
+
+* [How to Calculate Torque](https://www.wikihow.com/Calculate-Torque)
+* [Torque wiki](https://en.wikipedia.org/wiki/Torque)
+* [PHYSICS OF BOUNCE](http://www.physics.usyd.edu.au/~cross/BOUNCE.htm)
+* [Rotational energy](http://labman.phys.utk.edu/phys135core/modules/m8/energy.html)
+* [finding angular velocity and regular velocity when bouncing off a surface with friction](https://physics.stackexchange.com/questions/11686/finding-angular-velocity-and-regular-velocity-when-bouncing-off-a-surface-with-f)
+
+* rotation speed -
+* torque - [Torque definition](https://en.wikipedia.org/wiki/Torque)
+* force - [Newton meter](https://en.wikipedia.org/wiki/Newton_(unit))
+* velocity - 
+
+* When the ball hits a surface I assume that the ball rotation will change the balls movement velocity.
+
+* F = M * A
+  * F - Force (N = 1 kg*m/s^2)
+  * M - Mass (g)
+  * A - Acceleration (m/s^2)
+* T = F * r
+  * T - Torque (N * m)
+  * F - Force
+  * r - radius
+* I = 1/2 * M * r^2
+  * I - Moment of inertia
+  * M - Mass
+  * r - radius
+* angular acceleration = 
+  * angular acceleration - radians/s^2
+* T = I * AngAcc
+  * T - Torgue (N * m)
+  * I - Moment of inertia (kg * m^2)
+  * AngAcc - rad/s^2
+* Rotational kinetic energy = 1/2 * I * w^2
+  * I - Moment of inertia
+  * w - angular speed
+
+* TODO make the ball bouncy?
+
+I'm guessing it will attemp equilibrium, so that the Ekin of the liniar movement and the rotational kinetic energy will be the same (hmm I guess if the two energies are oposed)
+ well if the rotation and the linear are the same then the energy is preserved???
