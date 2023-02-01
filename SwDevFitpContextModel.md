@@ -53,7 +53,7 @@ From the [SipocProcess] description/table
 ```mermaid
   graph TB;
       the_work((The Work))
-      entity_1 --text- the_work;
+      entity_1 --- the_work: text;
       entity_2 --- the_work;
       entity_3 --- the_work;
       entity_4 --- the_work;
