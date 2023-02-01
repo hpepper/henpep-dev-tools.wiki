@@ -59,6 +59,8 @@ From the [SipocProcess] description/table
       entity_4 --> the_work;
 ```
 
+(Test out the `graph TD;` maybe try TB or LR?)
+
 %X% TODO V What detail level is right?/Needed? It seems to be rather important since we base rough estimates on it.
 
 Create a table with a description of the Entities of the ContextDiagram
@@ -69,16 +71,14 @@ Create a table with a description of the Entities of the ContextDiagram
 |        |      |             |           |
 |        |      |             |           |
 
-* *Description:* Short description of the Entity.
-* *Entity:* Name of the entity.
-* *Reference:* Link to a more detailed description of the the Entity.
-* *Type:* Adjacent, Connector, TheWork.
+* Description: Short description of the Entity.
+* Entity: Name of the entity.
+* Reference: Link to a more detailed description of the the Entity.
+* Type: Adjacent, Connector, TheWork.
 
 %X% It seems like the Context model are based on building a Problem Domain Frame, See (Kov99,53)
 
 See also [ProblemDomain]
-
-
 
 ## Identifying the context model
 
