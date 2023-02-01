@@ -51,7 +51,7 @@ From the [SipocProcess] description/table
   * Represented as a circle.
 
 ```mermaid
-  graph TD;
+  graph TB;
       the_work((The Work))
       entity_1 --> the_work;
       entity_2 --> the_work;
