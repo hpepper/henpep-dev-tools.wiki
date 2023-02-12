@@ -1,10 +1,5 @@
 # Rust
 
-* [get started with rust](https://www.rust-lang.org/learn/get-started)
-* [Rust training](https://exercism.org/tracks/rust)
-* [Rust and WebAssembly](https://rustwasm.github.io/docs/book/)
-* [Edge - Rust and WebAssembly](https://rustwasm.github.io/book/)
-
 ## Things to learn about the language
 
 * How to do unit testsRust allows us to use multiple let statements to create new
@@ -34,6 +29,7 @@ existing variable, unless that variable is mutable.
 
 #### Websites
 
+* [get started with rust](https://www.rust-lang.org/learn/get-started)
 * [Rust code formatting RFCs](https://github.com/rust-lang-nursery/fmt-rfcs)
 * [The rust programming language](https://doc.rust-lang.org/stable/book/index.html)
 * [The Rust reference](https://doc.rust-lang.org/stable/reference/introduction.html)
@@ -41,12 +37,35 @@ existing variable, unless that variable is mutable.
 * [Documentation of crates](http://docs.rs)
 * [24 Days of rust](http://zsiciarz.github.io/24daysofrust/book/vol1/day1.html)
   * There is night mode under the 'A' at the top line.
+* [Rust training](https://exercism.org/tracks/rust)
+* [The Rust Performance Book](https://nnethercote.github.io/perf-book/benchmarking.html)
+* [Rust and WebAssembly](https://rustwasm.github.io/docs/book/)
+* [Edge - Rust and WebAssembly](https://rustwasm.github.io/book/)
 * [Trigonometry](https://rust-lang-nursery.github.io/rust-cookbook/science/mathematics/trigonometry.html)
 * [Crate list](https://crates.io/)
 * [Game dev resources](http://arewegameyet.com)
 * [Rust OS comparison](https://github.com/flosse/rust-os-comparison)
 * [A curated list of Rust code and resources](https://github.com/rust-unofficial/awesome-rust)
 * [A bunch of links to blog posts, articles, videos, etc for learning Rust.](https://github.com/ctjhoa/rust-learning)
+
+others:
+
+* https://nnethercote.github.io/perf-book/benchmarking.html
+* https://github.com/bheisler/criterion.rs
+* https://blog.rng0.io/how-to-do-code-coverage-in-rust
+* https://github.com/yewstack/yew/tree/master/examples
+* https://gafferongames.com/post/reading_and_writing_packets/
+* https://www.atariarchives.org/morebasicgames/
+* https://www.atariarchives.org/morebasicgames/showpage.php?page=21
+* https://www.atariarchives.org/basicgames/
+* https://en.wikipedia.org/wiki/BASIC_Computer_Games
+* https://rustwasm.github.io/docs/book/introduction.html
+* https://github.com/emilk/egui/blob/master/examples/custom_window_frame/Cargo.toml
+* https://doc.rust-lang.org/book/ch11-03-test-organization.html
+* https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html
+* https://docs.rs/opentelemetry-jaeger/latest/opentelemetry_jaeger/
+* https://docs.rs/tracing-jaeger/latest/tracing_jaeger/
+* https://www.reactivemanifesto.org/
 
 ### Vocabulary
 
@@ -110,10 +129,10 @@ surrounding scope; it closes them in(Bal17,p94).
   * Dynamically sized-types, like strings or vectors(Bal17,p133).
 * Iterators - An iterator is an object that returns the items of a collection in sequence, from the first to the last(Bal17, p95).
 * iterator adaptors - allow you to change iterators into different kinds of iterators[Methods that Produce Other Iterators](https://doc.rust-lang.org/book/ch13-02-iterators.html#methods-that-produce-other-iterators).
-* Method - a function in an 'impl struct' that has &self as firt parameter(Bal17, p118)
-* Option - Options either contain a value or they don’t(Wol21,p33).
-  * Rust options are an enumeration
-  * Options have two possible values:
+* Method - a function in an 'impl struct' that has &self as first parameter(Bal17, p118)
+* Option - Option either contain a value or they don’t(Wol21,p33).
+  * Rust option are an enumeration(Bal17,p80).
+  * Option have two possible values:
     * Some(x) - in a match you can now operate on 'x'(Wol21,p33).
     * None -
 * Ownership - Every resource is given a name when we make a binding to it with let; in Rust speak we say that the resource gets an owner(Bal17,p147).
@@ -143,14 +162,23 @@ surrounding scope; it closes them in(Bal17,p94).
 
 * cargo tree - list depencies tree [deps tree doc](https://doc.rust-lang.org/cargo/commands/cargo-tree.html)
 * When you’re compiling in release mode with the --release flag, Rust does not include checks for integer overflow that cause panics. Instead, if overflow occurs, Rust performs two’s complement wrapping[Integer Overflow](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow).
+* cargo-edit - add commands like `cargo add`
+  * cargo install cargo-edit
+  * e.g. `cargo add clap postgres`
+    * Adds the crate 'clap' and 'postgres'
+  * [cargo-edit source](https://github.com/killercup/cargo-edit)
+  * commands:
+    * add - add a crate to Cargo.toml
+    * rm - remove a crate
+    * update - update a crate
 * cargo-watch - subcommand on cargo. This will monitor the changes made to the files of your project and restart the other commands you have chosen(Kol19,p27).
   * cargo install cargo-watch
   * cargo watch -x "run"
     * You can add extra arguments to the run command between quotes or add extra arguments after the -- characters(Kol19,p28).
 
-### Cargo files
+### Cargo.toml
 
-#### Cargo.toml
+#### crate versions in Cargo.toml
 
 ```text
 [dependencies]
@@ -179,7 +207,18 @@ See: [SW Versioning](https://en.wikipedia.org/wiki/Software_versioning)(Bal17p17
 
 * Get the 'gtk' crate from github
 
-#### .cargo/config.toml
+#### C-style Dynamic libraries in Cargo.toml
+
+`cargo new --lib rustwasmhello` (Hof19,p48)
+
+```rust
+[lib]
+crate-type = ["cdylib"]
+```
+
+This is used when linking WebAssembly modules(Hof19,p48).
+
+### .cargo/config.toml
 
 See:
 
@@ -213,6 +252,7 @@ See: [Build and run single-file programs](https://users.rust-lang.org/t/announci
   * makes it harder to see where names are bound(Bal17,p168)
   * forward-incompatible, since new upstream exports can clash with
 existing names.(Bal17,p168)
+* `unwrap()` - In a production application and adhering to defensive coding practices, we would probably validate this instead of calling unwrap()(Hof19,p58).
 
 ## Documentation
 
@@ -229,6 +269,55 @@ existing names.(Bal17,p168)
 
 ## Unit testing
 
+* The compiler ignores the test functions totally unless it's told to build in test mode. This can be achieved cargo test (which builds and runs the tests)(Kai17,p45).
+
+```rust
+assert!(a==b);
+assert!(a==b, "{} was not equal to {}", a, b);
+```
+
+(Kai17,p48)
+
+* The test/directory contains all the integration tests. These are tests that combine the usage of several larger pieces of code together(Kai17,p49).
+  * These tests are compiled as if they were separate crates(Kai17,p49).
+* for an integration test, we need to specify all the crates we are using, even our program's own crate(Kai17,p49).
+* Testing documentation code(Kai17,p49).
+  * Documentation tests are included with your actual code, and come in two forms(Kai17,p50):
+    * Module-level at the start of the module, marked by //!
+    * Function-level before a function, marked by ///
+  * Documentation tests run along with all the other tests when you run a cargo test(Kai17,p51).
+
+### Unit tests
+
+* [Unit testing](https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html)
+
+* `cargo test` - to run unit tests.
+  * The command cargo test runs tests in parallel whenever possible(Bal17,p60).
+  * `cargo test - - - -test-threads=1` - execute all tests in a single thread(Bal17,p60).
+* `cargo test it_works` - run the given test(Bal17,p60)
+
+### Benchmarking
+
+See [The Rust Performance Book](https://nnethercote.github.io/perf-book/benchmarking.html)
+
+* The single most important Rust performance tip is simple but easy to overlook: make sure you are using a release build rather than a debug build when you want high performance(RustPerfBook).
+
+Link-time optimization (LTO) is a whole-program optimization technique that can improve runtime performance by 10-20% or more, at the cost of increased build times.
+
+```rust
+[profile.release]
+lto = true
+```
+
+### Code coverage
+
+[Code coverage in Rust](https://blog.rng0.io/how-to-do-code-coverage-in-rust)
+
+### Telemetry
+
+* Shk19: Mastering Distributed Tracing {Yuri Shkuro} 2019
+* [Open Telemetry](https://docs.rs/opentelemetry-jaeger/latest/opentelemetry_jaeger/)
+
 ## base info
 
 ### debug
@@ -240,11 +329,13 @@ existing names.(Bal17,p168)
 
 ### Functions
 
-In Rust, you can also write a function inside another function (called a nested function),
-contrary to C or Java. This should only be used for small helper functions needed locally(Bal17,p59).
+In Rust, you can also write a function inside another function (called a nested function), contrary to C or Java. This should only be used for small helper functions needed locally(Bal17,p59).
 
 ### Types
 
+* & - reference
+  * Any assignment that isn’t a reference is a move(Hof19,p54).
+  * Unless you explicitly treat something as a reference, ownership will be transferred during an assignment, meaning the value in the “old” variable will no longer be there (and you’ll get a compile error if you try to access it)(Hof19,p54).
 * array -
   * fixed size
   * All items must be of the same type(Bal17,p69).
@@ -274,10 +365,9 @@ contrary to C or Java. This should only be used for small helper functions neede
   * is allocated on the heap(Bal17,p71)
   * all elements must be of the same size(Bal17,p71)
   * vectors are indexed by a variable of type usize(Wol21,p82)
+  * All elements are the same type.
 * i32 - 32 bit signed integer
 * isize - integers that take up the same number of bits as a memory address on the target architecture;(Arb18,p31)
-* Option - 
-  * Actually an enum(Bal17,p80).
 * Result - 
   * Actually an enum(Bal17,p80).
 * shadowing - Creating a new variable with the same name as an existing variable(Arb18,p31)
@@ -315,32 +405,27 @@ CamelCase.
   * [Converting between &str and String](https://users.rust-lang.org/t/converting-between-str-and-string/53595)
 * Raw strings are prefixed with r or r#. They are printed out literally - new lines or escaped characters are not interpreted(Bal17,p68)
 
+```rust
+fn drop_doublequote(json_string: &str) -> String {
+    let mut chars = json_string.chars();
+    chars.next();
+    chars.next_back();
+    chars.as_str()
+}
+```
+
 ### Error handling
 
 A function that can fail will have a return type something like this:
-Result<i32, &'static str>. This looks kind of nuts at first glance, I admit. Let's break
-it down. The type starts off with Result followed by a <, then i32, then a ,, then
-&'static str, and finally a >. What that means is that the function will produce an i32 if
-it succeeds, and an &'static str if it fails. &'static str happens to be the type for a
-literal text expression, like oops, it broke, so what we're really saying here is that the
-function will return an integer or an error message(Arb18,p36).
+Result<i32, &'static str>. This looks kind of nuts at first glance, I admit. Let's break it down. The type starts off with Result followed by a <, then i32, then a ,, then &'static str, and finally a >. What that means is that the function will produce an i32 if it succeeds, and an &'static str if it fails. &'static str happens to be the type for a literal text expression, like oops, it broke, so what we're really saying here is that the function will return an integer or an error message(Arb18,p36).
 
-The simplest way to deal with a Result is to use the ? operator, which extracts the stored
-value from a successful Result, or returns a Result containing the error value if the
-Result it's looking at indicates an error. Because ? might return from the current function
-in the same way that a return statement would, ? can only be used in functions that
-themselves return Result and use the same data type to represent errors(Arb18,p37). Using ? looks
+The simplest way to deal with a Result is to use the ? operator, which extracts the stored value from a successful Result, or returns a Result containing the error value if the Result it's looking at indicates an error. Because ? might return from the current function in the same way that a return statement would, ? can only be used in functions that themselves return Result and use the same data type to represent errors(Arb18,p37). Using ? looks
 like this:
 let mut cons: Constrained = new_constrained(0, 10, 5)?;
 
-The next easiest way to deal with a returned Result is to use the expect function. This
-function does something similar to the ?, pulling out the success value if Result indicates
-success, but it handles failure differently. Instead of returning an error from the current
-function, expect terminates the whole program and prints out an error message(Arb18,p38).
+The next easiest way to deal with a returned Result is to use the expect function. This function does something similar to the ?, pulling out the success value if Result indicates success, but it handles failure differently. Instead of returning an error from the current function, expect terminates the whole program and prints out an error message(Arb18,p38).
 
-Finally, we can actually handle the errors ourselves, by checking whether the returned
-Result is an Ok or an Err. That is done by using the match or if let expressions, which
-we will learn about in Chapter 4, the Making Decisions by Pattern Matching(Arb18,p38).
+Finally, we can actually handle the errors ourselves, by checking whether the returned Result is an Ok or an Err. That is done by using the match or if let expressions, which we will learn about in Chapter 4, the Making Decisions by Pattern Matching(Arb18,p38).
 
 ### Scope / Ownership
 
@@ -475,7 +560,7 @@ println!("The smaller x is {}", smaller);
 
 * [Understanding struct, impl, methods and self](https://blog.knoldus.com/working-with-rust-understanding-struct-impl-methods-and-self/)
   * struct: A struct (also called structure), is a custom data type that lets you name and package multiple related values. It starts with the keyword 'struct'.
-  * impl: An impl is an implementation block that has the keyword “impl”  followed by the same name as that of the struct. It is used to comprise methods, and functions. A struct is allowed to have multiple impl blocks.
+  * impl: An impl is an implementation block that has the keyword "impl"  followed by the same name as that of the struct. It is used to comprise methods, and functions. A struct is allowed to have multiple impl blocks.
 * Associated Functions: Associated with the struct(not the instance)
   * Referred to by: `structName::associated_function()`(Bal17,p112).
   * Functions inside an impl block that do not take “self” as a parameter are called associated functions because they’re associated with the struct.
@@ -592,6 +677,8 @@ impl Monster for Alien {
 }
 ```
 
+TODO understand and describe the above code
+
 Source: (Bal17,p118)
 
 #### Using traits in generic types
@@ -631,10 +718,22 @@ Another way to do that: `fn sqroot<T>(r: T) -> Result<T, String> where T: Float 
     * the loop takes ownership of v1_iter and make it mutable behind the scenes.
 * 0..7 is an iterator.
 * .iter() - provides an ummutable reference
+  * e.g. let v1_iter = my_var.iter();
+  * the iter() method returns an iterator object of the collection.
 * .into_iter() - provide owned values.
 * .iter_mut() - provides mutable references.
 * consuming adaptors - Methods that call next are called consuming adaptors, because calling them uses up the iterator.
 * The function collect() loops through the entire iterator, collecting all of the elements into a container(Bakl17,p97)
+* iterator operations See: [Iterator trait](https://doc.rust-lang.org/std/iter/trait.Iterator.html)
+  * .sum()
+  * .filter()
+  * .find() - is short-circuiting; stop processing as soon as the closure returns true.
+  * .iter() - iterates over &T see [std::iter](https://doc.rust-lang.org/std/iter/index.html)
+  * iter_mut() - iterates over &mut T.
+  * into_iter() - iterates over T.
+  * .map()
+  * .next()
+  * .rev()
 
 ```rust
 let aliens = ["Cherfer", "Fynock", "Shirack", "Zuxu"];
@@ -652,6 +751,20 @@ Shorter method(Bal17, p96):
 for alien in &aliens {
   print!("{} / ", alien)
 }
+```
+
+```rust
+    loop {
+        match args_iterator.next() {
+            Some(parameter) => {
+                match parameter.as_str() {
+                    "--output-file" => println!("XXX"),
+                    _ => println!("EEE unknown option: '{}'", parameter)
+                }
+            },
+            None => { break }
+        }
+    }
 ```
 
 ```rust
@@ -790,7 +903,7 @@ for num in 3..7 {
 * `super::` a function in the parent scope outside of the module(Bal17,p168)
 * The `use` statements are preferably written at the top of the code file, so that they work for the whole of the code(Bal17,p168).
 * `pub use game1::{func2, func3};` export these definitions (in other words, you make them visible) to the super level(Bal17,p168).
-* `mod modul1;` - In Rust, we can insert the entire contents of a module source file into the current file by declaring the module at the top of the code (but after any use statements)(Bal17,p168).
+* `mod modul1;` - In Rust, we insert the entire contents of a module source file into the current file by declaring the module at the top of the code (but after any use statements)(Bal17,p168).
   * This statement will look for a file, modul1.rs, in the same folder as the current source file, and import its code in the current code inside a module, `modul1`(Bal17,p168).
   * If a modul1.rs file is not found, it will look for a mod.rs file in a subfolder modul1, and insert its code(Bal17,p168).
 * `extern crate` (Bal17,p172)
@@ -926,7 +1039,7 @@ repetitive boilerplate code(Wol21,p35).
 * #[system] -
   * Using systems automatically turns your game into a multi-threaded program(Wol21,p117).
 
-#### Options - Some(x)/None
+#### Option - Some(x)/None
 
 Source:
 
@@ -987,15 +1100,6 @@ extern crate abc;
 ```
 
 * only macros defined with the `#[macro_export]` attribute can be loaded in another module(Bal17,p182).
-
-## Unit tests
-
-* [Unit testing](https://doc.rust-lang.org/rust-by-example/testing/unit_testing.html)
-
-* `cargo test` - to run unit tests.
-  * The command cargo test runs tests in parallel whenever possible(Bal17,p60).
-  * `cargo test - - - -test-threads=1` - execute all tests in a single thread(Bal17,p60).
-* `cargo test it_works` - run the given test(Bal17,p60)
 
 ## Installing rust
 
@@ -1071,7 +1175,6 @@ It seems:
   * [Executable without stdlib](https://doc.rust-lang.org/unstable-book/language-features/lang-items.html)
 * Hasmap - (bal17,p214)
 
-
 #### Pointers/references ????
 
 * De-reference - `*`
@@ -1137,6 +1240,11 @@ library are resolved(Bal17,p210).
 
 * Rust code can be called from any language that can call C. The Rust library should have the crate-type value "dylib"(Bal17,p211)
 
+### Multithreading
+
+* stream - receiving data
+* sink - sending data
+
 ## Best practices
 
 ### Borrow
@@ -1198,7 +1306,7 @@ fn main() {
     let xml_root: Element = xml_string.parse().unwrap();
     let version = xml_root.attr("version").unwrap();
     println!("DDD XML structure version: {}", version);
-    let base_unit_svg = xml_root.get_child("BaseUnitInSvg", DEFAULT_NAME_SPACE).unwrap();
+    let base_unit_svg = xml_root.get_child("SingleElementName", DEFAULT_NAME_SPACE).unwrap();
     let baseunit_text = base_unit_svg.text();
     let base_unit_in_svg: usize = baseunit_text.parse().unwrap();
     println!("DDD SVG base unit: {}", base_unit_in_svg);
@@ -1262,14 +1370,132 @@ if log_enabled!(Debug) {
 
 * serde crate(Kol19,p72)
 
+## Application observation
+
+### Application observation through tracing
+
+* Kol19,p362
+  * rustracing
+  * rustracing_jaeger
+
+### Application observation through datapoints
+
+XXX
+
 ## Rust WebAssembly
 
 1. sudo apt install wabt
 2. rustup target add wasm32-unknown-unknown
+3. cargo install wasm-bindgen-cli
+4. sudo apt install npm
+
+See also:
+
+* [Tutorial: Conway's Game of Life](https://rustwasm.github.io/docs/book/game-of-life/introduction.html)
+* [wasm-pack documentation](https://rustwasm.github.io/docs/book/introduction.html)
+* [wasm-bindgen](https://rustwasm.github.io/wasm-bindgen/)
+
+### Start your own wasm-pack project
+
+1. cargo generate --git https://github.com/rustwasm/wasm-pack-template
+2. cd YOUR_PROJECT
+3. `wasm-pack build` build the rust code generates .js and .html files
+4. `npm init wasm-app www` see [An npm init template for kick starting a project that uses NPM packages containing Rust-generated WebAssembly and bundles them with Webpack.](https://github.com/rustwasm/create-wasm-app)
+5. pushd www
+6. `npm install` (install missing packages?)
+7. modify files (which files, then index file etc?)
+8. `npm run start` (This will automatically re-generate javascript web site(I think))
+9. `npm run build` (release build; to 'dist' dir)
+
+for npm run build see: [How to make the Rust Game of Life WebAssembly work as a static website?](https://stackoverflow.com/questions/63388440/how-to-make-the-rust-game-of-life-webassembly-work-as-a-static-website)
+
+#### wasm-pack testing
+
+* wasm-pack test --chrome --headless
+* wasm-pack test --node
+
+see: [Testing Conway's Game of Life](https://rustwasm.github.io/docs/book/game-of-life/testing.html)
+
+### WebAssembly Design concepts
+
+* Source: [Interfacing Rust and JavaScript](https://rustwasm.github.io/docs/book/game-of-life/implementing.html)
+
+* Minimizing copying into and out of the WebAssembly linear memory.
+  * Unnecessary copies impose unnecessary overhead.
+* Minimizing serializing and deserializing.
+  * Similar to copies, serializing and deserializing also imposes overhead, and often imposes copying as well.
+  * If we can pass opaque handles to a data structure, we can often reduce a lot of overhead.
+    * XXX what are 'opaque handles'
+    * instead of serializing it on one side, copying it into some known location in the WebAssembly linear memory, and deserializing on the other side.
+  * wasm_bindgen helps us define and work with opaque handles to JavaScript Objects or boxed Rust structures.
+* a good JavaScript-WebAssembly interface design is often one where large, long-lived data structures are implemented as Rust types that live in the WebAssembly linear memory, and are exposed to JavaScript as opaque handles.
+  * JavaScript calls exported WebAssembly functions that take these opaque handles,
+    * transform their data,
+    * perform heavy computations,
+    * query the data,
+    * and ultimately return a small, copy-able result.
+  * By only returning the small result of the computation, we avoid copying and/or serializing everything back and forth between the JavaScript garbage-collected heap and the WebAssembly linear memory.
+
+### WebAssembly debugging
+
+See:
+
+* [console.log](https://rustwasm.github.io/wasm-bindgen/examples/console-log.html)
+  * [The web-sys Crate](https://rustwasm.github.io/wasm-bindgen/web-sys/index.html)
+    * [console_log example](https://github.com/rustwasm/wasm-bindgen/tree/main/examples/console_log)
+      * [log_1 - String output](https://www.webassemblyman.com/rustwasm/web_sys_console_log1.html)
+      * [log2 - output a string with 1 substituion](https://www.webassemblyman.com/rustwasm/web_sys_console_log2.html)
+* [logging panics](https://rustwasm.github.io/docs/book/reference/debugging.html#logging-panics)
+* [All Web browsers' built-in developer tools include a profiler](https://rustwasm.github.io/docs/book/reference/time-profiling.html#developer-tools-profilers)
+
+Code:
+
+* Cargo.toml: `web-sys = { version = "0.3.60", features = ['console'] }` in '[dependencies]' section
+* .rs: `console::log_1(&"Hello using web-sys".into());`
+  * at the top: `use web_sys::console;`
+
+#### WebAssembly profiling
+
+[Time Profiling](https://rustwasm.github.io/docs/book/game-of-life/time-profiling.html)
 
 ### Rust WebAssembly tutorial
 
 * [Tutorial: Conway's Game of Life](https://rustwasm.github.io/docs/book/game-of-life/introduction.html)
+
+#### Prep your project for WebAssembly
+
+1. `cargo new --lib rustwasmhello` (Hof19,p48)
+2. Update Cargo.toml
+
+#### Cargo.toml for webassembly
+
+```rust
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+mut_static = "5.0.0"
+lazy_static = "1.0.2"
+```
+
+lazy static to create a globally available instance of the GameEngine struct. This instance will then be used by all of the functions you’re exporting out of the WebAssembly module(Hof19,p60).
+
+#### Test your web assembly
+
+* python3 -m http.server 8000 --bind 127.0.0.1
+* Open the browser to (http://127.0.0.1:8000/)
+* Right click on the page and select 'Inspect(Q)'
+* Click the 'Console' tab
+
+#### Using [wasm_bindgen]
+
+* Decorating Rust code with `#[wasm_bindgen]` triggers the invocation of a compile-time Rust macro(Hof19,p69).
+  * Each time the compiler encounters this macro, it generates some code on your behalf(Hof19,p69).
+  * Some of it will be code that winds up in your .wasm module, but some of it will be metadata used to help generate the corresponding JavaScript output produced by the wasm-bindgen command-line tool(Hof19,p70).
+
+### WebAssembly GUI - e-gui
+
+See: [egui: an easy-to-use GUI in pure Rust](https://github.com/emilk/egui)
 
 ## Troubleshooting
 
@@ -1318,3 +1544,23 @@ npm ERR!     /root/.npm/_logs/2022-11-18T08_30_45_545Z-debug-0.log
 sh: create-wasm-app: not found
 / # git
 ```
+
+## XXX TRAINING
+
+hashmaps
+  * https://stackoverflow.com/questions/73837235/add-or-increment-value-in-hashmap-in-rust
+
+## Microservices
+
+### Build rust code for containers
+
+See: [official rust docker image](https://hub.docker.com/_/rust)
+
+#### alpine build issue
+
+* cannot find crti.o
+  * RUN apk add --no-cache musl-dev
+
+
+### Rest service
+
