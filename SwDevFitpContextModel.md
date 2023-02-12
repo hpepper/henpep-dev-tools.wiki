@@ -44,7 +44,7 @@ From the [SipocProcess] description/table
   * If this is the top level Problem Frame/Context diagram, then each entity is probably a problem domain, in its own right.
   * Represented as a square.
 * Connector: According to Soren, in the [Hatley-Pirbha Structured  Analysis](http://en.wikipedia.org/wiki/Structured_analysis). All input/output must be shown on the top level(not necesarrily in detail)  no new I/O is allowed at lower levels.
-  * Represented as a line, without arrows(since this could indicate flow).
+  * Represented as a line, without arrows(since an arrow could indicate flow direction).
 * The Work:  Configure Machine _M_ to produce effects _R_ in domain _D_ (Kov99,25).
   * Do First-Cut Work Context(Rob06,c3,p11)
   * The work context includes anything that you are permitted to change, and anything that you need to understand to decide what can or should be changed(Rob06,ch04).
