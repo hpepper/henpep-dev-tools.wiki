@@ -13,6 +13,7 @@ existing variable, unless that variable is mutable.
 * WebSocket
 * GUI
 * Audio
+* Closure, and 'move'
 
 ## Introduction
 
@@ -26,6 +27,7 @@ existing variable, unless that variable is mutable.
 * Kol19: Hands-On Microservices with Rust; Denis Kolodin
 * Kai17: Mastering Rust {Vesa Kaihlavirta}
 * Wol21: Wolverson Hands-on Rust
+* Bos23: Rust atomics and locks {Mara Bos}
 
 #### Websites
 
@@ -50,22 +52,22 @@ existing variable, unless that variable is mutable.
 
 others:
 
-* https://nnethercote.github.io/perf-book/benchmarking.html
-* https://github.com/bheisler/criterion.rs
-* https://blog.rng0.io/how-to-do-code-coverage-in-rust
-* https://github.com/yewstack/yew/tree/master/examples
-* https://gafferongames.com/post/reading_and_writing_packets/
-* https://www.atariarchives.org/morebasicgames/
-* https://www.atariarchives.org/morebasicgames/showpage.php?page=21
-* https://www.atariarchives.org/basicgames/
-* https://en.wikipedia.org/wiki/BASIC_Computer_Games
-* https://rustwasm.github.io/docs/book/introduction.html
-* https://github.com/emilk/egui/blob/master/examples/custom_window_frame/Cargo.toml
-* https://doc.rust-lang.org/book/ch11-03-test-organization.html
-* https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html
-* https://docs.rs/opentelemetry-jaeger/latest/opentelemetry_jaeger/
-* https://docs.rs/tracing-jaeger/latest/tracing_jaeger/
-* https://www.reactivemanifesto.org/
+* [benchmarking](https://nnethercote.github.io/perf-book/benchmarking.html)
+* [criterion](https://github.com/bheisler/criterion.rs)
+* [how-to-do-code-coverage-in-rust](https://blog.rng0.io/how-to-do-code-coverage-in-rust)
+* [yewstack](https://github.com/yewstack/yew/tree/master/examples)
+* [reading_and_writing_packets](https://gafferongames.com/post/reading_and_writing_packets/)
+* [morebasicgames](https://www.atariarchives.org/morebasicgames/)
+* [morebasicgames 21](https://www.atariarchives.org/morebasicgames/showpage.php?page=21)
+* [basicgames](https://www.atariarchives.org/basicgames/)
+* [BASIC_Computer_Games](https://en.wikipedia.org/wiki/BASIC_Computer_Games)
+* [introduction](https://rustwasm.github.io/docs/book/introduction.html)
+* [custom_window_frame](https://github.com/emilk/egui/blob/master/examples/custom_window_frame/Cargo.toml)
+* [h11-03-test-organization](https://doc.rust-lang.org/book/ch11-03-test-organization.html)
+* [rust lang book](https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html)
+* [opentelemetry_jaeger](https://docs.rs/opentelemetry-jaeger/latest/opentelemetry_jaeger/)
+* [tracing_jaeger](https://docs.rs/tracing-jaeger/latest/tracing_jaeger/)
+* [reactivemanifesto](https://www.reactivemanifesto.org/)
 
 ### Vocabulary
 
@@ -116,14 +118,14 @@ surrounding scope; it closes them in(Bal17,p94).
   * With static dispatch, there is a compiled version for each specific type for which the function is called. These calls can be inlined, which guarantees the best performance. On the other hand the binary code size is increased(Bal17,p124).
 * generic function - (Seems like templating)
   * `fn second<T>(pair: Pair<T>) { pair.second; }`
-  * Note the type <T> right after the function name second; this is how generic functions are declared(Bal17, p100).
+  * Note the type `<T>` right after the function name second; this is how generic functions are declared(Bal17, p100).
 * higher order function - The function again is an example of a higher order function, which is a function that takes another function (or more than one) as parameter(Bal17, p93).
   * e.g. `fn again<F: Fn(i32) -> i32>(f: F , s: i32) -> i32 { f(f(s)) }`
     * [Trait std::ops::Fn](https://doc.rust-lang.org/std/ops/trait.Fn.html)
     * [Higher-Rank Trait Bounds (HRTBs)](https://doc.rust-lang.org/nomicon/hrtb.html)
 * Generic structs/functions - seems like templates(Bal17,p99)
   * `fn second<T>(pair: Pair<T>) {`
-    * 'second<T>' Define the generic function (where 'T' is the generic type)
+    * `second<T>` Define the generic function (where 'T' is the generic type)
     * 'Pair' is a struct previously defined as generic.
 * Heap - a program can request memory space on its heap, which is a much bigger piece of memory than the stack(Bal17,p133).
   * Dynamically sized-types, like strings or vectors(Bal17,p133).
@@ -157,6 +159,8 @@ surrounding scope; it closes them in(Bal17,p94).
 * Create a new project: `cargo new MY_PROJECT`
 * compile and run an application: `cargo run`
   * `cargo run -- --help` use '--' to provide cli parms to app that you cargo run(Kol19,p64)
+* rustup update - update rust
+* cargo update - update packages in the project.
 
 ## Cargo
 
@@ -218,6 +222,18 @@ crate-type = ["cdylib"]
 
 This is used when linking WebAssembly modules(Hof19,p48).
 
+#### Get metadata from the Cargo.toml into the source code
+
+```rust
+const VERSION: &str = env!("CARGO_PKG_VERSION");
+const APP_NAME: &str = env!("CARGO_PKG_NAME");
+
+fn main() {
+    println!("{APP_NAME} {VERSION}");
+    ...
+}
+```
+
 ### .cargo/config.toml
 
 See:
@@ -225,17 +241,25 @@ See:
 * [Cargo configuration](https://doc.rust-lang.org/cargo/reference/config.html)
 * [Environment variables Cargo reads](https://doc.rust-lang.org/cargo/reference/environment-variables.html)
 
+```ini
+# See: https://doc.rust-lang.org/cargo/reference/config.html
+[build]
+target-dir = "/tmp/rust_build/lunchplan"
+```
+
 TODO:
 
 * [cargo-new]
 
 ### cargo generate
 
-https://github.com/cargo-generate/cargo-generate
+<https://github.com/cargo-generate/cargo-generate>
 
 * cargo install cargo-generate
 
 ### cargo operations
+
+TODO
 
 #### Build single file
 
@@ -253,6 +277,14 @@ See: [Build and run single-file programs](https://users.rust-lang.org/t/announci
   * forward-incompatible, since new upstream exports can clash with
 existing names.(Bal17,p168)
 * `unwrap()` - In a production application and adhering to defensive coding practices, we would probably validate this instead of calling unwrap()(Hof19,p58).
+
+### Makefile with rust
+
+#### get the cargo target directory
+
+```shell
+TARGET_DIRECTORY := $(shell cargo metadata --format-version 1 | jq | grep target_directory | awk -F\" '{ print $$4 }')
+```
 
 ## Documentation
 
@@ -345,10 +377,11 @@ In Rust, you can also write a function inside another function (called a nested 
   * Iteration: `for element in my_array.iter()`(Bal17,p96).
     * This is much more performant and safe than using an index, because now Rust doesn't need to do index-bounds checking, we're always certain to move within the memory of the array(Bal17,p96).
     * or: `for element in &my_array`(Bal17,p96).
-* enum - 
+* enum -
   * (Bal17,p79)
   * enums are sometimes called union types or algebraic data types in other languages(Bal17,p80).
-* list - TODO
+* list -
+  * Rust ignores any trailing commas at the end of a list(Wol21,p32).
 * &str(String slice) - generally used as string literals, which are strings entered in the source code and generally unchanging(Wol21,p27)
   * Fixed size: view on string reference(&)(Bal17,p69)
   * Module: std::str(Bal17,p69)
@@ -358,8 +391,6 @@ In Rust, you can also write a function inside another function (called a nested 
   * Mutable: heap memory allocation(Bal17,p69)
   * Module: std::string(Bal17,p69)
   * You can use '+' if you have a &str(string slices) as the second part(Bal17,p67)
-* list -
-  * Rust ignores any trailing commas at the end of a list(Wol21,p32).
 * vector -
   * dynamic size
   * is allocated on the heap(Bal17,p71)
@@ -368,7 +399,7 @@ In Rust, you can also write a function inside another function (called a nested 
   * All elements are the same type.
 * i32 - 32 bit signed integer
 * isize - integers that take up the same number of bits as a memory address on the target architecture;(Arb18,p31)
-* Result - 
+* Result -
   * Actually an enum(Bal17,p80).
 * shadowing - Creating a new variable with the same name as an existing variable(Arb18,p31)
   * A shadowed variable still contains the value it did before, but cannot be accessed by name any more, because that name now belongs to a different variable. ???
@@ -424,6 +455,15 @@ like this:
 let mut cons: Constrained = new_constrained(0, 10, 5)?;
 
 The next easiest way to deal with a returned Result is to use the expect function. This function does something similar to the ?, pulling out the success value if Result indicates success, but it handles failure differently. Instead of returning an error from the current function, expect terminates the whole program and prints out an error message(Arb18,p38).
+
+```rust
+// Bal17, p103
+let input_num: Result<u32, _> = buf.trim().parse();
+let res = match input_num {
+  Ok(num) => num,
+  Err(_) => 0
+};
+```
 
 Finally, we can actually handle the errors ourselves, by checking whether the returned Result is an Ok or an Err. That is done by using the match or if let expressions, which we will learn about in Chapter 4, the Making Decisions by Pattern Matching(Arb18,p38).
 
@@ -594,7 +634,7 @@ impl Visitor {
 }
 ```
 
-* The `new` name is not a 
+* The `new` name is not a
 mandatory, you can call it anything your want(Bal17,)
 * Structures can also have associated functions and methods(wol21,p30).
 * Associated functions that operate on an instance of the struct are sometimes called methods.
@@ -615,7 +655,7 @@ mandatory, you can call it anything your want(Bal17,)
 * One restriction to note is that we can implement a trait on a type only if at least one of the trait or the type is local to our crate.
   * For example[Implementing a Trait on a Type](https://doc.rust-lang.org/book/ch10-02-traits.html#implementing-a-trait-on-a-type),
     * we can implement standard library traits like Display on a custom type like Tweet as part of our aggregator crate functionality, because the type Tweet is local to our aggregator crate.
-    * We can also implement Summary on Vec<T> in our aggregator crate, because the trait Summary is local to our aggregator crate.
+    * We can also implement Summary on `Vec<T>` in our aggregator crate, because the trait Summary is local to our aggregator crate.
 * Traits can also inherit from other traits, indicated with the ':' operator: `trait Trait1 : SuperTrait`(Bal17,p127)
 * The compiler will enforce that any type that has the Summary trait will have the method summarize defined with this signature exactly.
   * how is 'Summary' references? what is 'Summary' used for?
@@ -779,10 +819,10 @@ fn evens<T>(iter: impl Iterator<Item = T>) -> impl Iterator<Item = T> { ... }
 * `<Item = T>` what on earth does this do?
   * Does it set 'Item' to 'T' but why not just have `<T>` then???
 
-* A composite data structure is generic if the type of its items can be of a general type <T>.
-  * The type T can for example be an i32 value, an f64, a String, but also a struct type like Person that we have coded ourselves. So, we can have a vector Vec<f64>, but also a vector Vec<Person>.
+* A composite data structure is generic if the type of its items can be of a general type `<T>`.
+  * The type T can for example be an i32 value, an f64, a String, but also a struct type like Person that we have coded ourselves. So, we can have a vector `Vec<f64>`, but also a vector `Vec<Person>`.
   * If you make T a concrete type, then you must substitute the type T with that type everywhere T appears in the definition of the data structure.
-  * Our data structure can be parametrized with a generic type <T>, and so has multiple concrete definitions--it is polymorphic.
+  * Our data structure can be parametrized with a generic type `<T>`, and so has multiple concrete definitions--it is polymorphic.
   * Rust makes extensive use of this concept, which we encountered already in Chapter 4, Structuring Data and Matching Patterns when we talked about arrays, vectors, slices and the Result and Option types.
 
 ```rust
@@ -799,6 +839,23 @@ struct Pair<T> {
 
 * `let arr = [1.0, 2.5, 3.14];`
 * `let arr: [f64;3] = [1.0, 2.5, 3.14];`
+* `let weekdays: [&str:7] = ['Monday', 'Tuesday', 'Wednesday', 'Thusday', 'Friday', 'Saturday', 'Sunday'];`
+
+```rust
+    for day in &weekdays {
+        println!("=== {}", day);
+    }
+```
+
+```rust
+  let carb_options = ["2 rugbrød", "2 dl ris", "1 bagel", "1 tortilla", "3 dl pasta", "2 pandekager", "4 kartofler i æggestørrelse", "15 stk. pommes frites"];
+  let mut rng = rand::thread_rng();
+
+  match carb_options.choose(&mut rng) {
+    Some(item) => println!("  {}", item),
+    None => println!("!!! Unexpected resutl from random selection")
+  }
+```
 
 #### Tuple
 
@@ -814,7 +871,6 @@ Can hold mix if types
 * Create a vector
   * `let mut my_vector:usize = Vec::new();`
 * iterate through vector
-  * 
 
 #### Syntax
 
@@ -1032,11 +1088,11 @@ to another(Wol21,p81).
   * PartialEq - adds code that allows you to compare TileType values with the ==
 operator(Wol21,p81).
 
-* #[derive(Debug)] - Derive macros are a very powerful mechanism to save you from typing
+* `#[derive(Debug)]` - Derive macros are a very powerful mechanism to save you from typing
 repetitive boilerplate code(Wol21,p35).
   * Once you’ve derived Debug, you can use the println! placeholder {:?} to print your entire struct(Wol21,p35).
 
-* #[system] -
+* `#[system]` -
   * Using systems automatically turns your game into a multi-threaded program(Wol21,p117).
 
 #### Option - Some(x)/None
@@ -1044,7 +1100,7 @@ repetitive boilerplate code(Wol21,p35).
 Source:
 
 * (Wol21,p33)
-* https://doc.rust-lang.org/std/option/
+* <https://doc.rust-lang.org/std/option/>
 
 ```rust
 match known_visitor {
@@ -1158,7 +1214,7 @@ It seems:
 * You can have a function as a parameter of another function. (Aka Higher order functions)
   * `fn again<F: Fn(i32) -> i32>(f: F , s: i32) -> i32 { f(f(s)) }`(Bal17,p93)
     * `F` is a type (defined as 'Fn(i32)')
-    * `Fn` 
+    * `Fn`
     * The expression between < > (angle brackets) tells us that F is of type function Fn that takes an i32 as parameter and returns an i32 value(Bal17,p93).
 * Compared to other languages, you will see that there is a tendency in Rust to move functionalities out of the core language into their own crates. It serves to keep the standard library small, thereby reducing the size of compiled apps(Bal17,p227).
 
@@ -1217,11 +1273,29 @@ println!("The magician's name is {}", name);
 
 ### Boxes
 
-* a pointer type `Box<T>, A box is a non-copyable value. This pointer type is used to allocate objects on the heap(Bal17,p153).
+* a pointer type `Box<T>`, A box is a non-copyable value. This pointer type is used to allocate objects on the heap(Bal17,p153).
 
-### Reference counting Rc<T>
+### Reference counting `Rc<T>`
 
 (Bal17,p157)
+
+### CLI - application parameters
+
+See: [Saving the Argument Values in Variables](https://doc.rust-lang.org/book/ch12-01-accepting-command-line-arguments.html#saving-the-argument-values-in-variables)
+
+```rust
+use std::env;
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+
+    let query = &args[1];
+    let file_path = &args[2];
+
+    println!("Searching for {}", query);
+    println!("In file {}", file_path);
+}
+```
 
 ### Interfacing with C
 
@@ -1244,6 +1318,11 @@ library are resolved(Bal17,p210).
 
 * stream - receiving data
 * sink - sending data
+* ordering - (Bos23,p 52)
+  * It seems like it refers to the order of execution, possibly between threads?
+  * relaxed memory ordering - there are no other happens-before relationships(Bos32,52)
+  * While atomic operations using relaxed memory ordering do not provide any happens-before relationship, they do guarantee a total modification order of each individual atomic variable(Bos32,54).
+    * This means that all modifications of the same atomic variable happen in an order that is the same from the perspective of every single thread(Bos32,54).
 
 ## Best practices
 
@@ -1323,8 +1402,10 @@ fn main() {
 
 ### Command line parameters
 
-* clap crate(Kol19,p61)
+* clap crate(Kol19,p61)(The documented examples do not compile)
 * std::env::args() (Bal17,p89).
+
+For a code example, please see: [commandline_parameters example](https://github.com/hpepper/rust_spikes/tree/main/commandline_parameters)
 
 #### Combining all sources
 
@@ -1397,7 +1478,7 @@ See also:
 
 ### Start your own wasm-pack project
 
-1. cargo generate --git https://github.com/rustwasm/wasm-pack-template
+1. cargo generate --git <https://github.com/rustwasm/wasm-pack-template>
 2. cd YOUR_PROJECT
 3. `wasm-pack build` build the rust code generates .js and .html files
 4. `npm init wasm-app www` see [An npm init template for kick starting a project that uses NPM packages containing Rust-generated WebAssembly and bundles them with Webpack.](https://github.com/rustwasm/create-wasm-app)
@@ -1483,7 +1564,7 @@ lazy static to create a globally available instance of the GameEngine struct. Th
 #### Test your web assembly
 
 * python3 -m http.server 8000 --bind 127.0.0.1
-* Open the browser to (http://127.0.0.1:8000/)
+* Open the browser to (<http://127.0.0.1:8000/>)
 * Right click on the page and select 'Inspect(Q)'
 * Click the 'Console' tab
 
@@ -1493,9 +1574,10 @@ lazy static to create a globally available instance of the GameEngine struct. Th
   * Each time the compiler encounters this macro, it generates some code on your behalf(Hof19,p69).
   * Some of it will be code that winds up in your .wasm module, but some of it will be metadata used to help generate the corresponding JavaScript output produced by the wasm-bindgen command-line tool(Hof19,p70).
 
-### WebAssembly GUI - e-gui
+### WebAssembly GUI
 
-See: [egui: an easy-to-use GUI in pure Rust](https://github.com/emilk/egui)
+* [The Truth about Rust/WebAssembly Performance](https://www.youtube.com/watch?v=4KtotxNAwME)
+* [egui: an easy-to-use GUI in pure Rust](https://github.com/emilk/egui)
 
 ## Troubleshooting
 
@@ -1548,7 +1630,8 @@ sh: create-wasm-app: not found
 ## XXX TRAINING
 
 hashmaps
-  * https://stackoverflow.com/questions/73837235/add-or-increment-value-in-hashmap-in-rust
+
+* [hashmap](https://stackoverflow.com/questions/73837235/add-or-increment-value-in-hashmap-in-rust)
 
 ## Microservices
 
@@ -1561,6 +1644,8 @@ See: [official rust docker image](https://hub.docker.com/_/rust)
 * cannot find crti.o
   * RUN apk add --no-cache musl-dev
 
-
 ### Rest service
 
+### AMQP Message brokering
+
+* AMQP - Advanced Message Queuing Protocol
