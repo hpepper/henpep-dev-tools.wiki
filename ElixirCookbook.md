@@ -6,7 +6,7 @@
 
 ### References
 
-* https://www.erlang-in-anger.com/
+* [](https://www.erlang-in-anger.com/)
 
 ### Vocabulary
 
@@ -24,35 +24,35 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
 
 * [Getting started with ASDF](https://asdf-vm.com/guide/getting-started.html)
 
-1. sudo apt install curl git dirmngr gpg gawk automake autoconf gcc libssl-dev libncurses5-dev libwxgtk3.0-gtk3-dev
+* sudo apt install curl git dirmngr gpg gawk automake autoconf gcc libssl-dev libncurses5-dev libwxgtk3.0-gtk3-dev
   * This includes the packages for compiling erlang.
-2. wx-config --version
-3. git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.8.1
-4. vi ~/.bashrc
+* wx-config --version
+* `git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.8.1`
+* vi ~/.bashrc
   * `. $HOME/.asdf/asdf.sh`
   * `. $HOME/.asdf/completions/asdf.bash`
-5. bash
-6. asdf --version
+* bash
+* asdf --version
   * v0.8.1-a1ef92a
-7. asdf plugin-add erlang https://github.com/asdf-vm/asdf-erlang.git
-8. asdf plugin-add elixir https://github.com/asdf-vm/asdf-elixir.git
+* `asdf plugin-add erlang https://github.com/asdf-vm/asdf-erlang.git`
+* `asdf plugin-add elixir https://github.com/asdf-vm/asdf-elixir.git`
 
 #### Installing Elixir and erlang using ASDF
 
 * Erlang: 24.0.2
 * Elixir: 1.12
 
-1. asdf update
-2. asdf plugin-update --all
-3. asdf list-all erlang
-4. asdf list-all elixir
-5. asdf install erlang 24.0.2
+* asdf update
+* asdf plugin-update --all
+* asdf list-all erlang
+* asdf list-all elixir
+* asdf install erlang 24.0.2
   * This takes about 6min
-6. asdf global erlang 24.0.2
-7. erl -eval 'erlang:display(erlang:system_info(otp_release)), halt().'  -noshell
-8. asdf install elixir 1.12.0-otp-24
-9. asdf global elixir 1.12.0-otp-24
-10.  elixir -v
+* asdf global erlang 24.0.2
+* erl -eval 'erlang:display(erlang:system_info(otp_release)), halt().'  -noshell
+* asdf install elixir 1.12.0-otp-24
+* asdf global elixir 1.12.0-otp-24
+* elixir -v
   * Make sure that the erlang and elixir fits together
     * Erlang/OTP 24 [erts-12.0.2] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1]
     * Elixir 1.12.0 (compiled with Erlang/OTP 24)
@@ -65,9 +65,9 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
 
 ## Syntax
 
+### data storage
+
 #### Array
-
-
 
 [] - array
 
@@ -76,26 +76,21 @@ This tool Allows you to keep up to date with tools like Elixir and to swap betwe
 * cut first element [ head | rest ]
 * length: Kernel.length(array)
 
-
-
 #### String
-
-
-
 
 ## Modules
 
 ### WebSocket Server
 
-
-
 ### WebSocket Client
 
 ## Messaging
 
+### Message operations
+
 #### Show all messages in inbox
 
-```
+```text
 messages = :erlang.process_info(self(), :messages)
 IO.inspect(messages, label: "messages")
 ```
@@ -108,12 +103,11 @@ IO.inspect(messages, label: "messages")
 
 ### crash dump invesigation
 
-See: https://medium.com/coletiv-stories/quick-tips-tools-for-analysing-erlang-elixir-crash-dumps-2ddf8abdf5f4
+See: [](https://medium.com/coletiv-stories/quick-tips-tools-for-analysing-erlang-elixir-crash-dumps-2ddf8abdf5f4)
 
 1. cd TO_CRASH_DUMP_DIR
 2. iex
 3. :crashdump_viewer.start
-
 
 ## Debugging
 
@@ -121,11 +115,10 @@ See: https://medium.com/coletiv-stories/quick-tips-tools-for-analysing-erlang-el
 
 #### show all messages in the inbox
 
-```
+```text
 messages = :erlang.process_info(self(), :messages)
 IO.inspect(messages, label: "messages")
 ```
-
 
 ### RegEx
 
@@ -139,6 +132,7 @@ IO.inspect(messages, label: "messages")
 * . - matches everything except newlines.
 
 Regex groups
+
 * [] - matches a single character with the bracket
   * work as an 'or'
   * e.g. 'gr[ae]y' will match
@@ -167,7 +161,6 @@ Anchors
 * '^' - pattern appears at the beginning of the string
 * '$' - pattern appears at the ed of the string
 
-
 ### Generate call graphs
 
 See: [mix xref](https://hexdocs.pm/mix/master/Mix.Tasks.Xref.html)
@@ -175,14 +168,13 @@ See: [mix xref](https://hexdocs.pm/mix/master/Mix.Tasks.Xref.html)
 * mix xref callers MyMod
 * mix xref graph --label runtime --only-direct
 
-
 ## Troubleshooting
 
 ### Troubleshooting telemetry
 
-#### Metric type summary is unsupported. Dropping measure.
+#### Metric type summary is unsupported. Dropping measure
 
-```
+```text
 16:32:29.343 [warn]  Metric type summary is unsupported. Dropping measure. metric_name:=[:handling, :time]
 
 16:32:29.343 [warn]  Metric type summary is unsupported. Dropping measure. metric_name:=[:event, :reception, :deltatime]
@@ -192,12 +184,11 @@ See: [mix xref](https://hexdocs.pm/mix/master/Mix.Tasks.Xref.html)
 
 #### The function call will not succeed
 
-See: 
+See:
 
 * [The Call Breaks the Contract](https://grantwinney.com/common-dialyzer-errors-and-solutions-in-erlang/#the-call-breaks-the-contract)
-* 
 
-```
+```text
 The function call will not succeed
 ...
 breaks the contract
