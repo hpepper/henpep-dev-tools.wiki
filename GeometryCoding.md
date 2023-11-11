@@ -10,6 +10,6 @@
 * deltaX = x2-x1 = 4-1 = 3
 * deltaY = y2-y1 = 7-3 = 4
 
-* distane = square root of deltaX^2 + deltaY^2
+* distance = square root of deltaX^2 + deltaY^2
 
 * Implement in C: `double distance = sqrt(pow(deltaX,2) + pow(deltaY,2));`

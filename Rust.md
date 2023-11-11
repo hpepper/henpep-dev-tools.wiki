@@ -36,6 +36,8 @@ existing variable, unless that variable is mutable.
 * [The rust programming language](https://doc.rust-lang.org/stable/book/index.html)
 * [The Rust reference](https://doc.rust-lang.org/stable/reference/introduction.html)
 * [Rust Cookbook](https://rust-lang-nursery.github.io/rust-cookbook/)
+* [](https://github.com/google/comprehensive-rust)
+* [Zero To Production In Rust](https://github.com/LukeMathWalker/zero-to-production)
 * [Documentation of crates](http://docs.rs)
 * [24 Days of rust](http://zsiciarz.github.io/24daysofrust/book/vol1/day1.html)
   * There is night mode under the 'A' at the top line.
@@ -1646,6 +1648,19 @@ See: [official rust docker image](https://hub.docker.com/_/rust)
 
 ### Rest service
 
+* [hyper](https://crates.io/crates/hyper)
+
 ### AMQP Message brokering
 
 * AMQP - Advanced Message Queuing Protocol
+
+* [RabbitMQ](https://www.rabbitmq.com/devtools.html)
+* [Using RabbitMQ in Rust](https://www.zupzup.org/rmq-in-rust/index.html)
+* [lapin](https://crates.io/crates/lapin)
+* [amiquip](https://crates.io/crates/amiquip) - seems to have gone stale.
+
+### jaeger
+
+* [jaeger](https://crates.io/crates/opentelemetry-jaeger)
+
+### prometheus

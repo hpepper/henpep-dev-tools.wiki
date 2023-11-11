@@ -59,3 +59,14 @@
 </svg>
 ```
 
+## Trubleshooting
+
+### convertion
+
+#### convert turns path backgrounds block
+
+Instead:
+
+* render the svg in firefox
+* screen capture the picture
+* convert Pictures/Screenshots/Screenshot\ from\ 2023-05-29\ 12-00-32.png -transparent white transparent.png
