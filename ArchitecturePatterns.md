@@ -11,6 +11,8 @@
 
 ### Vocabulary
 
+* ADR - Architecture Decision Records
+  * lessons 55 and 141, 106
 * ATAM - Arcitechture tradeoff analysis method
 * Aggregate - (TODO what is the difference between federate and aggregate?)
 * Business logic -
@@ -691,6 +693,29 @@ related anti-patterns, that tend to lead to stovepipe architecture:
 * architecture by implication
 * witches brew
 
+## other architecture patterns
+
+### Producer control flow pattern(react pattern)
+
+* reactive architecture pattern
+* [Lesson 171 - Producer Control Flow Pattern](https://www.youtube.com/watch?v=Bf_tqw-bRcA)
+* slow down message producers when the messaging system becomes overwhelmed.
+
+```mermaid
+  graph LR;
+  A[Event producer] -->B[event channel]
+  B-->C[event consumer]
+  D[msg]-->A
+  E[flow monitor]-->D
+  E-..-B
+```
+
+* flow monitor - service that monitors event channels and look for delayes/penned up messages
+  * wait for upper threshold.
+  * tell producers to slow down
+  * wait for lower threshold
+  * tell producers to resume
+
 ## Tools
 
 012_tooling_and_documentation.mp4
@@ -786,3 +811,295 @@ Specific goals:
 ### ATAM
 
 014_enterprise_architecture_concepts_and_fundamentals.mp4
+
+## Architecture Monday
+
+### Architecture styles
+
+```mermaid
+  graph LR;
+      A[architecture styles]-->B[monolithic];
+      A-->C[distributes];
+      B---D[layered architecture];
+      B---E[modular monolith];
+      B---F[microkernel architecture];
+      C---G[microservices architecture];
+      C---H[service-based architecture];
+      C---I[service-oriented architecture];
+      C---J[event-driven architecture];
+      C---K[space-based architecture];
+```
+
+#### style template
+
+* When to use
+* When not to use
+
+* rating
+  * abstraction:
+  * agility:
+  * deployability:
+  * elasticity:
+  * evolvability:
+  * fault-tolerance:
+  * interoperatbility:
+  * low-cost:
+  * maintainability:
+  * performance:
+  * scalability:
+  * simplicity:
+  * testability:
+
+### microservices architecture
+
+* [Lesson162 - Microservices Architecture](hhttps://www.youtube.com/watch?v=UZQMUiVqpFs)
+
+* single purpose functions deployed as separate units with each unit owning its own data.
+* bounded context (share nothing architecture)
+
+* When to use
+  * time to market
+  * cloud based deployments
+* When not to use
+  * large monolithic data, especially relational data that cant be broken apart
+  * tight time and budget constraints
+  * dev teams organized by technical layers (ui, backend, db, etc.)
+  * highly semanticly coupled functionality
+
+* rating
+  * abstraction: 1
+  * agility: 5
+  * deployability: 5
+  * elasticity: 4
+  * evolvability: 5
+  * fault-tolerance: 5
+  * interoperatbility: 3
+  * low-cost: 1
+  * maintainability: 5
+  * performance: 2
+  * scalability: 5
+  * simplicity: 1
+  * testability: 5
+
+```mermaid
+graph BT
+  C1[client request]
+  C2[client request]
+  C3[client request]
+
+  U[api layer/gateway] --- C1
+  U --- C2
+  U --- C3
+
+  subgraph S1[service component]
+   m1[module]
+   m2[module]
+   m1~~~m2
+  end
+
+  subgraph S2[service component]
+   m3[module]
+   m4[module]
+   m3~~~m4
+  end
+
+  subgraph S3[service component]
+   m5[module]
+   m6[module]
+   m5~~~m6
+  end
+
+  subgraph S4[service component]
+   m7[module]
+   m8[module]
+   m7~~~m8
+  end
+
+  S1 --- U
+  S2 --- U
+  S3 --- U
+  S4 --- U
+
+  D1[database]
+  D2[database]
+  D3[database]
+  D4[database]
+  D1 --- S1
+  D2 --- S2
+  D3 --- S3
+  D4 --- S4
+```
+
+* Database - could actual be a table in a database.
+  * where the service is the owner of
+
+### Service-based architecture
+
+* [Lesson163 - Service Based Architecture](https://www.youtube.com/watch?v=LK0tC1-mlFA)
+
+* Well-defined independent domains deployed as separate units of software.
+
+* When to use
+  * fast time to market.
+  * high agility.
+  * works well with space based architecture.
+  * monolithic database, that can't be split.
+  * migration or green field target when you are moving to microservices.
+    * this could be the first step.
+    * allows you to identify the domains, and you do not have to split the database.
+    * once deployed we can identify which service components that should be split into microservices.
+* When not to use
+  * MTTS(mean time to start) is high
+    * slow to respond to higher demands
+  * high symantic coupling between the domains(service components)
+    * too much comunication between the service components.
+  * when we have too many services(above 12)
+    * if you have too many domains, then you probably are better served with micro services.
+
+* rating
+  * abstraction: 1
+  * deployability: 4
+  * elasticity: 2
+  * evolvability: 3
+  * fault-tolerance: 4
+  * interoperatbility: 2
+  * low-cost: 4
+  * maintainability: 4
+  * performance: 3
+  * scalability: 3
+  * simplicity: 3
+  * testability: 4
+
+```mermaid
+graph BT
+  C1[client request]
+  C2[client request]
+  C3[client request]
+
+  U[user interface layer] --- C1
+  U --- C2
+  U --- C3
+
+  subgraph S1[service component]
+   m1[module]
+   m2[module]
+   m3[module]
+  end
+
+  subgraph S2[service component]
+   m4[module]
+   m5[module]
+   m6[module]
+  end
+  subgraph S3[service component]
+   m7[module]
+   m8[module]
+   m9[module]
+  end
+
+  S1 --- U
+  S2 --- U
+  S3 --- U
+
+  D[database]
+  D --- S1
+  D --- S2
+  D --- S3
+```
+
+* Service component - domain service
+  * coarse grained. Represents all the functions of a domain
+    * tracking/shipping/order fulfillment, analytics
+  * usually have 3-12 services
+    * if we go beyond 12 services then we will start to have change control problems. And we will be moving into micro-service land.
+      * TODO what problems?
+* user interface layer -
+  * can be broken into smaller units, even down to having one user-interface per service component.
+* Database -
+  * can be a monolith and can be broken appart even to the point of one database per service component.
+
+* micro-service - signal, purpose, function
+* architectual quantum - TODO seems to be a set of a single client request, user interface layer, service component and database.
+
+## Frameworks
+
+### Zachman Enterprice Framework
+
+[Lesson 156 - Zachman Framework in 10 Minutes](https://www.youtube.com/watch?v=IaQddw-uCvY)
+
+* TODO how do I map this to the SwArcDoc?
+
+|                       | What                     | How                    | Where                  | Who                    | When                   | Purpose                | |
+| --------------------- | ------------------------ | ---------------------- | ---------------------- | ---------------------- | ---------------------- | ---------------------- | ------------- |
+| executive perspective | inventory identification | process identification | distribution identification | responsibility identification | timing identification | motivation identification | scope context |
+| business perspective  | inventory definition     | process definition     | distribution definition     | responsibility definition     | timing definition     | motivation definition     | business concepts |
+| architect perspective | inventory representation | process representation | distribution representation | responsibility representation | timing representation | motivation representation | system logic |
+| engineer perspective  | inventory specification  | process specification  | distribution specification  | responsibility specification  | timing specification  | motivation specification  | technology physics |
+| technical perspective | inventory configuration  | process configuration  | distribution configuration  | responsibility configuration  | timing configuration  | motivation configuration  | tool components |
+|                       | inventory sets           | process flows          | distribution networks  | responsibility assignments | timing cycles      | motivation intentions  | |
+
+* What - inventory sets and entities
+  * executive perspective: list of entities that are important to the business.
+    * if a cto comes in this is their first question; give me an inventory of all you have.
+  * business perspective: business entities and their descriptions
+  * architect perspective: system entities
+    * e.g. applications and databases.
+  * engineer perspective: list of technologies and platforms.
+    * What is used to implement the system entities described in the architect perspective.
+  * technical perspective: all about infrastructure
+    * hardware, networks and other infrastructure entities.
+* how - function and process flows
+  * executive perspective: list of major processes the business performs
+    * e.g. processing claims
+  * business perspective: business process model
+    * e.g how do we process a claim; what are the workflows for doing it.
+  * architect perspective: system dependencies an communication flows
+    * how do systems interrelate 
+  * engineer perspective: application processes
+    * e.g. build and release procedures. e.g. Description of CI/CD pipeline
+  * technical perspective: infrastructure processes
+    * e.g. procurement, network routes
+* where - distribution network (where do things happen)
+  * executive perspective: list of physical locations the business operates
+  * business perspective: business process logistics accross locations
+    * where do certain things happen
+  * architect perspective: distributed system architecture and enterprise integration
+    * which system is processing this part of the workflow
+  * engineer perspective: application team distributions and locations
+    * where our teams are located, do we use off-shore teams, do we have remote teams, where are their locations, how do they interrelate
+  * technical perspective: physical topology locations(hardware and infrastructure)
+    * are we cloud based? on-prem? the data center where is it?
+* who - actors and responsibility assignments
+  * executive perspective: list of organizational units important to the business
+    * who does what.
+  * business perspective: business actor model and segment/product owners
+    * which actors actor upon different parts of the workflow and systems.
+  * architect perspective: solution architect system ownership
+    * who owns what
+    * which architect is responsible of the claims processing subsystem
+  * engineer perspective: application ownership and logical security model
+    * who is allowed to do what whithin each system
+  * technical perspective: infrastructure owners and resposibility
+    * who do I contact to get that network started up
+* when - timing cycles and dependencies
+  * executive perspective: list of event cycles important to the business
+    * monthly/quarterly/weekly/nightly processes the business has to do
+  * business perspective: business event cycles and processing schedules
+    * when workflows happen.
+  * architect perspective: system level events and timin dependencies
+    * availability needs and availability dependencies
+  * engineer perspective: application availability and dependencies
+  * technical perspective: hardware and network timing cycles and availability
+    * e.g. when things come down for backup for example.
+* purpose(why) - motivationa and intentions
+  * executive perspective: list of important business goals and strategies.
+    * where do we want to take the business
+  * business perspective: business plan and business/segment objectives
+    * e.g. what the segments needs to do to achieve the executive goals.
+  * architect perspective: structural(architectural) assertions and justifications.
+    * e.g. reasons for using microservices
+  * engineer perspective: application business value and capablities assertions
+    * the capabilities we are putting into the systems
+    * reasons for putting in the functionality
+  * technical perspective: technical infrastructure operations justifications
+    * reasons for migrating to cloud(TODO is this really at this low a level???) wouldn't it rather be reasons for selecting a certain cloud vendor?

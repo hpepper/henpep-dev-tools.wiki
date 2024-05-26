@@ -10,14 +10,15 @@
 
 ## Examples
 
-### box thingy
+### Primary presentation
 
 ```mermaid
-  graph TD;
+  graph LR;
       A-->B;
       A-->C;
       B-->D;
-      C-->D;
+      C-->E;
+      B-->F;
 ```
 
 ### Flowchart
@@ -35,9 +36,9 @@ flowchart TD
 
 ```mermaid
 sequenceDiagram
-    Alice->>John: Hello John, how are you?
-    John-->>Alice: Great!
-    Alice-)John: See you later!
+    Alice->>John: Send message
+    John-->>Alice: reply message
+    Alice-)John: big arrow message
 ```
 
 ### class diagram
@@ -52,15 +53,15 @@ classDiagram
 
 ```mermaid
   graph TD;
-      A-->B;
-      A-->C;
-      B-->D;
-      C-->D;
+      B[Adjacent1]---|connect info|A((The Work));
+      C[Adjacent2]---A;
 ```
 
 ### State progress example
 
 [UML2 state diagram](https://sparxsystems.com/resources/tutorials/uml2/state-diagram.html)
+
+#### State diagram one
 
 ```mermaid
 stateDiagram-v2
@@ -72,6 +73,8 @@ stateDiagram-v2
     Moving --> Crash
     Crash --> [*]
 ```
+
+#### State diagram two
 
 ```mermaid
 stateDiagram-v2
@@ -87,3 +90,27 @@ stateDiagram-v2
     Exit --> [*]
 ```
 
+### Interface diagram
+
+```mermaid
+graph BT
+  subgraph Z [   ]
+    Outside1[-]
+    Outside2[-]
+  end
+
+  subgraph X [Module C]
+    Inside2[*]
+    Inside3[*]
+    Inside4[*]
+    A --- Inside1
+    A --- Inside2
+    B --- Inside3
+    B --- Inside4
+    Inside1[*]
+  end
+
+  A --- Outside1
+  B --- Outside2
+  X ~~~ Z
+  ```

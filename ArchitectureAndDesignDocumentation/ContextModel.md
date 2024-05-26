@@ -1,6 +1,8 @@
 # Context Model
 
-aka. Context Diagram.  
+## Introduction
+
+### Purpose
 
 The context model show how the work relates to its business environment.
 
@@ -12,21 +14,21 @@ In most cases, projects that restrict their study to what they think the product
 
 if you are building a product intended to automate part of some existing work, then the study context should include those parts of the existing work—human activities, together with any existing computer systems—that could potentially influence the eventual product(Rob06, ch04).
 
-References:
+### References
 
 * Rob06: Mastering the Requirements Process Second Edition By Suzanne Robertson, James Robertson ISBN: 0321419499 Publisher: Addison Wesley Professional, 2006.
 * Wei03:
 
-Descriptions:
+### Vocabulary
 
 * Adjacent entity: The adjacent systems supply data to the work and/or receive data from it(Rob06,ch04).
 * Context diagram: The drawing with TheWork and the adjacent systems.
 * Context Model: The Context diagram + descriptions?
 
-## Overview
+### Overview
 
 (org: SixSigmaDmadvDefine.txt)
-The purpose of this ContextModel it to give a graphical presentation of what is in scope, and what is out scope.
+The purpose of this ContextModel it to give a graphical presentation of what is in-scope, and what is out-scope.
 
 The purpose of tools such as the context model is to foster clear and accurate communication among the project stakeholders(Wei03,56).
 
@@ -44,32 +46,26 @@ From the [SipocProcess] description/table
   * If this is the top level Problem Frame/Context diagram, then each entity is probably a problem domain, in its own right.
   * Represented as a square.
 * Connector: According to Soren, in the [Hatley-Pirbha Structured  Analysis](http://en.wikipedia.org/wiki/Structured_analysis). All input/output must be shown on the top level(not necesarrily in detail)  no new I/O is allowed at lower levels.
-  * Represented as a line, without arrows(since an arrow could indicate flow direction).
+  * Represented as a line, without arrows(since this could indicate flow).
 * The Work:  Configure Machine _M_ to produce effects _R_ in domain _D_ (Kov99,25).
   * Do First-Cut Work Context(Rob06,c3,p11)
   * The work context includes anything that you are permitted to change, and anything that you need to understand to decide what can or should be changed(Rob06,ch04).
   * Represented as a circle.
 
-```mermaid
-  graph TB;
-      the_work((The Work))
-      entity_1 -- connector text --- the_work;
-      entity_2 --- the_work;
-      entity_3 --- the_work;
-      entity_4 --- the_work;
-```
-
-(Test out the `graph TD;` maybe try TB or LR?)
-
 %X% TODO V What detail level is right?/Needed? It seems to be rather important since we base rough estimates on it.
+
+```mermaid
+  graph TD;
+      B[Adjacent1]---A((The Work));
+      C[Adjacent2]---;
+```
 
 Create a table with a description of the Entities of the ContextDiagram
 
 | Entity | Type | Description | Reference |
-| ------ | ---- | ----------- | --------- |
-|        |      |             |           |
-|        |      |             |           |
-|        |      |             |           |
+|        |             |                       |                     |
+|        |             |                       |                     |
+|        |             |                       |                     |
 
 * Description: Short description of the Entity.
 * Entity: Name of the entity.
@@ -84,8 +80,8 @@ See also [ProblemDomain]
 
 This process expects that the [SipocProcess] has been created.
 
-1. Identify the domains of interest.
-2. Discovering your adjacent systems.
+* Identify the domains of interest.
+* Discovering your adjacent systems.
 
 ### Identify the domains of interest
 

@@ -20,13 +20,11 @@ The usefulness of patterns really comes to fruition when you combine them.
 * Command - Encapsulate a request as an object, thereby letting you parameterize clients with different requests, queue or log requests, and support undoable operations
   * For when your language does not have higher order functions(provide functions as a parameter to other functions)
 
-
 ## Introduction
 
 ### References
 
-* http://www.cplusplus.com/forum/beginner/157568/
-
+* [](http://www.cplusplus.com/forum/beginner/157568/)
 
 ### Overview of Patterns
 
@@ -44,7 +42,7 @@ The usefulness of patterns really comes to fruition when you combine them.
 | Template Method | Behavioral | Deine the skeleotn of an algorithm in an operation, deferring some steps to subclasses. Template Method lets subclasses redefine certain steps of an algorith withou changin the alrgorith's structure. |
 | Visitor | Behavioral | Represent an opreation to be performed on the elements of an object structure. Visitor lets you define a new operation without changin the classes of the elements on which it operates. |
 | Abstract factory  | Creational  | Provide an interface for creating families of related or dependent objects without specifying their concrete class. |
-| Builder      | Creational       | Separate the construction of a complex object from its representation so that the same construction process can | create different representations.  |
+| Builder      | Creational       | Separate the construction of a complex object from its representation so that the same construction process can create different representations.  |
 | Factory method | Creational | Define an interface for creating an object, but lets subclasses decide which class to instantiate. Factory Method lets a class defer instantiation to subclass. |
 | Prototype | Creational | Specify the kinds of objects to create using a prototypical instance, and create new objects by copying this prototype. |
 | Singleton | Creational | Ensure a class only has one instance, and provide a global point of access to it. |
@@ -56,20 +54,17 @@ The usefulness of patterns really comes to fruition when you combine them.
 | Flyweight | Structural | Use sharing to support large number of fine-grained objects efficiently. |
 | Proxy | Structural | Provide a surrogate or placeholder for another object to controll access to it. |
 
-
-
-
 ## Design patterns for dummies
 
 ### Chapter 2
 
 * has-a: This class reference the other class.
-    * If you use the “has-a” model, you can create a well-defined family of algorithms — as many as you need — and then choose the algorithm you want to use.
-    * All kinds of code can use these algorithms because the code in these algorithms is no longer buried in the StreetRacer, Helicopter, and other classes.
-    * you can change the behavior you want at runtime.
-        * the “has-a” relationship can give you more flexibility than the “is-a” relationship when it comes to configuring behavior at runtime.
+  * If you use the “has-a” model, you can create a well-defined family of algorithms — as many as you need — and then choose the algorithm you want to use.
+  * All kinds of code can use these algorithms because the code in these algorithms is no longer buried in the StreetRacer, Helicopter, and other classes.
+  * you can change the behavior you want at runtime.
+    * the “has-a” relationship can give you more flexibility than the “is-a” relationship when it comes to configuring behavior at runtime.
 * is-a: This class inherits from the other class.
-    * If you use “is-a” inheritance, you may end up spreading out how you handle a particular task in the base class and all derived classes
+  * If you use “is-a” inheritance, you may end up spreading out how you handle a particular task in the base class and all derived classes
 
 Working with design patterns often means spending more time on the abstraction part of the process than on the concrete classes part.
 
@@ -83,20 +78,20 @@ When you use composition, your code contains other objects, rather than inheriti
 Four pillars of OOP:
 
 * Abstraction
-    * All about breaking your approach to a problem into natural segments.
-    * This is where you come up with the objects that divide hte problem into manageable parts.
-    * The data items needed by each object become that object's properties, whether public or private. 
-    * The actions each object needs to perform in the real world become its actions in code.
+  * All about breaking your approach to a problem into natural segments.
+  * This is where you come up with the objects that divide hte problem into manageable parts.
+  * The data items needed by each object become that object's properties, whether public or private.
+  * The actions each object needs to perform in the real world become its actions in code.
 * Encapsulation
-    * When you wrap methods and data up into an object, you encapsulate those methods and data.
-    * When you encapsulate functionality into an object, you decide what interface that object exposes to the world.
-    * One of the primary design insights here is that you should encapsulate what changes the most.
-        * extracting the part of your code that changes the most, or that needs the most maintenance, and encapsulating that part into its own object for easier handling.
+  * When you wrap methods and data up into an object, you encapsulate those methods and data.
+  * When you encapsulate functionality into an object, you decide what interface that object exposes to the world.
+  * One of the primary design insights here is that you should encapsulate what changes the most.
+    * extracting the part of your code that changes the most, or that needs the most maintenance, and encapsulating that part into its own object for easier handling.
 * Polymorhism
-    * the ability to write code that can work with different object types and decide on the actual object type at runtime.
-    * class Rectangle extends Shape {
+  * the ability to write code that can work with different object types and decide on the actual object type at runtime.
+  * class Rectangle extends Shape
 * Inheritance
-    * the process by which one class can inherit methods and properties from another.
+  * the process by which one class can inherit methods and properties from another.
 
 Separate the parts of your code that will change the most from the rest of your application and try to make them as freestanding as possible for easy maintenance. You should also always try to reuse those parts as much as possible.
 
@@ -117,6 +112,7 @@ In design pattern terms, each implementation of the go method is called an algor
 As much as possible, make your code closed for modification, but open for extension. In other words, design your core code so that it doesn’t have to be modified a lot, but may be extended as needed.
 
 ### Chapter 4
+
 When you implement a design pattern, it’s often a good idea to start by creating an interface to make sure that the objects you create will adhere to the pattern you’re trying to use — especially if multiple objects are involved. Implementing that interface — programming to an interface as it’s called — keeps your code in line and usually keeps things clearer.
 
 loose coupling: No more information is traded than need be, keeping the data space chatter down to a minimum.
@@ -125,32 +121,31 @@ When you hard code command handling throughout a single class, you can end up wi
 
 ## Patterns
 
-
 Table 4-3 of the PatternArch for dummies
 
-Section | Used for
------------ | -----------
-Name | Title of pattern (and a short summary)
-AKA | list of other names.
-Example | A real-world example that shows that the problem is real.
-Context | Where the patterns applies
-Problem | The problem that the pattern solves.
-Solution | The fundamental solution of the pattern.
-Structure | A detailed explanation of the structural aspects of the pattern.
-Dynamics | Typical runtime scenario
-Implementation | Guidelines for implementing the pattern.
-Example resolved | How the original problem was solved and key points that wer not raised in the other pattern section.
-Variants | Similar related variants or specializations of the pattern.
-Known uses | Real systems that are known to implement this pattern
-Consequences | Good and bad effects that this solution has on the problem and design
-See also | Patterns that are closely related or that solve similar problems.
-
+| Section | Used for |
+| ----------- | ----------- |
+| Name | Title of pattern (and a short summary) |
+| AKA | list of other names. |
+| Example | A real-world example that shows that the problem is real. |
+| Context | Where the patterns applies |
+| Problem | The problem that the pattern solves. |
+| Solution | The fundamental solution of the pattern. |
+| Structure | A detailed explanation of the structural aspects of the pattern. |
+| Dynamics | Typical runtime scenario |
+| Implementation | Guidelines for implementing the pattern. |
+| Example resolved | How the original problem was solved and key points that wer not raised in the other pattern section. |
+| Variants | Similar related variants or specializations of the pattern. |
+| Known uses | Real systems that are known to implement this pattern |
+| Consequences | Good and bad effects that this solution has on the problem and design |
+| See also | Patterns that are closely related or that solve similar problems. |
 
 ### Architectural patterns
 
-### Design patterns
+### Descriptions of Design patterns
 
 #### Strategy pattern
+
 This design principle comes into play when it makes sense to extract code that handles specific tasks from your app.
 
 Encapsulate code in external algorithms for easy use rather than spreading it around inside your core code and modifying it throughout that code.
@@ -159,7 +154,7 @@ This design pattern is often used as an alternative to inheritance, where you ca
 
 The Strategy design pattern says that you should extract the volatile parts of your code and encapsulate them as objects; you can use those objects as you need them. Now you can customize your code by creating composites of objects. At runtime, you just use polymorphism to choose the object(s) you want to work with.
 
-Define a family of algorithms, encapsulate each one, and make them interchangeable. 
+Define a family of algorithms, encapsulate each one, and make them interchangeable.
 Strategy lets the algorithm vary independently from clients that use it
 
 The Strategy design pattern points out that, sometimes, it’s good to be taskoriented.
@@ -175,11 +170,13 @@ situations:
 any time you start to get task-oriented and want to make those tasks one of the main design points of your code, the Strategy design pattern should spring to mind.
 
 #### Decorator pattern
+
 ch3.
 
 Instead of using external algorithms, this design pattern is all about using wrapper code to extend your core code.
 
-##### Decorator pattern: Solution#
+##### Decorator pattern: Solution
+
 C++
 
 ```java
@@ -188,7 +185,7 @@ class ComponentDecorator extends Computer {
     virtual String description() = 0;
 }
 ```
- 
+
 Java:
 
 ```java
@@ -197,8 +194,8 @@ public abstract class ComponentDecorator extends Computer {
 }
 ```
 
-
 #### Factory pattern
+
 ch3.
 
 The new operator is fine as far as it goes, but when your object creation code changes a lot, it’s time to think about factoring it out into factory objects.
@@ -215,19 +212,20 @@ Allows programmers to request objects and have the correct type created behind t
 
 #### Observer pattern
 
-
 When Editing a record, set myself up as an observer of that record.
 
 It’s more flexible than hard coding everything into one unbreakable block and allows you to add or remove observers at runtime. It couples your objects loosely, which is something you should strive for, and builds composite objects using “has-a” relationships.
 
 #### Chain of Responsibility pattern
-Here’s another pattern that’s all about notifying other objects when something’s happened: the Chain of Responsibility design pattern. 
+
+Here’s another pattern that’s all about notifying other objects when something’s happened: the Chain of Responsibility design pattern.
 
 This pattern is all about connecting objects in a chain of notification; as a notification travels down the chain, it’s handled by the first object that is set up to deal with the particular notification.
 
 You use this pattern when not all your observers are created equal. For example, say that you have a layered application with a set chain of command for events — a mouse event may originate in a particular control, then bubble up to the control’s container, then the container’s window, and eventually up to the application itself. The first object that can handle the event correctly should grab it and stop the event from further bubbling.
 
 #### Singleton pattern
+
 ch5
 With the Singleton design pattern, you have only one object of a particular class throughout your code.
 
@@ -266,6 +264,7 @@ public class Database {
 subclassing a singleton is not a good idea — at best, the constructor will have to be made protected, which means various subclasses can work with i
 
 #### Flyweight pattern
+
 ch5
 
 With the Flyweight pattern, you might also have only one object of a particular class — but it looks to your code as though it’s many different objects.
@@ -340,28 +339,28 @@ public class Student
 }
 ```
 
-
 Does the Flyweight pattern have any drawbacks?
 Some.
 The main issue is that it can take some time to configure a flyweight object, and if you’re always swapping configurations, you can lose much of the performance gains you hoped to achieve.
 Another possible drawback: Because you’re extracting a generic template class from your existing objects in order to create flyweight objects, you’re adding another layer of programming, which can make maintenance and extension harder.
 
 #### Adapter pattern
+
 ch6
 
 Adapter pattern lets you "Convert the interface of a class into another interface the client expects. Adapter lets classes work together that couldn’t otherwise because of incompatible interfaces."
 
 You use the Adapter design pattern when you’re trying to fit a square peg into a round hole. If what a class or object exposes isn’t what you need to end up with, you can add an adapter — much like an electrical outlet adapter for international travel — to give you what you need.
 
-There’s another kind of adapter besides object adapters — class adapters. 
+There’s another kind of adapter besides object adapters — class adapters.
 You explain to the company programmers: "While object adapters use composition to store the object they’re adapting, class adapters are designed to use multiple inheritance to merge the adapted class and the class you’re adapting it to."
 
 One final note on adapters — besides adapting the behavior of a class or object, adapters can also improve that behavior by adding their own methods. For example, an adapted object that reports temperatures in Fahrenheit might be improved if its adapter also adds a method that reports temperatures in Centigrade.
 
-
 Drawbacks of adapters? Not many — mostly that there’s an additional layer of code added, and so to maintain. But if rewriting legacy code isn’t an option, adapters provide a good option.
 
 #### Facade design pattern
+
 ch6
 
 the Facade pattern gives you a wrapper that makes the original code easier to deal with.
@@ -374,13 +373,13 @@ makes the subsystem easier to use."
 
 The idea is simple; a facade just simplifies the interface (using the generic sense of the word “interface” here, not a Java interface) between a class or object and the code that makes use of that class or object.
 
-
 If one object needs to know too much about another to make their coupling loose, a Facade pattern can help.
 
 Always go for the loosest coupling you can.
 
 #### Template pattern
-ch7 
+
+ch7
 
 You use the Template Method design pattern when you’ve got an algorithm of several steps and you want to allow customization by subclasses. It’s that easy. Implement the steps in that algorithm as an overridable method calls in an abstract class, and let the subclasses override those steps as required.
 
@@ -404,7 +403,6 @@ Then you make this method into a template by allowing subclasses to redefine (in
 
 You can also provide hooks into your algorithm. A hook is a method that controls some aspect of that algorithm. For example, if you wanted to make the testing part of the Robot algorithm optional, you could surround that part with a conditional whose condition is set by a hook method named testOK.
 
-
 ```java
 public abstract class RobotHookTemplate {
   public final void go() {
@@ -426,14 +424,15 @@ public abstract class RobotHookTemplate {
 By default, you can ignore the hook method testOK — if you do nothing with it, the Robot algorithm calls the full set of steps, including the test method. However, you can hook into the algorithm by overriding the testOK method in a subclass, like this in a new class, CookieHookRobot, where testOK returns false, not true.
 
 Override the testOK in the subclass:
+
 ```java
 public boolean testOK() {
   return false;
 }
 ```
 
-
 #### Builder pattern
+
 ch7
 
 The GoF says that the Builder design patterns let you "Separate the construction of a complex object from its representation so that the same construction processes can create different representations."
@@ -442,7 +441,7 @@ Straight talk: A pattern that lets you separate and reuse a specific process to 
 Only do thjis when construction process is complex.
 
 The main difference between the Template Method and the Builder design patterns is in who creates the sequence of steps in the algorithm.
-In the Template Method, you do, and subclasses can make alterations. 
+In the Template Method, you do, and subclasses can make alterations.
 In the Builder pattern, the client code sets the sequence and number of steps in the algorithm and swaps between the builders you provide to create various objects that embody that algorithm.
 
 Use the Builder design pattern when you want client code to have control over the construction process but want to be able to end up with different kinds of objects (each of which is built by a different type of builder).
@@ -457,12 +456,8 @@ Use the Builder design pattern when you want client code to have control over th
   * GetResult()
 * Product
 
-
-
-
-
-
 #### Itteration pattern
+
 ch8
 
 The Iterator pattern gives you a way of accessing the elements inside an object without having to know the internal details of that object.
@@ -473,11 +468,10 @@ In other words, iterators are designed to let you handle many different kinds of
 
 The Iterator design pattern is especially important when the collection you’re creating is made up internally of separate subcollections, as when you’ve mixed hashes with array lists, for example.
 
-
 Iterators are usually written in Java as standalone classes. Why aren’t iterators built into the collections they work with? They could be, but in Java and other languages, they’re not. The design insight here is one of what’s called single responsibility — a class should have only one thing to do. The thinking is that the collection maintains the collection; the iterator provides access to the elements of the collection. Separating responsibilities between classes is useful when a class has to change — if there’s too much going on in a single class, it’s going to be too hard to rewrite. When change has to happen, a single class should have only one reason to change.
 
-
 #### Composite pattern
+
 ch8
 
 Compose objects into tree structures to represent part-whole hierarchies. Composite lets clients treat individual objects and compositions of objects uniformly
@@ -487,28 +481,32 @@ The Composite pattern is designed to let you handle different types of objects i
 The Composite pattern is all about creating tree-like structures where the leaves in a structure can be treated in the same way as the branches (which are substructures that can contain multiple leaves, as well as other branches). The idea here is that, to make life easier, you should be able to treat the leaves and compositions of leaves in a tree structure the same.
 
 #### State pattern
+
 Ch9.
 
 Allow an object to alter its behavior when its internal state changes. The object will appear to change its class.
 
 #### Proxy pattern
+
 Ch9.
 
 Provide a surrogate or placeholder for another object to controll access to it.
 
 #### Command pattern
+
 Ch10
 
 #### Mediator pattern
+
 Ch10.
 
 #### Abstract factory pattern
+
 Ultimately a factory for other factories. A factory that creates other factories.(C# design patterns).
 
 In a way, the Abstract Factory pattern describes a factory of factories, or, more properly thought of, an abstract specification for an actual object factory(Ch11).
 
 An Abstract Factory is usually implemented as an abstract class that real, concrete factories extend. That unifies what the concrete factories do, while allowing leeway to fit differing requirements, as when you are using a different look and feel for each application(Ch11)
-
 
 #### Bridge pattern
 
@@ -521,10 +519,12 @@ The inspiration here is that when you have an abstraction that can vary, and tha
 The GoF book says the Bridge design pattern should, “Decouple an abstraction from its implementation so that the two can vary independently.”
 
 #### Circular Buffer design patterns
+
 ch11
-“A circular buffer is a memory allocation scheme where memory is reused (reclaimed) when an index, incremented modulo the buffer size, writes over a previously used location. A circular buffer makes a bounded queue when separate indices are used for inserting and removing data. The queue can be safely shared between threads (or processors) without further synchronization so long as one processor enqueues data and the other dequeues it.” — http://c2.com/cgi/wiki?CircularBuffer
+“A circular buffer is a memory allocation scheme where memory is reused (reclaimed) when an index, incremented modulo the buffer size, writes over a previously used location. A circular buffer makes a bounded queue when separate indices are used for inserting and removing data. The queue can be safely shared between threads (or processors) without further synchronization so long as one processor enqueues data and the other dequeues it.” — [](http://c2.com/cgi/wiki?CircularBuffer)
 
 #### Visitor pattern
+
 A visitor object moves from object to object in the structure, visiting each one and capturing its state. When the visitor has captured all the data it needs from the objects in the structure it’s visiting, you can call the methods of the visitor,
 such as the fireable method that will return a list of personnel eligible for termination of employment.
 
@@ -550,11 +550,11 @@ The GoF book says the Visitor pattern should, “Represent an operation to be pe
 5. The controller instructs the view to update and display the output appropriately, following the instructions that are given by the model
 
 ## Language specific Idioms
+
 ## Computer specific Idioms
+
 ## Organizational patterns
 
 ## Process patterns
 
 ## Analysis patterns
-
-
