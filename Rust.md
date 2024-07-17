@@ -71,6 +71,17 @@ others:
 * [tracing_jaeger](https://docs.rs/tracing-jaeger/latest/tracing_jaeger/)
 * [reactivemanifesto](https://www.reactivemanifesto.org/)
 
+TODO read:
+
+* [Run a Rust Container App](https://www.back4app.com/docs-containers/run-a-rust-container-app)
+* [A Novice’s Guide to Rust & Building Your Own Discord-like Application](https://medium.com/@abhishekranjandev/a-novices-guide-to-rust-building-your-own-discord-like-application-bcbb362a73d1)
+
+YouTube
+
+* [Option and Result](https://www.youtube.com/watch?v=f82wn-1DPas)
+  * conversion `.ok` `?` `.map`
+* [A Simpler Way to See Results](https://www.youtube.com/watch?v=s5S2Ed5T-dc)
+
 ### Vocabulary
 
 * adapter - produces a new iterator from the old iterator(Bal17,p98)
@@ -134,6 +145,8 @@ surrounding scope; it closes them in(Bal17,p94).
 * Iterators - An iterator is an object that returns the items of a collection in sequence, from the first to the last(Bal17, p95).
 * iterator adaptors - allow you to change iterators into different kinds of iterators[Methods that Produce Other Iterators](https://doc.rust-lang.org/book/ch13-02-iterators.html#methods-that-produce-other-iterators).
 * Method - a function in an 'impl struct' that has &self as first parameter(Bal17, p118)
+* module - a way to organize code within a crate (a Rust package or library).
+  * Modules help in breaking down the codebase into logical units, making it easier to manage, understand, and maintain.
 * Option - Option either contain a value or they don’t(Wol21,p33).
   * Rust option are an enumeration(Bal17,p80).
   * Option have two possible values:
@@ -172,6 +185,9 @@ surrounding scope; it closes them in(Bal17,p94).
   * cargo install cargo-edit
   * e.g. `cargo add clap postgres`
     * Adds the crate 'clap' and 'postgres'
+  * cargo add ratatui --features all-widgets
+    * Adds the ratatui create with
+  * cargo add opentelemetry_sdk --features metrics,rt-tokio
   * [cargo-edit source](https://github.com/killercup/cargo-edit)
   * commands:
     * add - add a crate to Cargo.toml
@@ -270,6 +286,26 @@ See: [Build and run single-file programs](https://users.rust-lang.org/t/announci
 * cargo install cargo-single
 * cargo single run single_file.rs
 
+### extract metadata from Cargo.toml using cargo
+
+#### Extract the crate name
+
+```bash
+cargo metadata --no-deps --format-version 1 | jq -r '.packages[].targets[].name'
+```
+
+#### Extract the crate version
+
+```bash
+cargo metadata --no-deps --format-version 1 | jq -r '.packages[].version'
+```
+
+#### Extract the target directory
+
+```bash
+cargo metadata --no-deps --format-version 1 | jq -r '.target_directory'
+```
+
 ## GMP - Good manufacturing process
 
 * it is nice to put the function main() at the start of the code to get a better overview.(Bal17,p51)
@@ -278,7 +314,8 @@ See: [Build and run single-file programs](https://users.rust-lang.org/t/announci
   * makes it harder to see where names are bound(Bal17,p168)
   * forward-incompatible, since new upstream exports can clash with
 existing names.(Bal17,p168)
-* `unwrap()` - In a production application and adhering to defensive coding practices, we would probably validate this instead of calling unwrap()(Hof19,p58).
+* `unwrap()` - Remove before takeoff
+  * In a production application and adhering to defensive coding practices, we would probably validate this instead of calling unwrap()(Hof19,p58).
 
 ### Makefile with rust
 
@@ -301,7 +338,16 @@ TARGET_DIRECTORY := $(shell cargo metadata --format-version 1 | jq | grep target
 
 * `cargo doc` to generate documentation
 
-## Unit testing
+## Testing
+
+There are two types of testing:
+
+* unit testing: the test code is put in same file as the rust code it is testing.
+* integration testing: tests the public API and that it all works together. Is put in the 'tests' directory.
+
+* [Test Organization](https://doc.rust-lang.org/book/ch11-03-test-organization.html)
+
+maybe junit module: [](https://crates.io/crates/junit-report)
 
 * The compiler ignores the test functions totally unless it's told to build in test mode. This can be achieved cargo test (which builds and runs the tests)(Kai17,p45).
 
@@ -330,6 +376,12 @@ assert!(a==b, "{} was not equal to {}", a, b);
   * `cargo test - - - -test-threads=1` - execute all tests in a single thread(Bal17,p60).
 * `cargo test it_works` - run the given test(Bal17,p60)
 
+### Integration testing
+
+#### integration testing with Cucumber
+
+* [Using cucmber for Rust](https://cucumber-rs.github.io/cucumber/current/writing/rule.html)
+
 ### Benchmarking
 
 See [The Rust Performance Book](https://nnethercote.github.io/perf-book/benchmarking.html)
@@ -345,12 +397,8 @@ lto = true
 
 ### Code coverage
 
-[Code coverage in Rust](https://blog.rng0.io/how-to-do-code-coverage-in-rust)
-
-### Telemetry
-
-* Shk19: Mastering Distributed Tracing {Yuri Shkuro} 2019
-* [Open Telemetry](https://docs.rs/opentelemetry-jaeger/latest/opentelemetry_jaeger/)
+* [Instrumentation-based Code Coverage](https://doc.rust-lang.org/rustc/instrument-coverage.html)
+* [Code coverage in Rust](https://blog.rng0.io/how-to-do-code-coverage-in-rust)
 
 ## base info
 
@@ -446,6 +494,8 @@ fn drop_doublequote(json_string: &str) -> String {
     chars.as_str()
 }
 ```
+
+TODO see the json spike for how to to this a different way...
 
 ### Error handling
 
@@ -850,7 +900,7 @@ struct Pair<T> {
 ```
 
 ```rust
-  let carb_options = ["2 rugbrød", "2 dl ris", "1 bagel", "1 tortilla", "3 dl pasta", "2 pandekager", "4 kartofler i æggestørrelse", "15 stk. pommes frites"];
+  let carb_options = ["2 dark bread", "2 dl rice", "1 bagel", "1 tortilla", "3 dl pasta", "2 pancakes", "4 potatpes egg size", "15 ps. pommes frites"];
   let mut rng = rand::thread_rng();
 
   match carb_options.choose(&mut rng) {
@@ -1190,7 +1240,11 @@ extern crate abc;
 * let - TODO
   * Rust allows us to use multiple let statements to create new variables with the same names as old variables, but we can't just assign a new value to an existing variable, unless that variable is mutable(Arb18.p30).
 * unwrap() - seems to be a chain of `ok().expect()`(Bal17,p83)
+  * if the result is Ok() return the value inside, otherwise panick.
+  * Do not use in production.
+  * See also expect(), which does the same but you can customize the panick message.
   * This unwraps a value Result, yielding the content of a value Ok (or of a value Some in the case of a value Option), but panics if the value is an Err (or a None for Option), with a panic message provided by the Err's value(Bal17,p83).
+  * unwrap_or(X) return X when the result is not Ok()
 * `..` - exclusive range, used in `for in`(Bal17,p86)
 * `...` - inclusive range, used in `match`(Bal17,p86)
 * `unimplemented!();` - use as a placeholde in code; the code compiles but panics at run-time(Bal17,p183).
@@ -1318,13 +1372,112 @@ library are resolved(Bal17,p210).
 
 ### Multithreading
 
-* stream - receiving data
-* sink - sending data
+* Future - trait that returns a result in the future and represents an operation that can't be
+completed immediately(Kol19,p96).
+  * has two outcome variants that are represented by the associated types Item and Error(Kol19,p96).
+  * has a poll method, which is what retrieves the result.
+    * This method will be called by a reactor until it returns Error or an Async::Ready value(Kol19,p96)
+      * Ready means the value is ready to use,
+      * Pending means the value is not yet available and will be ready later.
+  * Future is used for a similar purpose to Result.
+    * Unlike Result, however, Future is a trait, which means the implementation is not specified and many types can implement it.
+    * A useful feature is the FutureExt trait which can be implemented for all the Future instances.
+* mpsc - multi-producer single-consumer(Kol19, p94)
 * ordering - (Bos23,p 52)
   * It seems like it refers to the order of execution, possibly between threads?
   * relaxed memory ordering - there are no other happens-before relationships(Bos32,52)
   * While atomic operations using relaxed memory ordering do not provide any happens-before relationship, they do guarantee a total modification order of each individual atomic variable(Bos32,54).
     * This means that all modifications of the same atomic variable happen in an order that is the same from the perspective of every single thread(Bos32,54).
+* reactive -
+* reactor -
+* reunite - reunite a SplitSink and SplitStream, created by `split`(Kol19, p98)
+* spsc - Single-Producer Single-Consumer(Kol19, p98)
+* sink - sending data. similar to Stream, but works in the opposite direction.
+  * It contains two associated types—SinkItem and SinkError.
+* split - get an instance of Sink attached to a stream. This call returns a tuple with both SplitSink and SplitStream objects(kol19, p98).
+* stream - receiving data; a trait that represents a sequence of deferred items.
+  * It works in a similar way to the Iterator trait, but it uses the poll method to get the next Item or to return Error in the case of failure(Kol19,p97).
+  * The stream can either be incoming data from a socket or data that can be read from a file.
+  * Stream can be converted to Future and vice versa if the Future instance returns a Stream.
+
+* Rust implements asynchronous programming using a feature called async/await
+  * Functions that perform asynchronous operations are labeled with the async keyword.
+  * It seems that the function marked with `async` arent executed until we call  `await` on the async function.
+  * Any calls to .await within the async fn yield control back to the thread.
+  * The return value of an async fn is an anonymous type that implements the Future trait.
+* An async fn is used as we want to enter an asynchronous context. [see](https://tokio.rs/tokio/tutorial/hello-tokio)
+  * However, asynchronous functions must be executed by a runtime.
+  * The runtime contains the asynchronous task scheduler, provides evented I/O, timers, etc.
+  * The runtime does not automatically start, so the main function needs to start it.
+  * The #[tokio::main] function is a macro. It transforms the async fn main() into a synchronous fn main() that initializes a runtime instance and executes the async main function.
+
+#### multthreading with Tokio
+
+[Tokie tutorial](https://tokio.rs/tokio/tutorial/spawning)
+
+* Tasks are the unit of execution managed by the scheduler.
+  * Spawning the task submits it to the Tokio scheduler, which then ensures that the task executes when it has work to do.
+  * The spawned task may be executed on the same thread as where it was spawned, or it may execute on a different runtime thread.
+  * The task can also be moved between threads after being spawned.
+  * Tokio tasks are very lightweight, they require only a single allocation and 64 bytes of memory.
+  * spawned task must not contain any references to data owned outside the task.
+  * [current_thread](https://docs.rs/tokio/1.34.0/tokio/runtime/struct.Builder.html#method.new_current_thread) runtime flavor is a lightweight, single-threaded runtime.
+* data shared between tasks must be  shared using synchronization primitives such as Arc.
+* Send -
+  * Tasks are Send when all data that is held across .await calls is Send.
+    * If a variable is created berfore `.await()` and used after then the variable must have the same persistance as the task.
+      * I'm guessing with the `'static` concept???
+* Share data between tasks
+  * Guard the shared state with a Mutex.
+    * used for simple data
+  * Spawn a task to manage the state and use message passing to operate on it.
+    * for things that require asynchronous work such as I/O primitives.
+  * [Arc](https://doc.rust-lang.org/rust-by-example/std/arc.html) - Atomically Reference Counted.
+    * When shared ownership between threads is needed, Arc can be used.
+    * This struct, via the Clone implementation can create a reference pointer for the location of a value in the memory heap while increasing the reference counter.
+  * std::sync::Mutex - synchronous mutex. Will block the current thread when waiting to acquire the lock.
+    * This, in turn, will block other tasks from processing.
+    * TODO how?
+    * As a rule of thumb, using a synchronous mutex from within asynchronous code is fine as long as contention remains low and the lock is not held across calls to .await
+  * tokio::sync::Mutex - async mutex. A mutex that is locked across calls to .await. [See](https://tokio.rs/tokio/tutorial/shared-state)
+    * switching to tokio::sync::Mutex usually does not help as the asynchronous mutex uses a synchronous mutex internally.
+  * If contention on a synchronous mutex becomes a problem, consider:
+    * Switching to a dedicated task to manage state and use message passing.
+    * Shard the mutex.
+    * Restructure the code to avoid the mutex.
+* Sync - Types that can be concurrently accessed through immutable references are Sync. [](https://tokio.rs/tokio/tutorial/async)
+  * [Extensible Concurrency with the Sync and Send Traits](https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html)
+
+* operations/calls
+  * The select! macro can handle more than two branches. The current limit is 64 branches.
+    * You can mix channel and TCP ocnnections and more.[](https://tokio.rs/tokio/tutorial/select)
+  * wake
+  * poll
+  * spawn
+  * await
+
+#### Channels for sending messages
+
+* As a rule, channels are a one-way interaction primitive.
+  * A channel has a sender to send messages and a receiver to extract messages.
+  * Internally, a channel works as an array or list that is protected from data races (when two or more threads try to write the same memory
+cell) using an atomic flag or lock-free data types(Kol19,p98).
+* [Tokio channels](https://tokio.rs/tokio/tutorial/channels)
+  * broadcast: multi-producer, multi-consumer. Many values can be sent. Each receiver sees every value.
+  * mpsc: multi-producer, single-consumer channel. Many values can be sent.
+  * oneshot: single-producer, single consumer channel. A single value can be sent.
+    * completes immediately and does not require an .await. This is because send on a oneshot channel will always fail or succeed immediately without any form of waiting.
+  * watch: single-producer, multi-consumer. Many values can be sent, but no history is kept. Receivers only see the most recent value.
+  * The channel is created with a capacity of 32.
+    * Once the 32 messages are stored in the channel, calling send(...).await will go to sleep until a message has been removed by the receiver.
+
+#### Threaded IO
+
+* [Allocating a buffer](https://tokio.rs/tokio/tutorial/io)
+  * A stack buffer is explicitly avoided.
+  * Because of this, it is usually more efficient to use a dedicated allocation for the buffer.
+  * Forgetting to break from the read loop usually results in a 100% CPU infinite loop situation.
+* Forgetting to wake a task after returning Poll::Pending is a common source of bugs. [](https://tokio.rs/tokio/tutorial/async)
 
 ## Best practices
 
@@ -1372,6 +1525,8 @@ use std::io::Write;
 * Minidom requires: an `xmlns=""` present, at least on the root Element.
 * Mindom will fail if it sees `<!--`, even if that is inside a valid `<comment></comment>` tag set (hmmm)
 
+* cargo add minidom
+
 Example:
 
 ```rust
@@ -1393,6 +1548,122 @@ fn main() {
     println!("DDD SVG base unit: {}", base_unit_in_svg);
 }
 ```
+
+### JSON files
+
+* cargo add serde --features derive
+  * the 'derive' is for creating structs used for json data
+* cargo add serde_json
+
+#### Read json file and operate on the data
+
+```rust
+use serde_json::Value;
+use std::fs;
+
+fn main() {
+    let file_path = "sample.json";
+    let data = fs::read_to_string(file_path).expect("Unable to read file");
+
+    // Parse the JSON string into the generic Value type
+    let root: Value = serde_json::from_str(&data).expect("Error parsing JSON");
+
+    // Example of accessing the meta and data fields
+    // the '.as_str().unwrap()' is to get rid of the quotes around the string, as you see around the date
+    println!("Metadata: Date - {}, Version - {}", root["meta"]["date"], root["meta"]["version"].as_str().unwrap());
+    for person in root["data"].as_array().unwrap() {
+        println!("{:?}", person);
+    }
+    println!("First persons name: {}", root["data"][0]["name"].as_str().unwrap());
+}
+```
+
+output:
+
+```text
+Metadata: Date - "2024-07-15", Version - 0.1.0
+Object {"age": Number(30), "city": String("New York"), "name": String("John Doe")}
+Object {"age": Number(25), "city": String("Los Angeles"), "name": String("Jane Doe")}
+First persons name: John Doe
+```
+
+json:
+
+```json
+{
+    "meta": {
+        "date": "2024-07-15",
+        "version": "0.1.0"
+    },
+    "data": [
+        {
+            "name": "John Doe",
+            "age": 30,
+            "city": "New York"
+        },
+        {
+            "name": "Jane Doe",
+            "age": 25,
+            "city": "Los Angeles"
+        }
+    ]
+}
+```
+
+#### Read json file into struct
+
+```rust
+use serde::{Deserialize, Serialize};
+use std::fs;
+
+// Define structs to match the JSON structure
+#[derive(Serialize, Deserialize, Debug)]
+struct Root {
+    meta: Meta,
+    data: Vec<Person>,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+struct Meta {
+    date: String,
+    version: String,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+struct Person {
+    name: String,
+    age: u8,
+    city: String,
+}
+fn main() {
+    let file_path = "sample.json";
+    let data = fs::read_to_string(file_path).expect("Unable to read file");
+
+    // Parse the JSON string into the generic Value type
+    let root: Root = serde_json::from_str(&data).expect("Error parsing JSON");
+
+    // Example of accessing the meta and data fields
+    println!("Metadata: Date - {}, Version - {}", root.meta.date, root.meta.version);
+    // Please note that the 'for person in &root.data' is a reference to the vector,
+    //   so the original vector is not moved and you can use the vector again
+    for person in &root.data {
+        println!("{:?}", person);
+    }
+    let second_person = &root.data[1];
+    println!("Second persons name: {}", second_person.name);
+}
+```
+
+output:
+
+```text
+Metadata: Date - 2024-07-15, Version - 0.1.0
+Person { name: "John Doe", age: 30, city: "New York" }
+Person { name: "Jane Doe", age: 25, city: "Los Angeles" }
+First persons name: Jane Doe
+```
+
+json file: see above
 
 ### Environment variables
 
@@ -1452,6 +1723,11 @@ if log_enabled!(Debug) {
 ### Network serialsation
 
 * serde crate(Kol19,p72)
+
+### websocket networking
+
+* [tokio-tungstenite](https://github.com/snapview/tokio-tungstenite)
+* [A Novice’s Guide to Rust & Building Your Own Discord-like Application](https://medium.com/@abhishekranjandev/a-novices-guide-to-rust-building-your-own-discord-like-application-bcbb362a73d1)
 
 ## Application observation
 
@@ -1581,6 +1857,74 @@ lazy static to create a globally available instance of the GameEngine struct. Th
 * [The Truth about Rust/WebAssembly Performance](https://www.youtube.com/watch?v=4KtotxNAwME)
 * [egui: an easy-to-use GUI in pure Rust](https://github.com/emilk/egui)
 
+### webasembly gui - leptos
+
+The learning curve was too steep for me. I switched to egui.
+
+* rustup toolchain install nightly
+* rustup target add wasm32-unknown-unknown
+* rustup default nightly
+* cd ~/source
+* `git clone https://github.com/leptos-rs/leptos.git`
+* cd leptos/examples
+* cargo install --force cargo-make
+* cargo install --locked trunk
+* cd ~/source/leptos/example
+* cargo make start animated_show
+* cargo make ci
+
+#### Component
+
+* Components are the basic unit of composition and design in Leptos as well as most frameworks[](https://book.leptos.dev/view/01_basic_component.html)
+  * a componnet represent a section of the DOM, with self-contained, defined behavior.
+
+Defining a component:
+
+```rust
+#[component]
+fn App() -> impl IntoView {
+  // component body
+  ...
+}
+```
+
+* #[component] annotates a function so it can be used as a component in your Leptos application.
+* a componen is a function,
+  * that function can have zero or more arguments
+    * gathered together into a single props struct which is built by the view macro as needed.
+  * the function returns `impl IntoView`
+    * an opaque type that includes anything you could return from a Leptos view
+* the component body - run once, not a render function that reruns multiple times.
+* signal, the basic unit of reactive change and state management in Leptos.
+  * `let (count, set_count) = create_signal(0);`
+    * seems like 'count' is the getter
+    * 'set_count' is the setter?
+* Leptos defines user interfaces using a JSX-like format via the view macro.
+* derived signals -
+
+## GUI
+
+* [egui: an easy-to-use GUI in pure Rust](https://github.com/emilk/egui)
+* [git - eframe: the egui framework](https://github.com/emilk/egui/tree/master/crates/eframe)
+
+* sudo apt-get install libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev
+* cargo add egui
+* cargo add eframe
+
+## TUI
+
+### Ratatui
+
+* [Ratatui book](https://ratatui.rs/installation/)
+* [ratatui hello world](https://ratatui.rs/tutorials/hello-world/)
+
+#### Create a new ratatui project
+
+* cargo new PROJECT_NAME
+* cd PROJECT_NAME
+* cargo add ratatui --features all-widgets
+* cargo add crossterm
+
 ## Troubleshooting
 
 ### Troubleshooting compiler error
@@ -1629,6 +1973,18 @@ sh: create-wasm-app: not found
 / # git
 ```
 
+#### error: failed to run custom build command for `atk-sys v0.15.1`
+
+See: [error](https://stackoverflow.com/questions/68525718/cargo-error-failed-to-run-custom-build-command-for-atk-sys-v0-10-0)
+
+* `sudo apt-get install librust-atk-dev`
+
+#### error: failed to run custom build command for `gdk-sys v0.15.1`
+
+see: fixed by chatgpt
+
+* `sudo apt-get install libgtk-3-dev`
+
 ## XXX TRAINING
 
 hashmaps
@@ -1649,6 +2005,7 @@ See: [official rust docker image](https://hub.docker.com/_/rust)
 ### Rest service
 
 * [hyper](https://crates.io/crates/hyper)
+* [Hyper guides](https://hyper.rs/guides/1/)
 
 ### AMQP Message brokering
 
@@ -1659,8 +2016,81 @@ See: [official rust docker image](https://hub.docker.com/_/rust)
 * [lapin](https://crates.io/crates/lapin)
 * [amiquip](https://crates.io/crates/amiquip) - seems to have gone stale.
 
-### jaeger
+### Telemetry
 
+* [OpenTelemetry and Jaeger](https://signoz.io/blog/opentelemetry-vs-jaeger/)
+* [tracing-grpc](https://opentelemetry.io/docs/instrumentation/rust/)
+* Shk19: Mastering Distributed Tracing {Yuri Shkuro} 2019
+* [Open Telemetry](https://docs.rs/opentelemetry-jaeger/latest/opentelemetry_jaeger/)
+* [A language-specific implementation of OpenTelemetry in Rust](https://opentelemetry.io/docs/instrumentation/rust/)
 * [jaeger](https://crates.io/crates/opentelemetry-jaeger)
+
+* aggregation - the formation of a number of things into a cluster.
+
+* Trace - follow execution events from a single operation accros functions and services.
+* [Metrics](https://opentelemetry.io/docs/specs/otel/overview/#metric-signal)
+  * [Measure](https://opentelemetry.io/docs/specs/otel/overview/#measure) - is identified by name, description and a unit of values.
+  * [Measurement](https://opentelemetry.io/docs/specs/otel/overview/#measurement) - describes a single value to be collected for a Measure.
+    * TODO Is this just the actual value???
+  * The base class for all types of pre-aggregated metrics is called Metric. TODO what does this mean???
+* Span - represents an operation within a transaction [see](https://opentelemetry.io/docs/specs/otel/overview/#spans)
+  * operation name - TODO how
+  * timestamps for start and finish.
+  * attributes - key-value pair list.
+  * Events - TODO what is this???
+  * Parent span identifier.
+  * Links to cusally-related spans via SpanContext. TODO what is this?
+  * SpanContext - Represents all the information that identifies Span in the Trace.
+    * information required to reference a Span.
+    * TraceId - worldwide unique
+    * SpanId - globally unique
+    * TraceFlags -
+    * Tracestate - [TODO What is this???](https://www.w3.org/TR/trace-context/#tracestate-header)
+* [Metrics](https://opentelemetry.io/docs/specs/otel/overview/#measurement) -
+  * counter -
+  * gauge -
+  * TODO what do these mean:
+    * even model
+    * in-flight data model
+    * TimeSeries model
+  * All exporters consume data from Metrics Data Model via a Metric Producer interface defined in OpenTelemetry SDK.
+  * code dealing with Metrics should avoid validation and sanitization of the Metrics data.
+    * Instead, pass the data to the backend, rely on the backend to perform validation, and pass back any errors from the backend.
+    * TODO see [Metrics data model](https://opentelemetry.io/docs/specs/otel/metrics/data-model/)
+* [Logging](https://opentelemetry.io/docs/specs/otel/overview/#measurement)
+  * [Log dat amodel](https://opentelemetry.io/docs/specs/otel/logs/data-model/)
+* [Baggage](https://opentelemetry.io/docs/specs/otel/overview/#baggage-signal) - simple mechanism for propagating name/value pairs.
+  * intended for indexing observability events in one service with attributes provided by a prior service in the same transaction.
+* Resources - captures information about the entity for which telemetry is recorded.
+  * For example, metrics exposed by a Kubernetes container can be linked to a resource that specifies the cluster, namespace, pod, and container name.
+* [Context](https://opentelemetry.io/docs/specs/otel/context/) - an object that contains the information for the sending and receiving service (or execution unit) to correlate one signal with another.
+  * carries execution-scoped values across API boundaries and between logically associated execution units.
+  * MUST be immutable, and its write operations MUST result in the creation of a new Context containing the original values and the specified values updated.
+* [Concern](https://en.wikipedia.org/wiki/Concern_(computer_science)) - a particular set of information that has an effect on the code of a computer program.
+* [cross-cutting concern](https://en.wikipedia.org/wiki/Cross-cutting_concern) - a piece of software which is mixed into many other pieces of software in order to provide value.
+  * by their very nature, violate a core design principle – separation of concerns.
+  * traces and metrics.
+* [propagator](https://opentelemetry.io/docs/specs/otel/overview/#propagators) - serialize and deserialize cross-cutting concern values such as Spans (usually only the SpanContext portion) and Baggage
+  * TextMapPropagator - seems to be the only one right now(2023)
+* [propagation](https://opentelemetry.io/docs/concepts/context-propagation/#propagation) - mechanism that moves context between services and processes. It serializes or deserializes the context object and provides the relevant information to be propagated from one service to another.
+  * Propagation is usually handled by instrumentation libraries and is transparent to the user, but in the event that you need to manually propagate context, you can use Propagation APIs.
+* [Resources](https://opentelemetry.io/docs/specs/otel/overview/#resources) - captures information about the entity for which telemetry is recorded. For example, metrics exposed by a Kubernetes container can be linked to a resource that specifies the cluster, namespace, pod, and container name.
+* [Context Propagation](https://opentelemetry.io/docs/specs/otel/overview/#context-propagation)
+  * TODO is this it? underlying Context mechanism for storing state and accessing data across the lifespan of a distributed transaction
+* [Instrumentation Libraries](https://opentelemetry.io/docs/specs/otel/overview/#instrumentation-libraries) - enables OpenTelemetry observability for another library
+  * See also [Instrumentation Library](https://opentelemetry.io/docs/specs/otel/glossary/#instrumentation-library)
+
+* [Collector](https://opentelemetry.io/docs/specs/otel/overview/#collector) - a set of components that can collect traces, metrics and eventually other telemetry data.
+  * TODO I think this is server that handles the data and sends them on.
+* OpenTelemetry client - TODO what is this?
+  * Is a client the crates used for getting opentelemetry into the user application? [Versioning and stability for OpenTelemetry clients](https://opentelemetry.io/docs/specs/otel/versioning-and-stability/)
+
+#### first demo
+
+* docker run --name jaeger --rm -d -p6831:6831/udp -p6832:6832/udp -p16686:16686 -p14268:14268 jaegertracing/all-in-one:latest
+* docker run --rm -it --link jaeger -p8080-8083:8080-8083 jaegertracing/example-hotrod:1.6 all --jaeger-agent.host-port=jaeger:6831
+* Access websites
+  * [local jaeger](http://localhost:16686)
+  * [HotROD demo](http://0.0.0.0:8080/)
 
 ### prometheus

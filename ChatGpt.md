@@ -9,6 +9,7 @@
 ### Vocabulary
 
 * dall-e - generate and edit images given natural language prompt
+* GPT - Generative Pre-trined Transformer. Created by OpenAI.
 * gpt-4 - understand and generate natural language
 * gpt-3.5 - understand and generate natural language
 * temperature - how random the respons is. 0.2 focused/deterministic, 0.8 more random. Default 1.

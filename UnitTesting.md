@@ -1,6 +1,7 @@
 # Introduction
 
 ## References
+
 * http://stackoverflow.com/questions/7922289/googletest-vs-cppunit-the-facts
 * https://en.wikipedia.org/wiki/List_of_unit_testing_frameworks#C.2B.2B
 * https://github.com/google/googletest
@@ -15,31 +16,32 @@
     * https://en.wikipedia.org/wiki/Coccinelle_%28software%29
 
 ## Tools
+
 * Unit test
 * QuickCheck
 * coverage
 * reporting
-   * Corberture
-   * TestNG
+  * Corberture
+  * TestNG
 
+### CxxTest
 
-# CxxTest
-* http://cxxtest.com/
+* [CxxTest](http://cxxtest.com/)
 
+### gcov
 
-# gcov
-* https://gcc.gnu.org/onlinedocs/gcc/Invoking-Gcov.html
-* http://gcovr.com/
-* http://gcovr.com/guide.html
+* [](https://gcc.gnu.org/onlinedocs/gcc/Invoking-Gcov.html)
+* [](http://gcovr.com/)
+* [](http://gcovr.com/guide.html)
 
 gcovr -r . --xml-pretty
 
 gcovr -r . -s --exclude *.h --exclude runner.cpp
 
+## Troubleshooting
 
-# Troubleshooting
+### Troubleshooting cxxtest
 
-## Troubleshooting cxxtest
+#### expected initializer before ‘suite_ParserTestSuite’
 
-####  expected initializer before ‘suite_ParserTestSuite’
 There was a ';' missing at the end of the 'Class' definition in the .h file.

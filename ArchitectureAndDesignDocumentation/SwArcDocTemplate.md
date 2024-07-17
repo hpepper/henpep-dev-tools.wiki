@@ -56,9 +56,8 @@ things, as properties.
 
 #### Description of the Relations and their properties
 
-Each view has a specific type of relation that it depicts among the elements
-in that view. However, if the primary presentation does not show all the relations or if there are exceptions to what
-is depicted in the primary presentation, this section will record that information.
+Each view has a specific type of relation that it depicts among the elements in that view.
+However, if the primary presentation does not show all the relations or if there are exceptions to what is depicted in the primary presentation, this section will record that information.
 
 #### Description of the Element interface
 
@@ -67,9 +66,8 @@ This section is where element interfaces are documented.
 
 #### Description of the Element behavior
 
-Some elements have complex interactions with their environment and for purposes of un-
-derstanding or analysis, the element’s behavior is documented. The behavior of elements is specified in component-
-and-connector views in (TODO C Provide the actual references here:)Volume II, Chapters 5, 6, and 7.
+Some elements have complex interactions with their environment and for purposes of understanding or analysis, the element’s behavior is documented.
+The behavior of elements is specified in component-and-connector views in (TODO C Provide the actual references here:)Volume II, Chapters 5, 6, and 7.
 
 #### Description of the Variability guide
 
@@ -77,9 +75,9 @@ showing how to exercise any variation points that are a part of the architecture
 
 #### Description of the Architecture background
 
-explaining why the design reflected in the view packet came to be. The goal of this
-section is to explain why the design is as it is and to provide a convincing argument that it is sound. Architecture
-background includes
+explaining why the design reflected in the view packet came to be.
+The goal of this section is to explain why the design is as it is and to provide a convincing argument that it is sound.
+Architecture background includes TODO finish this
 
 #### Description of the Design rationale
 
@@ -109,14 +107,11 @@ of reference, the architect is assuming that is sufficient, and that alternative
 
 #### Description of the Other information
 
-This section includes nonarchitectural and organization-specific information. will usually in-
-clude management or configuration control information, change histories, bibliographic references or lists of useful
-companion documents, mapping to requirements, and the like.
+This section includes nonarchitectural and organization-specific information. will usually include management or configuration control information, change histories, bibliographic references or lists of useful companion documents, mapping to requirements, and the like.
 
 #### Description of the Related view packets
 
-This section will name other view packets that are related to the one being described in a
-parent/child or sibling capacity.
+This section will name other view packets that are related to the one being described in a parent/child or sibling capacity.
 
 ### UML notation used in this document
 
@@ -125,17 +120,16 @@ TODO C Also include a description of the UML used in this document.
 ### Mapping between views
 
 This section establishes the relationship between corresponding elements and structures that appear in different views
-in part (TODO V Provide reference to the correct part). Not all pairwise view combinations have a mapping in this
-section, and not every element is mapped. The emphasis is on mappings that provide useful insights. The following
-table summarizes the mappings in this chapter. The table cells tell which section contains a mapping between the
-corresponding views on the cell’s row and column header.
+in part (TODO V Provide reference to the correct part).
+Not all pairwise view combinations have a mapping in this section, and not every element is mapped.
+The emphasis is on mappings that provide useful insights.
+The following table summarizes the mappings in this chapter.
+The table cells tell which section contains a mapping between the corresponding views on the cell’s row and column header.
 
 ### Rationale, Background, and Design Constraints
 
-The following records those contextual and requirements aspects that were the primary motivators behind the major
-architectural decisions.
-There were, of course, a large number of specific requirements that had to be satisfied, but these are the major
-ones that had profound architectural influence.
+The following records those contextual and requirements aspects that were the primary motivators behind the major architectural decisions.
+There were, of course, a large number of specific requirements that had to be satisfied, but these are the major ones that had profound architectural influence.
 
 #### Why the architecture is the way it is
 
@@ -180,8 +174,8 @@ TBD
 
 ## Directory
 
-The directory is an index of all the elements, relations, and properties that appear in any of the views. This index is
-intended to help a reader find all places where a particular kind of element, relation, or property is used.
+The directory is an index of all the elements, relations, and properties that appear in any of the views.
+This index is intended to help a reader find all places where a particular kind of element, relation, or property is used.
 
 ## Module decomposition style
 
@@ -191,8 +185,15 @@ TODO state the purpose of the element
 
 #### 1.1.y: Primary presentation
 
-TODO Graphical presentation
-TODO textual presentation
+```mermaid
+  graph LR;
+      A[ALPHA]-->BRAVO;
+      A-->CHARLIE;
+      A-->DELTA;
+```
+
+* ALPHA
+  * BRAVO - For handling xxx
 
 #### 1.1.y: Context diagram
 
@@ -270,6 +271,92 @@ TODO textual presentation
 
 ### Module Uses view packet 1.2.y: Z
 
+TODO state the purpose of the element
+
+#### 1.2.y: Primary presentation
+
+```mermaid
+  graph LR;
+      A[ALPHA]-->BRAVO;
+      A-->CHARLIE;
+      A-->DELTA;
+```
+
+* ALPHA
+  * BRAVO - uses for xxx
+
+#### 1.2.y: Context diagram
+
+```mermaid
+  graph TD;
+      B[Adjacent1]---|connect info|A((The Work));
+      C[Adjacent2]---A;
+```
+
+| Entity      | Type      | Description | Reference |
+| ----------- | --------- | ----------- | --------- |
+|        |             |                       |                     |
+|        |             |                       |                     |
+|        |             |                       |                     |
+
+#### 1.2.y: Element catalog - Elements and their properties
+
+* ELEMENT_NAME
+  * Name
+  * Responsibility:
+  * Visibility of interfaces:
+
+#### 1.2.y: Element catalog - Relations and their properties
+
+#### 1.2.y: Element catalog - Element interfaces section
+
+#### 1.2.y: Element catalog - Element behavior
+
+#### 1.2.y: Variability guide
+
+* ELEMENT_NAME
+  * Description: ?
+  * Optional/Mandatory
+    * (default_value_if_optional)
+  * Binding time for variation decision: Deployment, Program write time, Compile time, Link time, Program start-up time, Runtime
+  * When to use:
+  * Downside:
+  * Relevant files:
+  * Affected components:
+
+#### 1.2.y: Architecture background - Design rationale
+
+* Status : proposed/accepted/superseded
+* Desciption:
+* Reasoning:
+* consequences:
+
+| Option | Eval1 | Eval2 | Eval3 | Eval4 | Eval5 | Eval6 |
+| ------ | ----- | ----- | ----- | ----- | ----- | ----- |
+|        |       |       |       |       |       |       |
+|        |       |       |       |       |       |       |
+|        |       |       |       |       |       |       |
+|        |       |       |       |       |       |       |
+
+* Option-X:
+  * description
+
+#### 1.2.y: Architecture background - Result of Analysis
+
+#### 1.2.y: Architecture background - Assumptions
+
+#### 1.2.y: Glossary of terms
+
+#### 1.2.y: Other information
+
+#### 1.2.y: Rationale
+
+#### 1.2.y: Related views
+
+* Parent:
+* Siblings:
+* Children:
+
 ## Module Generalization style
 
 ### Module Generalization view packet 1.3.y: Z
@@ -294,7 +381,15 @@ TODO state the purpose of the element
 
 #### 2.1.y: Primary presentation
 
-TODO Graphical presentation
+```mermaid
+  graph LR;
+      GameClient---|json|EdgeConnector;
+      EdgeConnector---|json|SessionManager;
+```
+
+* TODO on this level is it the protocol or the content being shown?
+  * I think the content and then the protocol in the context diagram
+
 TODO textual presentation
 
 #### 2.1.y: Context diagram
@@ -320,6 +415,8 @@ TODO textual presentation
 
 #### 2.1.y: Element catalog - Element interfaces section
 
+#### 2.1.y: Element catalog - Element behavior
+
 #### 2.1.y: Variability guide
 
 * ELEMENT_NAME
@@ -331,6 +428,31 @@ TODO textual presentation
   * Downside:
   * Relevant files:
   * Affected components:
+
+#### 2.1.y: Architecture background - Design rationale
+
+* Status : proposed/accepted/superseded
+* Desciption:
+* Reasoning:
+* consequences:
+
+| Option | Eval1 | Eval2 | Eval3 | Eval4 | Eval5 | Eval6 |
+| ------ | ----- | ----- | ----- | ----- | ----- | ----- |
+|        |       |       |       |       |       |       |
+|        |       |       |       |       |       |       |
+|        |       |       |       |       |       |       |
+|        |       |       |       |       |       |       |
+
+* Option-X:
+  * description
+
+#### 2.1.y: Architecture background - Result of Analysis
+
+#### 2.1.y: Architecture background - Assumptions
+
+#### 2.1.y: Glossary of terms
+
+#### 2.1.y: Other information
 
 #### 2.1.y: Rationale
 

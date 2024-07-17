@@ -9,8 +9,7 @@
 ### Vocabulary
 
 * speed - how fast you are traveling
-* velocity - speed in a given direction 
-
+* velocity - speed in a given direction
 
 * keep variable scope as narrow as possible, to have fewer places to keep in the head, while working with the code(Nys14, 114)
 
@@ -28,7 +27,6 @@ Replacement for the Singleton:
   * Get it from something already global(Nys14, 116)
   * Get it from a service locator(Nys14, 117)
 
-
 When the class interacts with an external system that maintains its own global state(Nys14, 99).
 
 ---
@@ -42,6 +40,4 @@ makes a lot more sense to say a Player class has a Jetpack class, and therefore,
 Player class should have a member variable of type Jetpack with no inheritance;
 this is known as containment p61
 
-
 * If your core loop involves calling a virtual function many times per second, the performance penalties can add up.
-

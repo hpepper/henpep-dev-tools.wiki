@@ -28,6 +28,7 @@ it, maintain it, and build a system from(Cle02,p20)
 * Bas03: Software Architecture in Practice, Second Edition, ISBN: 0-321-15495-9
 * Cle02: Documenting Software Architectures: Views and Beyond, ISBN: 0-201-70372-6
 * Cle11: Documenting Software Architectures - Views and Beyond - Second Edition, ISBN 978-0-321-55268-6
+* [Examples and templates](https://wiki.sei.cmu.edu/confluence/display/SAD)
 
 ### Vocabulary
 
@@ -148,19 +149,19 @@ The three viewtypes: "module, C&C, and allocation" represent the three perspecti
 
 Adopted from Cle03:
 
-Stakeholder           | M-Dec | M-Uses | M-Layer | M-Gen  | C&C | A-Depl | A-Imp
---------------------  | ----- | ------ | ------- | ------ | --- | ------ | --------
-Projet Manager        | s     | s      | s       |        |     | d      |
-Dev team              | d     | d      | d       |        | d   | s      | s
-Test and Integration  |       | d      |         |        | s   | s      | s
-Maintainer            | d     | d      | d       |        | d   | s      | s
-Prod line app bld     |       | d      | o       |        | s   | s      | s
-Customer              |       |        |         |        | s   | o      |
-End user              |       |        |         |        | s   | s      |
-Analyst               | d     | d      | d       | s      | d   |        |
-Infrastructure supp   | s     | s      | s       | s      | d   |        |
-New stakeholder       | x     | x      | x       |        | x   | x      | x
-Architect             | d     | d      | d       |        | d   | d      | s
+Stakeholder           | M-Decomp | M-Uses | M-Layer | M-Gen  | C&C | A-Depl | A-Imp
+--------------------  | -------- | ------ | ------- | ------ | --- | ------ | --------
+Projet Manager        | s        | s      | s       |        |     | d      | .
+Dev team              | d        | d      | d       |        | d   | s      | s
+Test and Integration  |          | d      |         |        | s   | s      | s
+Maintainer            | d        | d      | d       |        | d   | s      | s
+Prod line app bld     |          | d      | o       |        | s   | s      | s
+Customer              |          |        |         |        | s   | o      | .
+End user              |          |        |         |        | s   | s      | .
+Analyst               | d        | d      | d       | s      | d   |        | .
+Infrastructure supp   | s        | s      | s       | s      | d   |        | .
+New stakeholder       | x        | x      | x       |        | x   | x      | x
+Architect             | d        | d      | d       |        | d   | d      | s
 
 * d: detailed information
 * s: some details
@@ -214,11 +215,11 @@ See:[ContextModel]
 
 Create a table with a description of the Entities of the ContextDiagram
 
-| Entity      | Type      | Description | Reference |
-| ----------- | --------- | ----------- | --------- |
-|        | Adjacant       |                       |                     |
-|        | TheWork        |                       |                     |
-|        | Connector      |                       |                     |
+Entity      | Type      | Description | Reference
+----------- | --------- | ----------- | ---------
+x           | Adjacant  |                       | X
+x           | TheWork   |                       | X
+x           | Connector |                       | X
 
 * Description: Short description of the Entity.
 * Entity: Name of the entity.
@@ -538,11 +539,13 @@ Information in this section is, strictly speaking, not architectural. Neverthele
 
 * module/component description - Module
 * protocols - C&C
+* Message Sequence Charts - (Cle03,ch8,p194)
+  * behavior section of the relevant view
 
 ### Module styles
 
 * Decomposition - presents the functionality of a system understanable modules that grows ever more detailed as you dive deeper.
-* Uses - Show what a module requeires to operate correctly.
+* Uses - Show what a module requires to operate correctly.
 * Generalization -
 * Layered - used to describe the allowed-to-use relation in a restricted fashion between groups of modules called layers(Cle11,p65)
 * Aspect - describe particular modules called aspects that are responsible for crosscutting concerns(Cle11,p65)
@@ -591,8 +594,11 @@ Information in this section is, strictly speaking, not architectural. Neverthele
 #### OLD CnC styles
 
 * communicating-processes
-  * the interaction of concurrently executing components through various connector mechanisms. Examples of the connector mechanisms are synchronization, message passing, data exchange, start, stop, and so forth(,103).
-  * The units here are processes or threads that are connected with each other by communication, synchronization, and/or exclusion operations. The relation in this (and in all component- and-connector structures) is attachment, showing how the components and connectors are hooked together. The process structure is important in helping to engineer a system’s execution performance and availability(Bas03,38).
+  * the interaction of concurrently executing components through various connector mechanisms.
+    * Examples of the connector mechanisms are synchronization, message passing, data exchange, start, stop, and so forth(,103).
+  * The units here are processes or threads that are connected with each other by communication, synchronization, and/or exclusion operations.
+  * The relation in this (and in all component- and-connector structures) is attachment, showing how the components and connectors are hooked together.
+  * The process structure is important in helping to engineer a system’s execution performance and availability(Bas03,38).
 * Concurrency - This component-and-connector structure allows the architect to determine opportunities for parallelism and the locations where resource contention may occur(Bas03,38).
   * The units are components and the connectors are "logical threads."(Bas03,38)
     * A logical thread is a sequence of computation that can be allocated to a separate physical thread later in the design process(Bas03,38).

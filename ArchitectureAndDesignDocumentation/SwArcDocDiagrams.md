@@ -34,12 +34,17 @@ flowchart TD
 
 ### Message sequence chart
 
+[equence diagrams](https://mermaid.js.org/syntax/sequenceDiagram.html)
+
 ```mermaid
 sequenceDiagram
+    participant Alice
     Alice->>John: Send message
     John-->>Alice: reply message
     Alice-)John: big arrow message
 ```
+
+The 'participant XXX' is used if you want XXX to be first but XXX is not the first to send a message.
 
 ### class diagram
 
