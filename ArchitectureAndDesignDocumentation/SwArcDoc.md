@@ -633,7 +633,7 @@ Information in this section is, strictly speaking, not architectural. Neverthele
 
 #### CnC publish-subscribe style
 
-* Components may subscribe to a set of events. It is the job of the publishs-ubscribe runtime infrastructure to make sure that each published event is delivered to all subscribers of that event(,97).
+* Components may subscribe to a set of events. It is the job of the publishs-subscribe runtime infrastructure to make sure that each published event is delivered to all subscribers of that event(,97).
 
 #### CnC Service-Oriented Architecture style
 

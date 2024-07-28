@@ -229,6 +229,19 @@ See: [SW Versioning](https://en.wikipedia.org/wiki/Software_versioning)(Bal17p17
 
 * Get the 'gtk' crate from github
 
+#### update the crates
+
+`cargo update`
+
+`opentelemetry-stdout = { version = "0.3.0", features = ["logs"] }`
+
+This will update each crate to the latest patch version, e.g. 0.3 to 0.3.4
+but update will not update a crate from 0.3 to 0.5
+
+#### upgrade crates
+
+to get the `cargo upgrade` command You need to install `cargo install cargo-edit`
+
 #### C-style Dynamic libraries in Cargo.toml
 
 `cargo new --lib rustwasmhello` (Hof19,p48)
@@ -250,6 +263,17 @@ fn main() {
     println!("{APP_NAME} {VERSION}");
     ...
 }
+```
+
+#### Get metadata from the Cargo.toml in the Makefile
+
+```text
+PACKAGE_NAME=$(shell cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].name')
+PACKAGE_VERSION=$(shell cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
+
+
+release:
+	docker build --tag ${PACKAGE_NAME}:${PACKAGE_VERSION} .
 ```
 
 ### .cargo/config.toml
@@ -1455,6 +1479,51 @@ completed immediately(Kol19,p96).
   * poll
   * spawn
   * await
+    * `foo().await` vs `foo().await?`
+      * foo().await? - propagate any error that might occur. This is useful when foo returns a Result<T, E>
+        * If the result is Ok(T), it unwraps the Ok variant and yields T.
+        * If the result is Err(E), it returns the error E from the current function, propagating the error to the caller.
+
+```rust
+async fn example() -> Result<(), String> {
+    let value = foo().await?;
+    println!("Value: {}", value);
+    Ok(())
+}
+```
+
+```rust
+async fn example() {
+    match foo().await {
+        Ok(value) => println!("Value: {}", value),
+        Err(e) => println!("Error: {}", e),
+    }
+}
+```
+
+* TODO what does this code mean: `(Executor { ready_queue }, Spawner { task_sender })`
+
+* when using a multithreaded Future executor, a Future may move between threads. this means that it is not safe to use Rc, &RefCell or any other types that don't implement the Send trait, including references to types that don't implement the Sync trait.[.awaiting on a Multithreaded Executor](https://rust-lang.github.io/async-book/03_async_await/01_chapter.html)
+  * it isn't a good idea to hold a traditional non-futures-aware lock across an .await, as it can cause the threadpool to lock up
+
+* TODO It seems that if a struct has a reference or is being referenced? then the struct being references has to be Pinned, for the reference to stay valid throughout the lifetime.
+  * If a struct do not need to be pinned it is marked as `Unpin` [Pinning in Practice](https://rust-lang.github.io/async-book/04_pinning/01_chapter.html)
+  * types that can't be moved after they're pinned have a marker called !Unpin. Futures created by async/await is an example of this.
+  * Pinning an object to the stack will always be unsafe if our type implements !Unpin.
+    * I guess it is called 'unsafe' because it can't be guranteed to hold up, as described below(e.g. panics)
+      * Unsafe because with an 'Unpin' mark we now assume this is solid, but in reality it is not solid, just an intent to keep it solid...?
+    * For types that implement !Unpin, moving the value after pinning is unsafe because it can invalidate internal references or assumptions about memory layout.
+    * When you pin an object to the stack, it resides in a local stack frame.
+    * Local stack variables have lifetimes tied to their scope, and their memory can be reclaimed or reused after the scope exits.
+    * Rust's type system cannot guarantee that the address of a stack-allocated value will remain stable because the stack frame can be unwound (e.g., when a function returns or panics).
+    * Moving a pinned value from the stack to another location (e.g., by returning it from a function or by reassigning it) violates the pinning guarantee and can lead to undefined behavior.
+* A mistake that is easy to make is forgetting to shadow the original variable since you could drop the Pin and move the data after &'a mut T
+* Pinning an !Unpin type to the heap gives our data a stable address so we know that the data we point to can't move after it's pinned. In contrast to stack pinning, we know that the data will be pinned for the lifetime of the object.[Pinning to the Heap](https://rust-lang.github.io/async-book/04_pinning/01_chapter.html)
+  * To use a Future or Stream that isn't Unpin with a function that requires Unpin types, you'll first have to pin the value using either `Box::pin (to create a Pin<Box<T>>)` or the pin_utils::pin_mut! macro (to create a Pin<&mut T>). `Pin<Box<Fut>>` and `Pin<&mut Fut>` can both be used as futures, and both implement Unpin.
+* Pinning a !Unpin object to the stack requires unsafe
+* Pinning a !Unpin object to the heap does not require unsafe. There is a shortcut for doing this using Box::pin.
+
+* the FusedFuture trait is required because select must not poll a future after it has completed. FusedFuture is implemented by futures which track whether or not they have completed.[Interaction with Unpin and FusedFuture](https://rust-lang.github.io/async-book/06_multiple_futures/03_select.html)
 
 #### Channels for sending messages
 

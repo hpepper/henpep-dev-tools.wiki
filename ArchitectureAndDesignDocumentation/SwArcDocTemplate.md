@@ -478,6 +478,89 @@ TODO textual presentation
 
 ### C&C publish-subscribe 2.5.y: Z
 
+#### 2.5.y: Primary presentation
+
+```mermaid
+  graph LR;
+      GameClient---|json|EdgeConnector;
+      EdgeConnector---|json|SessionManager;
+```
+
+* TODO on this level is it the protocol or the content being shown?
+  * I think the content and then the protocol in the context diagram
+
+TODO textual presentation
+
+#### 2.5.y: Context diagram
+
+```mermaid
+  graph TD;
+      B[Adjacent1]---|connect info|A((The Work));
+      C[Adjacent2]---A;
+```
+
+| Entity      | Type      | Description | Reference |
+| ----------- | --------- | ----------- | --------- |
+|        |             |                       |                     |
+|        |             |                       |                     |
+|        |             |                       |                     |
+
+#### 2.5.y: Element catalog - Elements and their properties
+
+* ELEMENT_NAME
+  * Name
+  * Responsibility:
+  * Visibility of interfaces:
+
+#### 2.5.y: Element catalog - Element interfaces section
+
+#### 2.5.y: Element catalog - Element behavior
+
+#### 2.5.y: Variability guide
+
+* ELEMENT_NAME
+  * Description: ?
+  * Optional/Mandatory
+    * (default_value_if_optional)
+  * Binding time for variation decision: Deployment, Program write time, Compile time, Link time, Program start-up time, Runtime
+  * When to use:
+  * Downside:
+  * Relevant files:
+  * Affected components:
+
+#### 2.5.y: Architecture background - Design rationale
+
+* Status : proposed/accepted/superseded
+* Desciption:
+* Reasoning:
+* consequences:
+
+| Option | Eval1 | Eval2 | Eval3 | Eval4 | Eval5 | Eval6 |
+| ------ | ----- | ----- | ----- | ----- | ----- | ----- |
+|        |       |       |       |       |       |       |
+|        |       |       |       |       |       |       |
+|        |       |       |       |       |       |       |
+|        |       |       |       |       |       |       |
+
+* Option-X:
+  * description
+
+#### 2.5.y: Architecture background - Result of Analysis
+
+#### 2.5.y: Architecture background - Assumptions
+
+#### 2.5.y: Glossary of terms
+
+#### 2.5.y: Other information
+
+#### 2.5.y: Rationale
+
+#### 2.5.y: Related views
+
+* Parent:
+* Siblings:
+* Children:
+
 ## C&C shared-data style
 
 ### C&C shared-data view packet 2.6.y: Z
