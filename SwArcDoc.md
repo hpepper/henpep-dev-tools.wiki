@@ -274,6 +274,36 @@ reader what each module does(Cle11, p58).
 
 Each view has specific relation type(s) that it depicts among the elements in that view.
 
+* Module
+  * View Level(Bas03, p29):
+    * The is-part-of relation may have an associated visibility property that defines whether a submodule is visible outside the aggregate module.
+    * The depends-on relation can have constraints assigned to specify in more detail what the dependency between two modules is.
+    * The is-a relation may have an implementation property, denoting that a more specific module—the child A—inherits the implementation of the more general module—the parent B—but does not guarantee to support the parent's inteface and thereby does not provide substitutabiliity for the parent.
+  * Decomposition: Visibility, the extent to which the existence of a module is known, and its facilities are available, to those modules outside its parent(Bas03, 38).
+  * Uses: may have a property that describes in more detail what kind of uses one module makes of
+another(Bas03, 46).
+  * Uses - may have a property that describes in more detail what kind of uses one module makes of another.
+  * generalization - relation can have a property that distinguishes between interface and implementation inheritance.
+  * Layered - As for the module viewtype
+* CnC
+  * View Level(Bas03, p78):
+    * Name: should suggest the nature of its interactions.
+    * Type: defines the nature of interaction, the number and types of roles, and required properties.
+    * Other properties: depending on the type of connector may include protocol of interaction and performance values.
+  * pipe-and-filter - Same as defined by the C&C viewtype.
+  * shared-data -Same as defined by the C&C viewtype and refined as follows: types of data stored, data performance-oriented properties, data distribution.
+  * publish-subscribe - Same as defined by the C&C viewtype but refined as follows: which events are announced by which components and which events are subscribed to by which components, and when components are allowed to subscribe to events.
+  * client-server - Same as defined by the C&C viewtype but refined by the server: the numbers and types of clients that can be attached and performance properties, such as transactions per second.
+  * peer-to-peer - Same as defined by the C&C viewtype, with an emphasis on protocols of interaction and performance oriented properties. Attachments may change at runtime.
+  * communicating-processes - ?
+* Allocation
+  * View Level(Bas03, 125)
+    * Dependent on the particular style.
+  * deployment - Allocated-to relation: either static or dynamic, as discussed in Section 6.4
+  * install - (Cle11,198)
+  * implementation - None(Bas03, 131).
+  * work assignment - None(Bas03, 133).
+
 #### ViewTmpl: Element catalog - Element interfaces section
 
 An interface is a boundary across which elements interact or communicate with each other.
@@ -307,7 +337,7 @@ See also Bas03, p209-211.
 * (Bas03,ch9,o209,l4507)
 * Behavior can be documented either about an element or about an ensemble of elements working in concert,
 * Exactly what to model will depend on the type of system being designed.
-  * e.g. if it is a real-time embedded system, you will need to say a lot about timing properties and the tim of events.
+  * e.g. if it is a real-time embedded system, you will need to say a lot about timing properties and the time of events.
 
 E.g.
 
@@ -680,20 +710,53 @@ p169
 
 #### Allocation Install style
 
-* how a configuration management system deals with histories and branches is a configuration item property(Cle11, p200)
-* a specific version of the Java runtime environment to use might be a required property of a software component(Cle11, p200)
-
-* An install view might be designed to make extensive use of variation points, because installation requirements will likely be different on different platforms(Cle11, p200).
-
 Purpose: to help devs, deployers and operators:
+
+* TODO is this a mix of multiple views in one view, but specifically about how the component(in this view) is installed.
+* TODO this view does not described how to install the component, but it does reference the installation documentation.
+
+* TODO
+  * These files need to be organized so as to retain control over and maintain
+the integrity of the system build and package process,
+    * as well as to help deployers and operators locate and manipulate the
+files when necessary.
+  * Configuration management techniques, build tools, and installation tools usually help to get this job done.
+    * But an architecture description shows how the installed system is organized as a structure of files and folders, and describing how software elements map to that structure is important to assist developers, deployers, and operators(Cle11 , 198).
+  * The install style helps describe what specific files should be used and how they should be configured and packaged to produce different versions of the system(Cle11, 198)
 
 * Create build-and-deploy procedures(Cle11, p200)
   * what sources are required
+    * TODO both image and source repositories.
   * what package to create
+  * TODO pipelines/scripts used for generating the packages
+    * are the scripts pipepile properties of components?
+  * TODO what security is required for doing the installation.
   * what configuration files to include
   * TODO is the target system part of this or the deployment style?
+  * TODO does this also include the external library and packages?
 * id location of files, log, configuration and binaries(Cle11, p200).
 * how to package a specific version of a sw prod line(Cle11, p200)
 * Update and configure files of multiple installed versions of the same system(Cle11, p200)
 * Identify the purpose or contents of a missing or damaged file, which is causing a problem in production(Cle11, p200)
 * Design and implement an "automatic updates" feature(Cle11, p200)
+
+* how a configuration management system deals with histories and branches is a configuration item property(Cle11, p200)
+* a specific version of the Java runtime environment to use might be a required property of a software component(Cle11, p200)
+
+* An install view might be designed to make extensive use of variation points, because installation requirements will likely be different on different platforms(Cle11, p200).
+
+* Overview
+  * The install style describes the mapping of components in the software architecture to a file system in the production environment.
+* Elements
+  * Software element: a C&C component.
+    * Required properties of a software element, if any, usually include requirements on the production environments, such as a requirement to support Java or a database, or specific permissions on the file system.
+  * Environmental element:
+    * a configuration item, such as a file or a folder. Provided properties of an environmental element include indications of the characteristics provided by the production environments.
+* Relations
+  * Allocated-to
+    * A component is allocated to a configuration item.
+  * Containment.
+    * One configuration item is contained in another.
+* Constraints
+  * Files and folders are organized in a tree structure, following an is-contained-in
+relation.

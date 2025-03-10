@@ -21,6 +21,16 @@
       B-->F;
 ```
 
+#### Layered presentation
+
+```mermaid
+  block-beta
+    columns 1
+    A["Top layer"]
+    B["Middle layer"]
+    C["Bottom layer"]
+```
+
 ### Flowchart
 
 ```mermaid
@@ -34,7 +44,7 @@ flowchart TD
 
 ### Message sequence chart
 
-[equence diagrams](https://mermaid.js.org/syntax/sequenceDiagram.html)
+[Sequence diagrams](https://mermaid.js.org/syntax/sequenceDiagram.html)
 
 ```mermaid
 sequenceDiagram
