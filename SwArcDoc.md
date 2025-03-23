@@ -200,7 +200,7 @@ Start with a textual description of the primary element.
   * What information you include in the primary presentation may also depend on what notation you use and how conveniently it conveys various kinds of information.
   * A richer notation will tend to enable richer primary presentations. or points to an explanation of the notation used in the presentation.
 
-### ViewTmpl:  Context diagram
+### ViewTmpl: Context diagram
 
 shows how the system or portion of the system depicted in this view packet relates to its environment.
 
@@ -543,7 +543,7 @@ used in the views, with a brief description of each(Bas03, ch9.4, p208, l4499).
 
 ### ViewTmpl: Other information
 
-content will vary accoring to te standard practices of your organization (Bas03, ch9.4, p208, l4499).
+content will vary according to the standard practices of your organization (Bas03, ch9.4, p208, l4499).
 
 e.g.
 
