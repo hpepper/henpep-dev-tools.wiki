@@ -273,7 +273,7 @@ PACKAGE_VERSION=$(shell cargo metadata --no-deps --format-version 1 | jq -r '.pa
 
 
 release:
-	docker build --tag ${PACKAGE_NAME}:${PACKAGE_VERSION} .
+  docker build --tag ${PACKAGE_NAME}:${PACKAGE_VERSION} .
 ```
 
 ### .cargo/config.toml
@@ -524,13 +524,34 @@ TODO see the json spike for how to to this a different way...
 ### Error handling
 
 A function that can fail will have a return type something like this:
-Result<i32, &'static str>. This looks kind of nuts at first glance, I admit. Let's break it down. The type starts off with Result followed by a <, then i32, then a ,, then &'static str, and finally a >. What that means is that the function will produce an i32 if it succeeds, and an &'static str if it fails. &'static str happens to be the type for a literal text expression, like oops, it broke, so what we're really saying here is that the function will return an integer or an error message(Arb18,p36).
 
-The simplest way to deal with a Result is to use the ? operator, which extracts the stored value from a successful Result, or returns a Result containing the error value if the Result it's looking at indicates an error. Because ? might return from the current function in the same way that a return statement would, ? can only be used in functions that themselves return Result and use the same data type to represent errors(Arb18,p37). Using ? looks
-like this:
+* Result<i32, &'static str>. This looks kind of nuts at first glance, I admit.
+  * Let's break it down.
+  * The type starts off with Result followed by a <, then i32, then a ,, then &'static str, and finally a >.
+  * What that means is that the function will produce an i32 if it succeeds, and an &'static str if it fails.
+    * &'static str happens to be the type for a literal text expression, like oops, it broke,
+  * so what we're really saying here is that the function will return an integer or an error message(Arb18,p36).
+
+#### Handle Result() with '?'
+
+The simplest way to deal with a Result is to use the ? operator, which extracts the stored value from a successful Result, or returns a Result containing the error value if the Result it's looking at indicates an error. Because ? might return from the current function in the same way that a return statement would, ? can only be used in functions that themselves return Result and use the same data type to represent errors(Arb18,p37).
+Using ? looks like this:
+
+```rust
 let mut cons: Constrained = new_constrained(0, 10, 5)?;
+```
 
-The next easiest way to deal with a returned Result is to use the expect function. This function does something similar to the ?, pulling out the success value if Result indicates success, but it handles failure differently. Instead of returning an error from the current function, expect terminates the whole program and prints out an error message(Arb18,p38).
+#### Handle Result() with 'expect'
+
+The next easiest way to deal with a returned Result is to use the expect function.
+
+* This function does something similar to the ?, pulling out the success value if Result indicates success,
+  * but it handles failure differently.
+  * Instead of returning an error from the current function, expect terminates the whole program and prints out an error message(Arb18,p38).
+
+#### Handle Result() with Ok()/Err()
+
+Finally, we can actually handle the errors ourselves, by checking whether the returned Result is an Ok or an Err. That is done by using the match or if let expressions, which we will learn about in Chapter 4, the Making Decisions by Pattern Matching(Arb18,p38).
 
 ```rust
 // Bal17, p103
@@ -1589,7 +1610,12 @@ use std::io::Write;
 ### XML files
 
 * [XML parsing in Rust](https://simplabs.com/blog/2020/12/31/xml-and-rust/)
+* [xmltree](https://crates.io/crates/xmltree)
 * [minidom](https://docs.rs/minidom/latest/minidom/)
+
+#### xmltree XML reader
+
+#### minidom XML reader
 
 * Minidom requires: an `xmlns=""` present, at least on the root Element.
 * Mindom will fail if it sees `<!--`, even if that is inside a valid `<comment></comment>` tag set (hmmm)

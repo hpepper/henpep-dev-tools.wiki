@@ -83,13 +83,13 @@ Stating a problem is easy; writing up the requirements to get the problem solved
 
 Abstractly the process consists of two steps:
 
-* 0. StoryCard's: Capturing the Customer/Developers want. The fuzzy needs. If it is a process then do a UseCase/SIPOC.
-* 1. Analysis: Discovering what it's all about. Domain knowledge.
-* 2. Design: Deciding how to go about it. This is where all the solution options are evaluated and the optimal option is  selected, and the reason for selecting it is documented.
-* 3. Write system requirement specification :
-* 4. Software requirements:
-* 5. User requirements:
-* 6. Reviews:
+* 0 StoryCard's: Capturing the Customer/Developers want. The fuzzy needs. If it is a process then do a UseCase/SIPOC.
+* 1 Analysis: Discovering what it's all about. Domain knowledge.
+* 2 Design: Deciding how to go about it. This is where all the solution options are evaluated and the optimal option is  selected, and the reason for selecting it is documented.
+* 3 Write system requirement specification :
+* 4 Software requirements:
+* 5 User requirements:
+* 6 Reviews:
 
 * ArchitechtureConcepts
 
