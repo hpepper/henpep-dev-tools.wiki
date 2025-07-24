@@ -4,7 +4,7 @@
 
 ### References
 
-* https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Basic_Shapes
+* [](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Basic_Shapes)
 
 ### Converting to png
 
@@ -13,7 +13,7 @@
 
 ### Paths
 
-* https://www.w3.org/TR/SVG/paths.html
+* [](https://www.w3.org/TR/SVG/paths.html)
 
 * A rx ry x-axis-rotation large-arc-flag sweep-flag x y
   * rx - radius for x
@@ -22,6 +22,8 @@
   * sweep-flag - 
   * x - x point to draw to
   * y - y point to draw to
+
+#### Bezier curve
 
 #### Pie slice
 

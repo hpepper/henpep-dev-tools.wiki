@@ -48,11 +48,8 @@ Specific parts of the catalog include
 
 #### ViewNTag: Element catalog - Elements and their properties
 
-This section names each element in the view packet and lists the properties
-of that element.
-For example, elements in a module decomposition view have the property of "responsibility," an explanation of
-each module’s role in the system, and elements in a communicating-process view have timing parameters, among other
-things, as properties.
+This section names each element in the view packet and lists the properties of that element.
+For example, elements in a module decomposition view have the property of "responsibility," an explanation of each module’s role in the system, and elements in a communicating-process view have timing parameters, among other things, as properties.
 
 #### Description of the Relations and their properties
 
@@ -102,8 +99,7 @@ and/or magnetic poles.
 Finally, assumptions about the environment may be about the development environment: tool suites available or
 the skill levels of the implementation teams, for example.
 Assumptions about need state why the design provided is sufficient for what’s needed.
-For example, if a navigation system’s software interface provides location information in a single geographic frame
-of reference, the architect is assuming that is sufficient, and that alternative frames of reference are not useful.
+For example, if a navigation system’s software interface provides location information in a single geographic frame of reference, the architect is assuming that is sufficient, and that alternative frames of reference are not useful.
 
 #### Description of the Other information
 

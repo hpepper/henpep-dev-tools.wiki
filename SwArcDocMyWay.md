@@ -8,8 +8,7 @@ Condenced description of a way to approch the creation/writing of the Sotfware A
 
 #### The purpose of documenting the architecture
 
-The goal of documenting an architecture is to write it down so that others can successfully use
-it, maintain it, and build a system from(Cle02,p20)
+The goal of documenting an architecture is to write it down so that others can successfully use it, maintain it, and build a system from(Cle02,p20)
 
 ### References
 
@@ -83,7 +82,7 @@ Each of of the types have the following styles:
   * Deployment - In the deployment style it is shown which logical groups components are assigned to(Cle11, p191)
   * Install - shows how major modules and components and installed(Cle11, p200).
   * Other allocations -
-  * Testing - Show what majore testing is done to significant modules.
+  * Testing - Show what major testing is done to significant modules.
   * Work assignment - Show which signinicant modules belong to what groups. (Cle11, p190).
 
 #### Relation between the "4+1 view" and DocArch
@@ -262,5 +261,8 @@ The sections of a view packet are:
 * Related view packets
   * (Bas03, p207).
   * Parent
+    * Higher level viewpacket where this component is referenced.
   * Siblings
+    * Other view packets describing the same component.
   * Children
+    * More detailed viewpackets of the component.

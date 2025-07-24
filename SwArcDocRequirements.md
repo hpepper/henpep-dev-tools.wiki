@@ -149,7 +149,7 @@ structured natural language, augmented with graphical models, remains the most p
 
 From course
 
-* Feasible: It might be necessary to do a blitz to understand whether or not a requirement is feasible. If the delopers aren't able to say whether or not they would be able reach the goal of  a requirement, then the writeter of the requirement has two options:
+* Feasible: It might be necessary to do a blitz to understand whether or not a requirement is feasible. If the delopers aren't able to say whether or not they would be able reach the goal of  a requirement, then the writer of the requirement has two options:
   * Start a prototype project.
   * Do a blitz. (same as  a prototype project, just on a very small scale)
   * Write the minimum negotiated with the customer, then add a 'Goal' section to the requirement.
@@ -277,6 +277,7 @@ Std 1233, 1998 Edition IEEE GUIDE FOR
 14 Copyright ' 1998 IEEE. All rights reserved.
 
 * Identification: Each requirement should be uniquely identified (i.e., number, name tag, mnemonic, buttons, hypertext). Identification can reflect linkages and relationships, if needed, or they can be separate from identification.
+  * TODO reference how to create this identification.
 * Priority: The customer should identify the priority of each requirement. This may be established through a consensus process among potential customers. As appropriate, a scale such as 1:10 or a simple scheme such as High, Medium, Low, Out, could be used for identifying the priority of each requirement.
 * Criticality: The analyst, working with the customer, should define the criticality of each requirement. Some requirements could have a low priority from the user's perspective, but nevertheless be essential for the success of the system. For example, a requirement to measure external ambient temperature could be essential to provide support to other requirements such as the maintenance of internal cabin temperature. This relationship should be identified so that if the primary requirement is removed by the customer, the supporting requirement can also be eliminated.
 * Stability: can be expressed in terms of the likelihood of expected changes to any requirement based on experience or knowledge of forthcoming events that affect the organization, functions, and people supported by the software systemRef. [5]. Examples of such events include political negotiations, proposed legislation or change regulations. The ratings typically are:
@@ -632,8 +633,7 @@ practices, and computational algorithms(Wei03.8).
 * Quality attributes
 * Constraints
 
-Seems like Worlds SRS is the same as Motorola's TRS, though it might only be the FR part?.
-So is (Wei03,7) SRS the same as IEEE's SyRS?
+TODO is (Wei03,7) SRS the same as IEEE's SyRS?
 
 * a feature is a group of requirements recognizable to a stakeholder that aids in making a purchase decision(Wei03,7)
 
@@ -969,7 +969,7 @@ business rules as enterprise-level(Wie03,102).
 | ID | Rule Definition | Type of Rule | Stability | Source |
 |      |                   |                |                  |         |
 
-Static/Dynamic is how likely it is to change, prbably should be changed to 'Stability' : Hi/Med/Low.
+Static/Dynamic is how likely it is to change, probably should be changed to 'Stability' : Hi/Med/Low.
 
 BR-CSTR-001
 
@@ -1419,7 +1419,7 @@ reliability.
   * Goals: high-level objectives. provide the motivation for the software, but are often vaguely formulated.
 * Where do they come from?
   * Domain knowledge:
-  * Stakeholders: The software engineer needs to identify, represent, and manage the &#8220;viewpoints&#8221; of many different types of stakeholders. [Kot00]
+  * Stakeholders: The software engineer needs to identify, represent, and manage the viewpoints of many different types of stakeholders. [Kot00]
   * operational environment: Requirements will be derived from the environment in which the software will be executed. These may be, for example, timing constraints in real-time software or interoperability constraints in an office environment.
   * organizational environment: Software is often required to support a business process, the selection of which may be conditioned by the structure, culture, and internal politics of the organization.
   * Elicitation Techniques. %X% Does this resemble the Design part of DMADV

@@ -89,6 +89,8 @@ system. E.g. The customer, the end users, the developers, the project manager(s)
 * __View packet__:
 * __work breakdown structure of a system__: method for dividing up the labor in a large system is to assign different groups different portions of the system to construct(Bas02,29).
 
+### Whitepaper
+
 ### Overview
 
 TODO decsribe view packets.
@@ -482,6 +484,8 @@ A variability guide explaining any built-in mechanisms available for tailoring t
 
 Explains why the design reflected in the view came to be.
 The goal of this section is to explain to someone why the design is as it is and to provide a convincing agument that it is sound(Bas03, ch9.4, p208, l4492).
+
+TODO did I see something similar in Weiss' Req books.
 
 Assumptions can play a crucial role in the validation of an architecture. The design that an architect produces is a function of these assumptions, and writing them down explicitly makes it vastly easier to review them for accuracy and soundness than trying to ferret them out by examining the design.
 
