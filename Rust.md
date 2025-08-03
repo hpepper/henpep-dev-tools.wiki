@@ -2006,9 +2006,9 @@ fn App() -> impl IntoView {
 * cargo add egui
 * cargo add eframe
 
-## TUI
+## TUI - Ratatui
 
-### Ratatui
+### Ratatui - references
 
 * [Ratatui book](https://ratatui.rs/installation/)
 * [ratatui hello world](https://ratatui.rs/tutorials/hello-world/)
@@ -2019,6 +2019,20 @@ fn App() -> impl IntoView {
 * cd PROJECT_NAME
 * cargo add ratatui --features all-widgets
 * cargo add crossterm
+* cargo add color-eyre
+  * [eyre](https://crates.io/crates/color-eyre) - error handling and reporting
+
+#### ratatui Pane
+
+* title
+* title_bottom
+
+### ratatui Widgets
+
+* paragraph
+  * [](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Paragraph.html)
+
+* [Introduction to Widgets](https://ratatui.rs/concepts/widgets/)
 
 ## Troubleshooting
 

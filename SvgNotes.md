@@ -5,11 +5,18 @@
 ### References
 
 * [](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Basic_Shapes)
+* [](https://www.w3.org/TR/SVG/paths.html)
 
 ### Converting to png
 
 * convert -background none <SVG_FILE> <PNG_fILE>
   * convert -background none beach_ball.svg beach_ball.png
+
+### Basic shapes
+
+#### Circle
+
+circle cx="25" cy="75" r="20"/>
 
 ### Paths
 
@@ -18,12 +25,41 @@
 * A rx ry x-axis-rotation large-arc-flag sweep-flag x y
   * rx - radius for x
   * x-axis-rotation - rotation in degress
-  * large-arc-flag - 
-  * sweep-flag - 
+  * large-arc-flag -
+  * sweep-flag -
   * x - x point to draw to
   * y - y point to draw to
 
-#### Bezier curve
+#### quadratic Bezier curve
+
+* path d="M x y  Q xc yc xe ye""
+  * M - move absolute
+  * Q - qubic bezier curve
+    * xc xy - center point for lines
+    * xe ye - end point of curve
+      * start point is x y
+
+#### cubic Bezier curve
+
+* path d="M x y c x1 y1 x2 y2 xe ye""
+  * M - move absolute
+  * c - cubic bezier curve
+    * x1 y1 - the control point at the beginning of the curve.
+    * x2 y2 - the control point at the end of the curve.
+    * xe ye - end point of curve
+      * start point is x y
+
+#### elliptical Arc curve
+
+* [9.3.8. The elliptical arc curve commands](https://www.w3.org/TR/SVG/paths.html)
+
+* A rx ry x-axis-rotation large-arc-flag sweep-flag x y
+  * Draws an elliptical arc from the current point to (x, y).
+  * rx ry - the radii for each axis of the eclips
+  * x-axis-rotation, how the ellipse as a whole is rotated, in degrees, relative to the current coordinate system.
+  * large-arc-flag - '1', then one of the two larger arc sweeps will be chosen.
+  * sweep-flag - '1', then the arc will be drawn in a "positive-angle" direction.
+  * x y  - end point
 
 #### Pie slice
 

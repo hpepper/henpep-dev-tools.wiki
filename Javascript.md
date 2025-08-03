@@ -12,7 +12,7 @@ Describe installation, build and development
 * [node.js home](https://nodejs.org/en)
 * [Node documentation](https://nodejs.org/docs/latest/api/)
 * [Execism javascript](https://exercism.org/tracks/javascript/concepts)
-* TODO [Node.js, Express, MongoDB & More: The Complete Bootcamp]()
+* TODO [Node.js, Express, MongoDB & More: The Complete Bootcamp]
 * [Configure and run a development container](https://docs.docker.com/guides/nodejs/develop/)
 * [Dockerhub node](https://hub.docker.com/_/node)
 * [Node packge manager](https://www.npmjs.com/)
@@ -21,6 +21,9 @@ Describe installation, build and development
 
 * API - Aplication Programing Interface.
 * dynamic website - web site is generate upon request. AKA server side rendering.
+* Express.js - web server framework.
+* NestJS - a framework built on top of Node.js that is specifically useful for building robust and scalable server-side applications.
+* Node.js - a runtime environment that executes JavaScript code outside the browser. Not a framework.
 * route - ? in http; e.g. /my_path
 * static website - static files. can contain .js(which does make it dynamic).
 
@@ -36,7 +39,7 @@ Describe installation, build and development
 
 * node_modules - dependencies of our dependencies.
 * modules - our own modules
-* package.json - 
+* package.json -
 
 #### package.json content
 
@@ -190,7 +193,7 @@ server.listen(8000, '127.0.0.1', () = {
 
 * ~ - only patch releases.
 * ^ - update minor and patch version.
-* * - all versions.
+* `*` - all versions.
 
 #### Export your app via NPM
 

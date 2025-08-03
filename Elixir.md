@@ -7,29 +7,29 @@
 * Bal15 - Learning Elixir; Kenny Ballou
 * Cai18 - Mastering Elixir; André Albuquerque, Daniel Caixinha
 * Tho18 - Programming Elixir; Dave Thomas
-* Cheat sheet: https://devhints.io/elixir
-* https://livebook.manning.com/book/elixir-in-action/chapter-1/
-* https://serokell.io/blog/learn-elixir
-* https://elixir-lang.org/learning.html
-* http://elixirkoans.io/
-* http://www.elixircards.co.uk/
-  * https://github.com/cleverbunny/elixir-flashcards
+* Cheat sheet: [](https://devhints.io/elixir)
+* [](https://livebook.manning.com/book/elixir-in-action/chapter-1/)
+* [](https://serokell.io/blog/learn-elixir)
+* [](https://elixir-lang.org/learning.html)
+* [](http://elixirkoans.io/)
+* [](http://www.elixircards.co.uk/)
+  * [](https://github.com/cleverbunny/elixir-flashcards)
 
 * Blogs around the net
-  * https://medium.com/flatiron-labs/perfect-match-pattern-matching-in-elixir-9d49ced20b07
+  * [](https://medium.com/flatiron-labs/perfect-match-pattern-matching-in-elixir-9d49ced20b07)
 
 To read:
 
-* https://elixir-lang.org/getting-started/typespecs-and-behaviours.html
+* [](https://elixir-lang.org/getting-started/typespecs-and-behaviours.html)
 
-* use and `__using__` https://brooklinmyers.medium.com/using-use-usefully-in-elixir-and-phoenix-b59a5ea08ad2
+* [use and `__using__`](https://brooklinmyers.medium.com/using-use-usefully-in-elixir-and-phoenix-b59a5ea08ad2)
 
 Training
 
-* https://exercism.org/tracks/elixir
-* https://alchemist.camp/episodes
+* [](https://exercism.org/tracks/elixir)
+* [](https://alchemist.camp/episodes)
 
-* https://www.openmymind.net/
+* [](https://www.openmymind.net/)
 
 ### Vocabulary
 
@@ -41,16 +41,16 @@ Training
   * BEAM runs on a single OS process, and then spawns threads under that process, by default, based on the number of cores available(,p101).
     * Each thread will run a scheduler that will preemptively manage the CPU time of each process.
     * The BEAM is a soft real-time system, and this preemptive scheduling promotes fairness and liveness.
-  * The max processes by default, it's capped at around 256,000. 
+  * The max processes by default, it's capped at around 256,000.
     * You can increase this limit by passing options with the --erl flag when starting elixir or iex , as in: iex --erl "+P 10000000"
-      * http://erlang.org/doc/man/erl.html
+      * [](http://erlang.org/doc/man/erl.html)
 * behaviours - define a set of functions that a module needs to implement, and are thus tied to a module.
 * ephemeral - lasting for a very short time.
 * ETC - Erlang Term Storage
 * Expressions - each instruction will return something. (in contrast to statements, that does not necessarily return anything.)
-  * we gain some distinct advantages if everything is an expression, namely, in terms of composability[Bal15,p16]. 
+  * we gain some distinct advantages if everything is an expression, namely, in terms of composability[Bal15,p16].
     * That is, with expressions, the concept of program flow and execution becomes more evident because we can compose parts of our programs in a way that is more readable and natural.
-* GenServer - 
+* GenServer -
 * lexical scope - Lexical scoping, also known as static scoping, refers to setting the scope, or range of functionality, of a variable so that it may be called (referenced) from within the block of code in which it is defined. The scope is determined when the code is compiled[lexical scoping](https://www.techtarget.com/whatis/definition/lexical-scoping-static-scoping).
   * A variable declared in this fashion is sometimes called a private variable.
 * OTP - Open Telecom Platform. a set of libraries
@@ -68,16 +68,16 @@ Training
 * Erlang processes are completely isolated from each other. They share no memory, and a crash of one process doesn’t cause a crash of other processes.
 * Sharing no memory, processes communicate via asynchronous messages.
 * Communication between processes works the same way regardless of whether these processes reside in the same BEAM instance or on two different instances on two separate, remote computers.
-* Runtime is specifically tuned to promote overall responsiveness of the system. 
+* Runtime is specifically tuned to promote overall responsiveness of the system.
   * dedicated schedulers that interchangeably execute many Erlang processes.
   * A scheduler is preemptive - it gives a small execution window to each process and then pauses it and runs another process.
   * Because the execution window is small, a single long-running process can’t block the rest of the system.
   * I/O operations are internally delegated to separate threads, or a kernel-poll service of the underlying OS is used if available.
     * This means any process that waits for an I/O operation to finish won’t block the execution of other processes.
-* Garbage collection is specifically tuned to promote system responsiveness. 
+* Garbage collection is specifically tuned to promote system responsiveness.
   * per-process garbage collection: instead of stopping the entire system, each process is individually collected as needed.
 
-### Elixir
+### Elixir concepts
 
 * everything in Elixir is an expression–there are no statements.
   * always having a return value is very useful because you can chain functions together and define the program flow according to the values being returned.
@@ -85,7 +85,7 @@ Training
 ### Tools
 
 * Dialyzer - Performs static analysis of the compiled .beam code(,p50)
-  * Dialyxir lib - https://github.com/jeremyjh/dialyxir
+  * Dialyxir lib - [](https://github.com/jeremyjh/dialyxir)
   * The error 'Function xxxx/X has no local return.' usually just means there is an error, reported, further down the list that has to be fixed.
   * ':0:unknown_type\nUnknown type: XXX.some_type/0.' - Did you do an Alias for XXX ?
   * ':invalid_contract\The @spec for the function does not match the success typing of the function.' - is some default data out of range of the type def.
@@ -110,7 +110,7 @@ Training
 
 #### iex
 
-See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
+See: [](http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/)
 
 * iex -S mix
 * exit: press Ctrl-C twice.
@@ -121,7 +121,7 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
   * e.g. `mix help new`
 * mix compile
 * mix docs - generate html and epub documentation.
-  * See: https://hexdocs.pm/ex_doc/Mix.Tasks.Docs.html
+  * See: [](https://hexdocs.pm/ex_doc/Mix.Tasks.Docs.html)
   * See also: the 'code documentation' section further down
 * mix release - generate release files.
   * It will explain how to run the application
@@ -133,7 +133,7 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
 * mix new elixir_drip --module ElixirDrip.Umbrella --app elixir_drip_umbrella --umbrella
 * mix archive.install hex phx_new
   * mix phx.new.ecto elixir_drip --database postgres
-    * See: https://hexdocs.pm/phoenix/Mix.Tasks.Phx.New.Ecto.html
+    * See: [](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.New.Ecto.html)
 * mix clean
 * mix credo - (,p92)
   * it is recommended to have a configuration file by project to ensure each project is checked against the same static analysis criteria, independently of where the code is analyzed.
@@ -142,12 +142,13 @@ See: http://blog.plataformatec.com.br/2016/03/how-to-quit-the-elixir-shell-iex/
   * mix xref warnings
   * mix xref graph --format dot - generate usage graphs
     * mix xref graph --format dot --source lib/elixir_drip/storage/storage.ex - get all the files that are referenced by the lib/elixir_drip/storage/storage.ex file.
-  * mix xref graph --format dot --sink lib/elixir_drip/storage 
+  * mix xref graph --format dot --sink lib/elixir_drip/storage
     * --include-siblings option. When passed, this option considers all the umbrella dependencies of the project, so it will show the interdependencies between modules living in different umbrella applications as well.
 * 'mix help compile.app' to learn about applications.
 
 You can define your own aliases for 'mix' e.g. 'lint'(,p97):
-```
+
+```text
 cat mix.exs
 defmodule ElixirDrip.Umbrella.Mixfile do
 use Mix.Project
@@ -172,18 +173,17 @@ end
 
 * If you need to create a Mix task from scratch, you can define a new module whose name starts with the Mix.Tasks. prefix. This module needs to use the Mix.Task module and define a run/1 function(,p97):
 
-```
+```text
 defmodule Mix.Tasks.MyCustomTask do
 use Mix.Task
 def run(_args), do: IO.puts("Hello from custom task")
 end
 ```
 
-
 #### Various commands/ops
 
 * :application.which_applications
-  * is defined as {Application, Description, Vsn} , where 
+  * is defined as {Application, Description, Vsn} , where
     * Application is the name of the application,
     * Description is either the application name in string form or an explanatory text of the application,
     * Vsn is the loaded version of the application
@@ -198,10 +198,9 @@ end
 you to run each application separately inside the same project.
   * mix new elixir_drip --module ElixirDrip.Umbrella --app elixir_drip_umbrella --umbrella
 
-* Keep in mind that you should always be able to use every feature of your project without having to pass through the web layer. 
+* Keep in mind that you should always be able to use every feature of your project without having to pass through the web layer.
   * This will only be possible if your web interface is really thin.
   * A good rule of thumb is to design your project in a way that lets you use every feature from the comfort of an IEx session.
-
 
 #### Project structure - general
 
@@ -212,6 +211,7 @@ you to run each application separately inside the same project.
   * Every test file on the test folder has to end with _test.exs.
 
 #### Project structure - ?
+
 * config/config.exs - This configuration file is only considered by the current application running.
   * If your application is used by another application as a dependency, its configuration file won't be considered. If your application needs to fetch some configuration entries from
 the config/config.exs file, your documentation should be clear about that, because those configurations will need to be explicitly added to the configuration file of the main application.
@@ -222,13 +222,13 @@ the config/config.exs file, your documentation should be clear about that, becau
 
 #### Project dependencies
 
-See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
+See: [](https://hexdocs.pm/mix/Mix.Tasks.Deps.html)
 
 * If you just set the dependency name and version in the mix.exs file (that is to say, {:library, "~> 1.0.1"} ), it will be fetched from hex.pm.
   * If your dependency lives in a private repository, you should add the organization option to its dependency entry in the deps list(,p72).
-  * git - {:gettext, git: "https://github.com/elixir-lang/gettext.git", tag: "0.1"}
+  * `git - {:gettext, git: "https://github.com/elixir-lang/gettext.git", tag: "0.1"}`
   * only - this dependency is only active in the specified environment(s)
-  * override - this version selection will then be the active one even in dependency packages, 
+  * override - this version selection will then be the active one even in dependency packages,
     * e.g. http_client might only need ~> 2.0 og a lib, if there is an override ~> 3.0 for that lib, then the ~> 3.0 will override the ~> 2.0
   * path
   * in_umbrella - if your dependency lives under the same umbrella project, you can use it by setting the in_umbrella option to true.
@@ -236,7 +236,7 @@ See: https://hexdocs.pm/mix/Mix.Tasks.Deps.html
 
 ### mix.exs
 
-TODO Describe this whole 
+TODO Describe this whole
 
 This is actually an elixir script in itself.
 
@@ -247,9 +247,9 @@ There are a number of recognized functions
 * project - Defines the current project, name, version, Elixir/Erlang requirements etc.
 * application - specify which applications are started when you run your project[Cai18,p67]. Configuration for the OTP application[Bal15,64]
   * The return value of the application/0 callback in a Mix.Project is used to build the actual OTP-application manifest.
-  * :mod is required if you want an “active” application that has its own supervision tree. It actually tells the runtime how to start and stop the application.(https://elixirforum.com/t/why-do-we-use-application-function-in-mix-exs/23834)
+  * :mod is required if you want an “active” application that has its own supervision tree. It actually tells the runtime how to start and stop the application.([](https://elixirforum.com/t/why-do-we-use-application-function-in-mix-exs/23834))
 * deps - modules this app is dependent upon
-* app_mod - 
+* app_mod -
 
 #### mix.exs deps
 
@@ -273,14 +273,14 @@ TODO git branches, min versions etc.
     * The memory used by atoms will never be freed up until the termination of the program.
 * Aliases start in upper case and are also atoms:
 * Strings in Elixir are UTF-8 encoded and are wrapped in double quotes
-* boolean operators: 
+* boolean operators:
   * 'and', 'or', 'not' they require something that evaluates to a boolean (true or false) as their first argument. '1' is not 'true'
   * ||, &&, and ! - these can have any value on either side.
     * false || 11 - returns 11
     * || - it returns the first value that's truthy
     * && - it returns the first falsey value
     * in both cases, in the event the stated conditions never happen, they return the last value.
-  *  In Elixir, boolean expressions return the last evaluated value.
+  * In Elixir, boolean expressions return the last evaluated value.
     * iex(12)> 1 || false
     * 1
     * iex(13)> true && 42
@@ -306,7 +306,7 @@ TODO git branches, min versions etc.
       * 7
   * If you prepend a variable name with '_' the you indicate that there is no intention to using the variable.
     * If you use the variable you will get a compiler warning.
-* ~ sigils - see: http://elixir-lang.github.io/getting-started/sigils.html
+* ~ sigils - see: [](http://elixir-lang.github.io/getting-started/sigils.html)
 * ~s - create a string
 * ~S - create a string but don't interpolate or escape characters
 * ~c - create a char list
@@ -328,21 +328,21 @@ TODO git branches, min versions etc.
   * @target - TODO ?
     * used for delegate/wrapping/mapping generic function calls to a generic .ex
     * See (,p87)
-      * https://hexdocs.pm/elixir/Kernel.html 
+      * [](https://hexdocs.pm/elixir/Kernel.html)
   * @type - define your own types to use in typespecs. Defining a type in a module will export it.
     * `@type country_with_population :: {String.t, integer}`
-    * https://hexdocs.pm/elixir/typespecs.html
+    * [](https://hexdocs.pm/elixir/typespecs.html)
   * @typedoc - document type specification(,p49)
   * @typep - define a private/non-exported type spec.
 * float - 64 bit
-* << >> - binary 
+* << >> - binary
   * a group of consecutive bytes, << >> containing a comma separated list of bytes.
   * If you want to add a byte sequence from a number larger then 255 then you can specify the bit length to use.
     * e.g. << 256::16 >> becomes  << 1, 0 >>
   * '<>' concatenate binaries.
   * (Tho18,p32)
 
-* [] - list - see: https://hexdocs.pm/elixir/List.html
+* [] - list - see: [](https://hexdocs.pm/elixir/List.html)
   * Values can be of any type, and can be mixed.
     * e.g. [1, 2, true, 3]
   * Get ':c' from list: `Enum.at([:a, :b, :c, :d], 2)`
@@ -352,7 +352,7 @@ TODO git branches, min versions etc.
   * tail of the list 'tl/1' is the remainder.
     * Does not change the list.
   * Getting head or tail of an empty list throws an error.
-  * Lists are stored in memory as linked lists, meaning that each element in a list holds its value and points to the following element until the end of the list is reached. 
+  * Lists are stored in memory as linked lists, meaning that each element in a list holds its value and points to the following element until the end of the list is reached.
     * This means accessing the length of a list is a linear operation: we need to traverse the whole list in order to figure out its size.
   * 'in' operator check for the presense: 1 in [0, 1, 1, 2, 3, 5] : true
   * or `if Enum.member?(["sip","sips"], sip_uri_tag) do`
@@ -366,8 +366,8 @@ TODO git branches, min versions etc.
 * {} - tuple
   * used to store multiple items in a single variable
   * Every operation on a tuple returns a new tuple, it never changes the given one.
-  * Tuples are stored contiguously in memory. 
-    * This means getting the tuple size or accessing an element by index is fast. 
+  * Tuples are stored contiguously in memory.
+    * This means getting the tuple size or accessing an element by index is fast.
     * However, updating or adding elements to tuples is expensive because it requires creating a new tuple in memory.
   * elem(tuple,x) is zero based.
   * The general recommendation in Elixir is that tuples should hold up to four elements—anything more than that and you probably should be using another type.
@@ -380,7 +380,7 @@ TODO git branches, min versions etc.
     * retrieve a value: map[:name]  gives "Gabriel"
     * If the key is an atom you can do: map.name
   * fetch
-    * When you try to fetch a key that doesn't exist in the map, using 'map[key]', a KeyError error will be raised 
+    * When you try to fetch a key that doesn't exist in the map, using 'map[key]', a KeyError error will be raised
     * when using the map.key syntax it will return nil.
   * To update a key in a map, you can use
     * %{map | key => new_value}
@@ -401,8 +401,6 @@ TODO git branches, min versions etc.
   * See the 'Structs' sub-section further down.
   * struct_var.`__struct__` will return the name of the module that defines the struct.
 
-
-
 * #{} - ? can be used in a string as '${}' in bash.
 
 * """ - heredoc. Documentation, as in python.
@@ -417,7 +415,6 @@ TODO git branches, min versions etc.
   * i.e. the output, of the statement before the `|>`, becomes the first parameter in the function after the `|>`.
   * you should always use parentheses around function parameters in pipelines(Tho18, p64).
 * '->' - same as '|>'
-
 
 * `size` used when calculation will be constant time. (tuple?)
 * `length` if the operation is linear (list)
@@ -437,20 +434,20 @@ maps.
 
 * MapSet - ?
 
-
 * Port - A port is a reference to a resource. The Erlang VM uses it to interact with external resources, such as an operating system process.
   * maybe like a handle?
   * See. (,p62)
 * PID - A PID is the type used to identify processes in the Erlang VM.
 * Reference: A reference is a type created by the Kernel.make_ref function.
   * This functions creates an almost-unique reference, which gets repeated around every 2^82 calls.
+
 ### Syntax
 
 #### ->
 
 '->' designates a relation between the left side and the right side.
 
-```
+```text
     case open_connection(parent, debug, state) do
       {:ok, new_state} ->
         debug = Utils.sys_debug(debug, :connected, state)
@@ -460,6 +457,7 @@ maps.
         state.reply_fun.({:error, error})
     end
 ```
+
 * `open_connection(parent, debug, state)` - returns a tupple
   * of two entries, if the first entry is ':ok'
   * or two or three entries if the first entry is ':error'
@@ -469,7 +467,7 @@ maps.
 ### Pattern matching
 
 * pattern matching, when it is successful, we always get back the term that was matched on the right-hand side.
-  * in pattern matching, when the match succeeds, the right-hand side of the expression is returned. 
+  * in pattern matching, when the match succeeds, the right-hand side of the expression is returned.
     * Due to this behavior and taking into account that Elixir rebinds the variables on the left-hand side,
     * we can write expressions such as the following one, binding multiple variables to the same value:
       * iex> x = y = 100
@@ -503,7 +501,7 @@ maps.
 ### Build and release
 
 * we usually name the file with the name of the module we're defining in it.
-* Elixir source code files may have two extensions: 
+* Elixir source code files may have two extensions:
   * .ex files are compiled to disk (creating .beam files).
   * .exs files are compiled only in memory.
     * the test files that use the .exs extension (as there's no point in compiling them to disk)(,p31).
@@ -514,7 +512,6 @@ maps.
 functions) available in the IEx session
 * If you're already inside the IEx session and want to compile a new file, you can use the c command, passing the filename as a string:
   * `iex> c("examples/string_helper.ex")`
-
 
 #### no 'while'
 
@@ -536,7 +533,7 @@ escape characters):
 
 #### String Interpolation
 
-```
+```text
 iex> name = "Sean"
 iex> "Hello #{name}"
 "Hello Sean"
@@ -544,7 +541,7 @@ iex> "Hello #{name}"
 
 #### String Concatenation
 
-```
+```text
 iex> name = "Sean"
 iex> "Hello " <> name
 "Hello Sean"
@@ -552,8 +549,7 @@ iex> "Hello " <> name
 
 ### Structs
 
-* https://elixir-lang.org/getting-started/structs.html
-
+* [](https://elixir-lang.org/getting-started/structs.html)
 
 * Structs are, underneath, bare maps with a fixed set of fields.
   * you can't add or remove keys from the map
@@ -596,16 +592,13 @@ iex(2)> usera =  %User{name: "baby"}
 %User{age: 0, name: "baby"}
 iex(3)> userb = %{usera | name: "tut", age: 42}
 %User{age: 42, name: "tut"}
-``` 
-
-
-
-
-###  pipeline operator |>
-
-The pipeline operator |> takes the result of the previous expression and feeds it to the next one as the first argument. 
-
 ```
+
+### pipeline operator |>
+
+The pipeline operator |> takes the result of the previous expression and feeds it to the next one as the first argument.
+
+```text
 def process_xml(model, xml) do
   model
   |> update(xml)
@@ -615,7 +608,8 @@ end
 ```
 
 Does the same as:
-```
+
+```text
 process_xml(Model, Xml) ->
   Model1 = update(Model, Xml),
   Model2 = process_changes(Model1),
@@ -626,8 +620,8 @@ process_xml(Model, Xml) ->
 
 TODO sort these '###' sections
 
-* https://inquisitivedeveloper.com/lwm-elixir-39/
-* https://hexdocs.pm/elixir/1.13/List.html
+* [](https://inquisitivedeveloper.com/lwm-elixir-39/)
+* [](https://hexdocs.pm/elixir/1.13/List.html)
 
 #### List.keytake
 
@@ -647,9 +641,8 @@ TODO sort these '###' sections
 
 ### Map
 
-* https://inquisitivedeveloper.com/lwm-elixir-49/
-* https://hexdocs.pm/elixir/1.13.4/Map.html
-
+* [](https://inquisitivedeveloper.com/lwm-elixir-49/)
+* [](https://hexdocs.pm/elixir/1.13.4/Map.html)
 
 #### Map.pop
 
@@ -657,7 +650,6 @@ TODO sort these '###' sections
 
 * Add key-value, if key does not exist
 * Update key-value, if the key does exist
-
 
 ## Process
 
@@ -670,7 +662,7 @@ TODO sort these '###' sections
 * No looping - to make processes run in a loop you use recursion.
   * Particularly, we have to use endless-tail recursion, to ensure that no additional memory is consumed as a result of the process calling itself over and over again.
   * If the last thing a function does is call another function, or itself, the usual stack push doesn't occur and instead a simple jump is
-performed. 
+performed.
     * This means that using tail recursion won't consume any additional memory or cause a stack overflow.
 
 ### Detect a process exit
@@ -683,7 +675,6 @@ performed.
   * This technique is very powerful and may come in handy if, for instance, we want to always ensure that a certain group of related processes are killed as a whole, leaving no dangling processes behind.
 * Monitor - In the event that the monitored process exits, the monitoring process receives a message with the following format: {:DOWN, monitor_reference, :process, from_pid, exit_reason}(,p121)
 
-
 ### Message passing
 
 * These messages contain Elixir terms–basically anything you can store in a variable can be sent in a message(,p104).
@@ -691,7 +682,7 @@ performed.
 * message passing is asynchronous.
 * If you only want to process a certain kind of messages, you can use pattern-matching on the clauses provided to receive:
 
-```
+```text
 iex> send(self(), {:result, 2+2-1})
 {:result, 3}
 iex> receive do
@@ -709,9 +700,9 @@ The result is 3
 * receive will block waiting for messages, if there are no messages in the mailbox.
   * use `after` to continue after some time has passed(,p106).
     * after can be 0, which means no waiting.
-    * see: https://samuelmullen.com/articles/elixir-processes-send-and-receive/
+    * see: [](https://samuelmullen.com/articles/elixir-processes-send-and-receive/)
 
-```
+```text
 iex> receive do
 ...> message -> IO.puts "Message is #{message}"
 ...> after
@@ -720,19 +711,19 @@ iex> receive do
 Timed out. No message received in 2 seconds.
 :ok
 ```
+
 ### Naming processes
 
 * You can register a process PID to an Atom[Bal15,p142]
   * `Process.register(pid, :kv)`
     * Now you can send messages via: `send :kv {:put, :a, 42, self}`
-  * I assume you can use this so you app code can always use nameing(atom) when sending data, and then it is only during init that the PID has to be registered. 
+  * I assume you can use this so you app code can always use nameing(atom) when sending data, and then it is only during init that the PID has to be registered.
     * and the the PID doesn't have to be passed around to all other processes that needs it.
-
 
 ### Registry
 
 * `{:via, Registry, {ElixirDrip.Registry, {:cache, <media_id>}}}`
-  *  The ':via' tuple informs the GenServer.start_link/3 function how it should register the soon-to-be spawned process.
+  * The ':via' tuple informs the GenServer.start_link/3 function how it should register the soon-to-be spawned process.
     * Indicate that a local register must be used instead of the ':global'
   * See: [Process registry in Elixir: a practical example](https://www.brianstorti.com/process-registry-in-elixir/)
     * via tuple is basically a way to tell Elixir that we will use a custom module to register our processes.
@@ -740,21 +731,22 @@ Timed out. No message received in 2 seconds.
 
 If you want to use ':via' and implement your own register, then it must support the four base functions[Cai18,p178], [Cai18,p176]:
 
-  * register_name/2
-  * unregister_name/1
-  * whereis_name/1
-  * send/2
+* register_name/2
+* unregister_name/1
+* whereis_name/1
+* send/2
 
-See also the source code: https://github.com/elixir-lang/registry/blob/master/lib/registry.ex
-
+See also the source code: [](https://github.com/elixir-lang/registry/blob/master/lib/registry.ex)
 
 ## Supervisors
+
 A supervisor is a process whose sole responsibility is to supervise other processes[Cai18,p123].
 
-* https://hexdocs.pm/elixir/Supervisor.html
-* http://erlang.org/doc/design_principles/des_princ.html
+* [](https://hexdocs.pm/elixir/Supervisor.html)
+* [](http://erlang.org/doc/design_principles/des_princ.html)
 
 After having its process created, a supervisor will
+
 * configure itself to trap exit signals[Cai18,p123].
 * Then, create  links between itself and each one of its children[Cai18,p123].
   * With this in place, if a child crashes, the supervisor will receive an exit signal, allowing it to react to this event, according to the
@@ -768,7 +760,7 @@ children will also be immediately terminated, which is useful to avoid dangling 
 * You can specify child config at the supervisor definition of the configuration can be a map in the child module (`def child_spec(_) do`)
   * You may not have to define a child_spec/1 function on every occasion. For instance, the Agent and Task modules.
 
-#### Supervisor integration
+### Supervisor integration
 
 * To plug a module into the supervisor's behaviour, we only need to implement one callback: init/1(Cai18,p124) implemented in the child.
   * This callback will provide the specification of the processes that are started by this supervisor, along with some configuration. To interact with supervisors, we use the Supervisor module provided by Elixir.
@@ -777,7 +769,7 @@ children will also be immediately terminated, which is useful to avoid dangling 
 
 Other example of how the child code could look:
 
-See also: https://stackoverflow.com/questions/46994003/how-do-i-properly-return-from-a-worker-processs-init
+See also: [](https://stackoverflow.com/questions/46994003/how-do-i-properly-return-from-a-worker-processs-init)
 
 ```text
 # If you use GenServer, then this function is not needed, since it is part of GenServer
@@ -798,6 +790,7 @@ See also: https://stackoverflow.com/questions/46994003/how-do-i-properly-return-
 ```
 
 #### Supervision trees
+
 (,p133)
 
 * If designed properly, supervision trees allow you to minimize the effects of an error on a certain part of your system, allowing the rest to operate as usual.
@@ -806,28 +799,29 @@ See also: https://stackoverflow.com/questions/46994003/how-do-i-properly-return-
 * Usually, root supervisors are defined in the application.ex file, which is the starting point of the application.
   * Note that if you use the --sup flag when creating a new project with Mix, this is automatically done by the generators(,p134).
 
-
 ### Supervisor children
 
-There are three ways to add a child to a supervisor: https://hexdocs.pm/elixir/1.12/Supervisor.html
+There are three ways to add a child to a supervisor: [](https://hexdocs.pm/elixir/1.12/Supervisor.html)
 
 XXX
 
-
 ## code documentation
 
-See: https://hexdocs.pm/ex_doc/Mix.Tasks.Docs.html
+See: [](https://hexdocs.pm/ex_doc/Mix.Tasks.Docs.html)
 
-1. edit mix.exs
-2. mix deps.get
-3. mix docs
-4. chromium doc/index.html
+* 1 - edit mix.exs
+* 2 - mix deps.get
+* 3 - mix docs
+* 4 - chromium doc/index.html
   * to display the documentation
 
+### documenting with mix.exs
+
 #### Edit mix.exs
+
 Add the follwoing to the `def project do` section
 
-```
+```text
    # Docs
    name: "My App",
    source_url: "https://github.com/USER/PROJECT",
@@ -840,13 +834,14 @@ Add the follwoing to the `def project do` section
 ```
 
 Add the following to the `defp deps do` section
-```
+
+```text
       {:ex_doc, "~> 0.24", only: :dev, runtime: false}
 ```
 
 if `mix docs` fails with '** (Mix) The task "docs" could not be found. Did you mean "do"?' then it is because you forgot to add `:ex_doc` to the mix.exs file.
 
-# Functions
+## Functions
 
 * functions in Elixir are a type as well; in fact, they are a first-class citizen, as they can be assigned to a variable and passed as
 arguments to other functions(,27)
@@ -860,11 +855,11 @@ arguments to other functions(,27)
       * function names ending in ? indicate that that function either returns true or false.
   * Note that unlike anonymous functions, we don't need to put a dot between the function name and the parenthesis when calling named functions. This is deliberate and serves to explicitly differentiate calls to anonymous and named functions(,p31).
 * A version of a function is referred to in Elixir as a "function clause". A single function can have multiple clauses.
-* Named functions in Elixir are identified by: 
-  * their module name, 
-  * the function's own name, 
+* Named functions in Elixir are identified by:
+  * their module name,
+  * the function's own name,
   * their arity.
-    *  The arity of a function is the number of arguments it receives.
+    * The arity of a function is the number of arguments it receives.
       * e.g. Helpers.StringHelper.palindrome?/1 takes on argument.
       * This concept is important because functions with the same name but different arities are, in effect, two different functions.
 * The common pattern in Elixir is to have lower-arity functions being implemented as calls to functions of the same name but with a higher arity(,p32).
@@ -872,23 +867,25 @@ arguments to other functions(,27)
 * `defp` defines a private function.
 * optional typespec return value
   * `function_name(argument_type) :: return_type` (,p49)
-* default arguments. 
+* default arguments.
   * We do that by using the '\\' operator after argument name, followed by the default value:
     * 'def emphasize(phrase, number_of_marks \\ 3) do'
   * This will generate two functions with the same name and different arities.
 * Elixir will search from top to bottom for a clause that matches(,p34).
 * we can use pattern matching in named functions.
-```
+
+```text
 def emphasize(_phrase, 0) do
 "This isn't the module you're looking for"
 end
 ```
-* guard clauses, which extend on the pattern matching mechanism and allow us to set broader expectations on our functions. 
+
+* guard clauses, which extend on the pattern matching mechanism and allow us to set broader expectations on our functions.
   * To use a guard clause on a function, we use the when clause after the list of arguments.
     * e.g. `def palindrome?(term) when is_bitstring(term) do`
     * `def palindrome?(_term), do: {:error, :unsupported_type}` (must come after the 'when' claused function definition.
-  * See also: https://hexdocs.pm/elixir/guards.html
-  * and: (Elixir Guards)[https://kapeli.com/cheat_sheets/Elixir_Guards.docset/Contents/Resources/Documents/index]
+  * See also: [](https://hexdocs.pm/elixir/guards.html)
+  * and: [Elixir Guards](https://kapeli.com/cheat_sheets/Elixir_Guards.docset/Contents/Resources/Documents/index)
 * defguard - construct, which allows us to define clauses that can be reused.
   * e.g. `defguard is_string(term) when is_bitstring(term)`
 * File.stat! , which works similarly to File.stat , but, instead of returning a {:ok, result} tuple, it returns the result itself.
@@ -898,6 +895,7 @@ end
 ### Function parameters
 
 Example of a function parameter set (for stun response message):
+
 * `{:stun_binding, :response = _class, _address, _port, stun_msg}`
   * first parameter must be the atom: ':stun_binding'
   * second parameter must be the atom ':response' (the '= _class' is there to inform the reader that is is the 'class' of the stun that it is picked from.
@@ -908,7 +906,7 @@ Example of a function parameter set (for stun response message):
 
 ### Function overload
 
-```
+```text
   # If compare_test() is not called with two identical values, then this function instance will not be used.
   def compare_test(alpa, alpa) do
     IO.puts("DDD compare_test() with vars")
@@ -918,8 +916,6 @@ Example of a function parameter set (for stun response message):
     IO.puts("DDD compare_test() no care")
   end
 ```
-
-
 
 ### recursion
 
@@ -931,7 +927,7 @@ Example of a function parameter set (for stun response message):
 * First look for the simplest possible case, one that has a definite answer. This will be the anchor(Tho18,p56).
  Then look for a recursive solution that will end up calling the anchor case(Tho18,p56).
 
-```
+```text
 def multiply(list, accum \\ 1)
 def multiply([], accum), do: accum
 def multiply([head | tail], accum) do
@@ -955,7 +951,8 @@ end
   *the capture operator can also be used with named functions.
 
 This defines 'my_function/2'
-```
+
+```text
 my_function = fn a, b -> a + b end
 ```
 
@@ -969,7 +966,8 @@ my_function = fn a, b -> a + b end
 #### An anonymous function can also have multiple implementations
 
 An anonymous function can also have multiple implementations , depending on the value and/or type of the arguments provided. Let's see this in action with an example:
-```
+
+```text
 iex> division = fn
 ...>   (_dividend, 0) -> :infinity
 ...>   (dividend, divisor) -> dividend / divisor
@@ -979,15 +977,15 @@ iex> division = fn
 #### The & and anonymous functions
 
 * The & operator converts the expression that follows into a function(Tho18,p49).
-  * Inside that expression, the placeholders &1, &2, and so on correspond to the first, second, and subsequent parameters of the function. 
+  * Inside that expression, the placeholders &1, &2, and so on correspond to the first, second, and subsequent parameters of the function.
   * So &(&1 + &2) will be converted to `fn p1, p2 -> p1 + p2 end`.
 * There’s a second form of the & function capture operator(Tho18,p50).
   * You can give it the name and arity (number of parameters) of an existing function, and it will return an anonymous function that calls it.
 
 ### Protocols?
 
-* https://elixir-lang.org/getting-started/protocols.html
-  * define the protocol using defprotocol 
+* [](https://elixir-lang.org/getting-started/protocols.html)
+  * define the protocol using defprotocol
     * its functions and specs may look similar to interfaces or abstract base classes in other languages.
   * add implementation using defimpl.
     * `defimpl PROTOCOL, for: TYPE do`
@@ -995,7 +993,7 @@ iex> division = fn
 
 #### Example
 
-```
+```text
 defprotocol MyProtocol do
   @spec mysize(t) :: int.t()
   def mysize(input)
@@ -1008,12 +1006,11 @@ end
 
 Call the above: `MyProtocol.size("test")`
 
-
 #### Enumerable
 
-* The Enum module is referred to as being eager. 
+* The Enum module is referred to as being eager.
   * This means that when processing a collection,
-  * this module will load the entire collection into memory. 
+  * this module will load the entire collection into memory.
   * Furthermore, if you have a chain of functions you want to apply to a collection, the Enum module will iterate through your collection as many times as the functions are applying to it.
 
 #### Stream
@@ -1023,7 +1020,7 @@ See also: Streams are a really nimble way to process large, or even infinite, co
 * lazy processing
 
 * Streams are a really nimble way to process large, or even infinite, collections.
-* When working with lazy enumerables, 
+* When working with lazy enumerables,
   * the entire collection never gets loaded into memory,
   * the computations aren't made right away.
     * The results are produced as they are needed.
@@ -1041,12 +1038,12 @@ is used to create a new structure from the values of an existing collection(,p41
 * In Elixir, they aren't used as often as in traditional imperative languages, because we can fulfill our control-flow needs, using a mix
 of pattern matching, multi-clause functions, and guard clauses.
 
-#### if
+### if
 
 If you are using 'if' in your code, you are possibly doing something wrong.
 Check that you are using function clauses and pattern matching, where appropriate.
 
-```
+```text
 if <expression> do
 # expression was truthy
 else
@@ -1065,7 +1062,7 @@ On a single line.
 
 #### unless
 
-```
+```text
 unless <expression> do
 # expression was falsy
 else
@@ -1081,7 +1078,8 @@ end
 * You have to be very diligent with the order of the entries.
 
 e.g. (figuring out if the planet is habitable
-```
+
+```text
 cond do
   planet == "earth" -> :livable
   vehicle == "spaceship" -> :livable
@@ -1090,7 +1088,7 @@ cond do
 end
 ```
 
-```
+```text
 x = 5
 cond do
   x * x == 9 -> "x was 3"
@@ -1107,7 +1105,7 @@ end
 * These patterns may include guard clauses.
 * These patterns are matched (from top to bottom), and will run the code associated with the first expression that matches.
 
-```
+```text
 case Enum.random(1..10) do
   2 -> "The lucky ball was 2"
   7 -> "The lucky ball was 7"
@@ -1119,13 +1117,12 @@ end
 #### with
 
 * It allows you to use pattern matching on the return value of each expression,
- * running the do block if every pattern matches.
-  * If one of the patterns doesn't match, two things may happen: 
-    * If provided, the else block will be executed;
-    * otherwise, it will return the value that didn't match the expression.
+  * running the do block if every pattern matches.
+    * If one of the patterns doesn't match, two things may happen:
+      * If provided, the else block will be executed;
+      * otherwise, it will return the value that didn't match the expression.
 * In practice, with allows you to replace a chain of nested instances of case or a group of multi-clause functions.
 * Moreover, you can control how to handle each error separately, using pattern matching inside the else block.
-
 
 ### Exceptions
 
@@ -1135,11 +1132,11 @@ end
   * If you provide only one argument, it will raise a RuntimeError , with the argument as the message.
   * If you provide two arguments, the first argument is the type of error, while the second is a keyword list of attributes for that error (all errors must at least accept the message: attribute).
 * rescue - construct (you can rescue from a try block or from a whole function, pairing it with def ).
-  * You define patterns on the rescue clause. 
+  * You define patterns on the rescue clause.
     * You can use _ to match on anything.
   * If none of the patterns match, the error will not be rescued and the program will behave as if no rescue clause was present.
   * you can also pass an 'else' and/or an 'after' block to the try/rescue block.
-  * The 'else' block will match on the results of the try body when it finishes without raising any error. 
+  * The 'else' block will match on the results of the try body when it finishes without raising any error.
   * The 'after' construct, it will always get executed, regardless of the errors that were raised. This is commonly used to clean up some resources (closing a file descriptor, for instance).
 * use throw + catch
   * using 'throw' instead of 'raise' , and 'catch' instead of 'rescue'.
@@ -1163,9 +1160,9 @@ end
   * only: and except: also accept :modules and :functions.
   * always try to pass the only: option when using import.
 * use , which is a macro. This is commonly used to bring extra functionality to our modules.
-  *  Beneath the surface, use calls the require directive and then calls the __using__/1 callback, which allows the module being used to inject code into our context.
+  * Beneath the surface, use calls the require directive and then calls the __using__/1 callback, which allows the module being used to inject code into our context.
 
-```
+```text
 defmodule ModuleName do
 end
 ```
@@ -1183,7 +1180,7 @@ end
     * So `IO` becomes `Elixir.IO`(Tho18,p68).
 * nested modules are an illusion - all modules are defined at the top level. When we define a module inside another, Elixir simply prepends the outer module name to the inner module name, putting a dot between the two(Tho18, p66).
 
-#### Module directives
+### Module directives
 
 Modules have three directives
 
@@ -1217,21 +1214,22 @@ Modules have three directives
 
 ## Behaviours
 
-* Behaviours provide a way to describe a set of functions that have to be implemented by a module, while also ensuring that the module implements the functions in that set. 
+* Behaviours provide a way to describe a set of functions that have to be implemented by a module, while also ensuring that the module implements the functions in that set.
   * If you come from an object-oriented programming background, you can think of behaviours as abstract base classes that define interfaces. * After declaring the behaviour, we can then create other modules that adopt this behaviour.
 * A behaviour creates an explicit contract, which states what the modules that adopt the behaviour need to implement.
 * A behaviour is created using the `@callback` directive inside a module, providing a typespec for each function this behaviour contains.
 
 Definition:
 
-```
+```text
 defmodule Presenter do
   @callback present(String.t) :: atom
 end
 ```
+
 Implementation/Usage:
 
-```
+```text
 defmodule CLIPresenter do
   @behaviour Presenter
   @impl true
@@ -1240,32 +1238,32 @@ defmodule CLIPresenter do
   end
 end
 ```
-## Protocols 
+
+## Protocols
 
 Seems to be like behaviors but for data sets?
 
-See: http://elixir-lang.github.io/getting-started/protocols.html
+See: [](http://elixir-lang.github.io/getting-started/protocols.html)
 
-```
+```text
 defprotocol Size do
   @doc "Calculates the size of a data structure"
   def size(data)
 end
 ```
 
-# Testing
+## Testing
 
 * Run specific test module: `MIX_ENV=dev mix test test/my_module.exs`
 * Run a speficic test within a module `MIX_ENV=dev mix test test/my_module.exs:14`
   * With '14' being the line the test starts on.
 
-
 ## Unit testing
 
 See: Chapter 9 , Finding Zen Through Testing
 
-* https://medium.com/blackode/elixir-testing-running-only-specific-tests-746cfc24d904
-* https://hexdocs.pm/ex_unit/ExUnit.html
+* [](https://medium.com/blackode/elixir-testing-running-only-specific-tests-746cfc24d904)
+* [](https://hexdocs.pm/ex_unit/ExUnit.html)
 
 ### Running unit tests
 
@@ -1310,24 +1308,24 @@ end
 
 ## Integration testing
 
-# Application lifecycle
+## Application lifecycle
 
 * when a process dies, the "supervisor" is informed about it
   * TODO investigate how this is handled, and by whom
   * What happens if there is no supervisor? perhaps cai18 has some insights into that.
 
-# Libraries
+## Libraries
 
-## Logging
+### Logging
 
-* https://timber.io/blog/the-ultimate-guide-to-logging-in-elixir/
+* [](https://timber.io/blog/the-ultimate-guide-to-logging-in-elixir/)
 
 * It seems like there is a single logger process for all process in the application.
   * It seem like the Logger is a GenServer
 
 #### Change the the global logging level from an application
 
-* https://christopherjmcclellan.wordpress.com/2018/06/02/how-to-change-elixir-log-levels-for-a-running-application/
+* [](https://christopherjmcclellan.wordpress.com/2018/06/02/how-to-change-elixir-log-levels-for-a-running-application/)
 
 ```Elixir
 require Logger
@@ -1341,9 +1339,9 @@ Logger.configure(level: :debug)
 
 #### GenServer References
 
-* https://hexdocs.pm/elixir/GenServer.html
-* https://elixir-lang.org/getting-started/mix-otp/genserver.html
-* https://blog.appsignal.com/2018/06/12/elixir-alchemy-deconstructing-genservers.html
+* [](https://hexdocs.pm/elixir/GenServer.html)
+* [](https://elixir-lang.org/getting-started/mix-otp/genserver.html)
+* [](https://blog.appsignal.com/2018/06/12/elixir-alchemy-deconstructing-genservers.html)
 
 #### GenServer vocabulary
 
@@ -1354,15 +1352,14 @@ TODO - does a call to 'handle_call/3' instantiate a process that dies when it ha
 
 #### GenServer overview
 
-* A GenServer is implemented in two parts: 
+* A GenServer is implemented in two parts:
   * the client API
   * the server callbacks
 
 You can either combine both parts into a single module or you can separate them into a client module and a server module.
 
 * The client is any process that invokes the client function.
-* The server is always the process identifier or process name that we will explicitly pass as argument to the client API. 
-
+* The server is always the process identifier or process name that we will explicitly pass as argument to the client API.
 
 * The whole GenServer instantiation is a single process.
   * The process is kept running(which is how the 'state' is preserved between calls.
@@ -1376,7 +1373,7 @@ You can either combine both parts into a single module or you can separate them 
 
 I wonder if this is the base concept for a genserver
 
-```
+```elixir
 defmodule PingPong do
   def start_link do
     spawn_link(fn -> loop() end)
@@ -1392,7 +1389,6 @@ defmodule PingPong do
 end
 ```
 
-
 ### GenServer Callback functions
 
 For both cast and call
@@ -1400,7 +1396,7 @@ For both cast and call
 * Requests are often specified as tuples, in order to provide more than one "argument" in that first argument slot.
 * It is common to specify the action being requested as the first element of a tuple, and arguments for that action in the remaining elements.
 
-See: https://hexdocs.pm/elixir/GenServer.html
+See: [](https://hexdocs.pm/elixir/GenServer.html)
 
 * init/1
   * Called from GenServer.start_link/3 (start_link/3 blocks, until init/1 is done)
@@ -1417,7 +1413,7 @@ See: https://hexdocs.pm/elixir/GenServer.html
   * Parameters
     * request -Typically, an atom specifying the message type or action the server should perform[Bal15,p171].
     * state - current state(the internal data.
-  * Returns: {:noreply, new_state}. 
+  * Returns: {:noreply, new_state}.
     * :noreply - indicates that the server should not send a reply back to the client(since this is an asynchronous call).
       * {:stop, reason, new_state} stops the loop and terminate/2 is called with the reason reason and state new_state.
         * The process exits with reason reason.
@@ -1428,8 +1424,8 @@ See: https://hexdocs.pm/elixir/GenServer.html
   * Parameters
     * request -
     * _from - the process from which the request is received
-    * state - current state 
-  * Returns: {:reply, reply, new_state}. 
+    * state - current state
+  * Returns: {:reply, reply, new_state}.
     * :reply - indicates that the server should send a reply back to the client.
       * Returning {:noreply, new_state} does not send a response to the caller and continues the loop with new state new_state. The response must be sent with reply/2.
       * {:stop, reason, reply, new_state} stops the loop and terminate/2 is called with reason reason and state new_state.
@@ -1440,7 +1436,7 @@ See: https://hexdocs.pm/elixir/GenServer.html
     * [{:continue continue}] - handle_continue/2 is invoked immediately after with 'continue' as the first parm value.
 * handle_continue/2 - It is useful for performing work after initialization or for splitting the work in a callback in multiple steps, updating the process state along the way.
   * Parameters
-    * continue - 
+    * continue -
     * state
   * Returns - Same as handle_cast/2.
 * handle_info/2 - handle all other messages
@@ -1456,7 +1452,7 @@ See: https://hexdocs.pm/elixir/GenServer.html
     * A list of options which can be used to specify things like the name of the server.
   * returns
     * {:ok, pid}[Bal15,p172]
-* call/2 - 
+* call/2 -
   * 'routes' to handle_call/3 in the GenServer implementation.
 
 #### PID vs name reference
@@ -1470,7 +1466,8 @@ See [Bal15,p174]
 Regular Expressions works same as [Perl Compatible Regular Expressions](http://www.pcre.org/)
 
 From Tho18, p28
-```
+
+```elixir
 iex> Regex.run ~r{[aeiou]}, "caterpillar"
 ["a"]
 iex> Regex.scan ~r{[aeiou]}, "caterpillar"
@@ -1483,21 +1480,21 @@ iex> Regex.replace ~r{[aeiou]}, "caterpillar", "*"
 
 ### Plug
 
-#### Purpose
+#### Plug Purpose
 
-#### Overview
+#### Plug Overview
 
 * Plug seems to be something to handle http traffic.
 * It seems to me that you connect several plugs together to handle different situations.
 * Plug is part of Cowboy.
 * From: [Phoenix description of plug](https://hexdocs.pm/phoenix/1.3.1/plug.html)
-  * Plug is a specification for composable modules in between web applications. 
+  * Plug is a specification for composable modules in between web applications.
   * It is also an abstraction layer for connection adapters of different web servers.
   * The basic idea of Plug is to unify the concept of a “connection” that we operate on.
 * In order to use Plug, you need a webserver and its bindings for Plug.
   * The Cowboy webserver is the most common one.
 
-#### References
+#### Plug References
 
 * [Introduction to plug](https://www.viget.com/articles/building-blocks-of-elixir-plug/)
 * [Plug source code](https://github.com/elixir-plug/plug)
@@ -1521,8 +1518,7 @@ passed to call.
 
 ### TCP
 
-* https://www.openmymind.net/Elegant-TCP-with-Elixir-Part-2-Message-Boundaries/
-  * 
+* [](https://www.openmymind.net/Elegant-TCP-with-Elixir-Part-2-Message-Boundaries/)
 
 ### Protobuf
 
@@ -1548,31 +1544,29 @@ re-run the test(s)
 ### Providing run-time configuration to the application
 
 Use destileri.release
-and config tuples: https://hexdocs.pm/config_tuples/readme.html
+and config tuples: [](https://hexdocs.pm/config_tuples/readme.html)
 
-1. The config/config.ex is compiled at compile time, into a config code
-2. the config code is read by the application when the application is loaded.
-3. The config tupple will be run before the application is executed
+* 1 - The config/config.ex is compiled at compile time, into a config code
+* 2 - the config code is read by the application when the application is loaded.
+* 3 - The config tupple will be run before the application is executed
   * and the config tuple will scan the config/config.ex, when config tupple is started
-  * config tupple will replace all `{:system, ` code with the ENV var value
-4. config tupple will write every value into the config code(which now contains the ENV defined value)
-5. the application will read the config code, and now have the ENV provided values.
+  * config tupple will replace all `{:system,` code with the ENV var value
+* 4 - config tupple will write every value into the config code(which now contains the ENV defined value)
+* 5 - the application will read the config code, and now have the ENV provided values.
 
 ## Databases
 
 ### mnesia
 
-* (Mnesia - Elixir school)[https://elixirschool.com/en/lessons/specifics/mnesia/]
-* (mnesia manual page)[http://erlang.org/doc/man/mnesia.html#system_info-1]
-* (Using Mnesia in an Elixir Application)[https://blog.appsignal.com/2020/05/19/using-mnesia-in-an-elixir-application.html]
-* (Mnesia And The Art of Remembering)[https://learnyousomeerlang.com/mnesia]
-
-
+* [Mnesia - Elixir school](https://elixirschool.com/en/lessons/specifics/mnesia/)
+* [mnesia manual page](http://erlang.org/doc/man/mnesia.html#system_info-1)
+* [Using Mnesia in an Elixir Application](https://blog.appsignal.com/2020/05/19/using-mnesia-in-an-elixir-application.html)
+* [Mnesia And The Art of Remembering](https://learnyousomeerlang.com/mnesia)
 
 ## Metaprogramming
 
-* https://blog.appsignal.com/2021/09/07/an-introduction-to-metaprogramming-in-elixir.html
-* Mcc15 - https://pragprog.com/titles/cmelixir/metaprogramming-elixir/
+* [](https://blog.appsignal.com/2021/09/07/an-introduction-to-metaprogramming-in-elixir.html)
+* Mcc15 - [](https://pragprog.com/titles/cmelixir/metaprogramming-elixir/)
 
 Used for:
 
@@ -1589,16 +1583,17 @@ Used for:
 
 * When a macro is first declared, the arguments of that macro are automatically converted into AST so that you don't need to parse the arguments manually. The arguments will not be evaluated beforehand.
 
-
 AST
-```
+
+```elixir
 {
   :+,                                 # operation name,
   [context: Elixir, import: Kernel],  # metadata,
   [1, 2]                              # operation arguments
 }
 ```
-* unquote -Toggles the unquoting behavior in quote. 
+
+* unquote -Toggles the unquoting behavior in quote.
   * By disabling it, any unquote call is converted to an AST of the macro call (as with any other macro/function call).
   * This defers the evaluation of unquote to a later point.
   * Does 'unquote' inside a 'quote' sort of mean "do not quote this part(because it is already quoted"?
@@ -1613,7 +1608,7 @@ You can access the AST representation of any Elixir expression by using the quot
 
 ### Compilation
 
-* https://blog.appsignal.com/2021/10/05/under-the-hood-of-macros-in-elixir.html
+* [](https://blog.appsignal.com/2021/10/05/under-the-hood-of-macros-in-elixir.html)
 
 1. Parsing - The Elixir source code (program) is parsed into an AST, which we will call the initial AST.
 2. Expansion - The initial AST is scanned and macro calls are identified. Macros are executed. Their output (AST) is injected and expanded into the callsite. Expansion occurs recursively, and a final AST is generated.
@@ -1638,8 +1633,7 @@ You can access the AST representation of any Elixir expression by using the quot
 * Elixir macros are something of a black art, but they make it possible to flush out nontrivial boilerplate at compile time and extend the language with your own DSL-like constructs.
 * Macros contain two contexts — a macro context and a caller context:
 
-
-```
+```elixit
 1 defmacro foo do
 2  # This is the macro's context, this is executed when the macro is called
 3
@@ -1649,10 +1643,10 @@ You can access the AST representation of any Elixir expression by using the quot
 7  end
 8end
 ```
-* The caller's context is the behavior declared in the quote. 
+
+* The caller's context is the behavior declared in the quote.
   * The quote generated AST is the macro's output and is injected into and expanded at the callsite.
   * The behavior defined under the caller's context 'belongs' to the caller, not the module where the macro is defined.
-
 
 #### Abstract Syntax Trees(AST) - Quoted Expressions
 
@@ -1660,11 +1654,9 @@ You can access the AST representation of any Elixir expression by using the quot
 
 * literals - has the same value before and after after quoting them.
 
-
-
 ## Trouble shooting
 
-### mix.exs
+### troubleshooting mix.exs
 
 #### mix.exs an exception was raised
 
