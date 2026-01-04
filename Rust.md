@@ -161,6 +161,14 @@ surrounding scope; it closes them in(Bal17,p94).
   * When possible, stack allocation is preferred in Rust over heap allocation, because accessing the stack is a lot more efficient(Bal17,p133).
 * Static dispatch - see dispatch, static.
 * striding - transforming a map location (x,y) into a vector indices(Wol21,p81)
+* Target pattern
+  * `<arch><sub>-<vendor>-<sys>-<env>`
+    * arch: x86_64, i386, arm, ...
+    * sub:
+      * [example for arm]: v5, v6, v7m
+    * vendor: [optional] pc, apple, ibm, ...
+    * sys: none, linux, wind32, darwin
+    * env: eabi, gnu, elf
 * Traits - are a way to define shared functionality for objects.
   * Traits are similar to interfaces found in other languages, which you use to define a contract(Wol21,p49).
   * A trait mostly contains a description of methods, that is, their type declarations or signatures, but no real implementation(Bal17,p117)
@@ -432,6 +440,14 @@ lto = true
   * {:} - take
   * {:?} - raw printing
   * {:#?} - prtty print anyt type that supports the debug trait(Wol21,35)
+
+#### Debug via vs-code
+
+[Rust in Visual Studio Code](https://code.visualstudio.com/docs/languages/rust)
+
+* requires extenstions
+  * rust-analyzer
+  * CodeLLLDB
 
 ### Functions
 
@@ -2022,6 +2038,31 @@ fn App() -> impl IntoView {
 * cargo add color-eyre
   * [eyre](https://crates.io/crates/color-eyre) - error handling and reporting
 
+### Raw mode vs normal mode
+
+* From ChatGPT
+  * Raw mode when building interactive terminal UIs that need to respond to every key press, mouse event, or terminal resize immediately.
+    * Raw mode disables line buffering, disables input echo, and gives the program direct control over input and output.
+    * This is essential for applications like text editors, dashboards, or anything that needs real-time interaction and custom key handling.
+  * Normal (cooked) mode when the application only needs to read user input line-by-line (e.g., waiting for the user to type a command and press Enter), or when running code that should behave like a regular command-line tool.
+    * In normal mode, the terminal handles line editing, input echo, and signals like Ctrl+C.
+  
+* [let terminal = ratatui::init();](https://ratatui.rs/examples/apps/user_input/)
+
+#### normal mode
+
+```rust
+fn main() -> color_eyre::Result<()> {
+  let mut terminal = ratatui::init();
+  loop {
+
+  }
+  ratatui::restore();
+}
+```
+
+### ratatui thingies
+
 #### ratatui Pane
 
 * title
@@ -2029,10 +2070,43 @@ fn App() -> impl IntoView {
 
 ### ratatui Widgets
 
+* [Introduction to Widgets](https://ratatui.rs/concepts/widgets/)
+
 * paragraph
   * [](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Paragraph.html)
 
 * [Introduction to Widgets](https://ratatui.rs/concepts/widgets/)
+
+#### ratatui paragram
+
+* [Struct Paragraph](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Paragraph.html)
+
+#### ratatui Text and styling
+
+[ratatui crate](https://docs.rs/ratatui/latest/ratatui/index.html)
+
+* Text - a list of Lines.
+* Line - a list of Spans.
+  * [Struct Line](https://docs.rs/ratatui/latest/ratatui/text/struct.Line.html)
+* Span - a string with a specific style.
+  * [Struct Span](https://docs.rs/ratatui/latest/ratatui/text/struct.Span.html)
+
+#### ratatui tabs
+
+* [Struct Tabs](https://docs.rs/ratatui/latest/ratatui/widgets/struct.Tabs.html)
+* [tabs example](https://ratatui.rs/examples/widgets/tabs/)
+
+### textarea
+
+* cargo add tui-textarea
+
+* [tui-textarea](https://github.com/rhysd/tui-textarea)
+* [single edit line example](https://github.com/rhysd/tui-textarea/blob/main/examples/single_line.rs)
+
+#### Using TextArea
+
+* You can not combine TextArea with anything else in the same area. So you can't have 'name...: INPUT'
+  * you have to split it vertically and have 'name...:' in the left pane and the INPUT in the right pane.
 
 ## Troubleshooting
 

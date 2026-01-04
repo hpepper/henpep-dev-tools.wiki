@@ -41,17 +41,20 @@ circle cx="25" cy="75" r="20"/>
 
 #### cubic Bezier curve
 
-* path d="M x y c x1 y1 x2 y2 xe ye""
+* [Bézier Curves](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths#b%C3%A9zier_curves)
+
+* path d="M x y c dx1 dy1 dx2 dy2 dxe dye""
   * M - move absolute
   * c - cubic bezier curve
-    * x1 y1 - the control point at the beginning of the curve.
-    * x2 y2 - the control point at the end of the curve.
-    * xe ye - end point of curve
+    * dx1 dy1 - the control point at the beginning of the curve.
+    * dx2 dy2 - the control point at the end of the curve.
+    * dxe dye - end point of curve
       * start point is x y
 
 #### elliptical Arc curve
 
 * [9.3.8. The elliptical arc curve commands](https://www.w3.org/TR/SVG/paths.html)
+* [Elliptical Arcs with SVG](https://www.svgbasics.com/arcs.html)
 
 * A rx ry x-axis-rotation large-arc-flag sweep-flag x y
   * Draws an elliptical arc from the current point to (x, y).

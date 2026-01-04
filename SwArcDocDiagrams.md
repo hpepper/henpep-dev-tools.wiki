@@ -129,3 +129,24 @@ graph BT
   B --- Outside2
   X ~~~ Z
   ```
+
+#### Deployment
+
+```mermaid
+graph TB
+  subgraph VM1 [Game VM]
+    CS2[CS2 server]
+    Filebeat
+  end
+
+  subgraph VM2 [Statistics VM]
+    HAProxy
+    subgraph Docker
+      Logstash
+      Elasticsearch
+      Kibana
+      Statistics2web
+      WebServer
+    end
+  end
+```

@@ -4,6 +4,7 @@
 
 ### References
 
+* [https://www.youtube.com/watch?v=TOAynddiu5M](Embedded Rust setup explained)
 * [Rust on ESP32 - Getting started](https://www.youtube.com/watch?v=o8yNNVFzNnM)
 * [Writing Rust apps on ESP32-C3](https://github.com/flyaruu/rust-on-esp32)
 * [Rust on ESP-IDF "Hello, World" template](https://github.com/esp-rs/esp-idf-template)
@@ -15,6 +16,66 @@
 * [Edge IoT with Rust on ESP: Ping!](https://dev.to/theembeddedrustacean/edge-iot-with-rust-on-esp-ping-56bg)
 
 ## Installation
+
+### Install for micro:bit
+
+Origin: [https://www.youtube.com/watch?v=TOAynddiu5M](https://www.youtube.com/watch?v=TOAynddiu5M)
+
+* install rust with rustup
+* rustup update
+* rustup show
+* Identify the micro controller on the board
+  * [About the BBC micro:bit](https://tech.microbit.org/hardware/)
+    * Core variant: Arm Cortex-M4
+  * [Cortex-M4](https://developer.arm.com/Processors/Cortex-M4)
+    * Architecture: Armv7E-M
+    * ISA(Instruction set): Thumb ot Thumb-2
+  * [Platform Support - The rustc book](https://doc.rust-lang.org/beta/rustc/platform-support.html)
+    * search for ARMV7em
+      * [16.16.8. thumbv7em-none-eabi*](https://doc.rust-lang.org/beta/rustc/platform-support/thumbv7em-none-eabi.html)
+        * Verify it is for bare-metal
+        * look for the one with FPU.
+        * thumbv7em-none-eabihf
+          * How do I no to choose the one ending in 'hf'?
+* Install the target
+  * `rustup target add thumbv7em-none-eabihf`
+  * `rustup show`
+
+#### Look up required crates
+
+* [Search Results for 'cortex-m-rt'](https://crates.io/search?q=cortex-m-rt)
+  * [cortex-m-rt](https://crates.io/crates/cortex-m-rt)
+
+#### Start a new project for micro:bit
+
+* cargo new first_rustymicrobit
+* cd first_rustymicrobit
+* cargo add cortex-m-rt
+* touch memory.x
+* mkdir .cargo
+* touch .cargo/config.toml
+* mkdir .vscode
+* touch .vscode/settings.json
+* cargo add panic_halt
+* rustup component add llvm-tools
+* cargo install cargo-binutils
+  * wrapper for llvm-tools
+* cargo size -- -Ax
+* cargo install cargo-embed
+  * `curl -LsSf https://github.com/probe-rs/probe-rs/releases/latest/download/probe-rs-tools-installer.sh | sh`
+    * [](https://probe.rs/)
+* plugin the microbit
+* probe-rs chip list
+
+* memory.x
+  * find the data sheet under [nRF52 Application Processor](https://tech.microbit.org/hardware/#nrf52-application-processor)
+    * the microbit v1.5 uses [nRF51822](https://www.nordicsemi.com/Products/nRF51822)
+
+* .cargo/config.toml
+
+* src/main.rs
+
+### Old install
 
 * . ~/export-esp.sh
 * cargo espflash board-info
