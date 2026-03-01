@@ -363,6 +363,7 @@ Std 1233, 1998 Edition IEEE GUIDE FOR
 %X% TODO V Link to Volere.
 
 | Type | Pattern Type | Description |
+| ---- | ------------ | ----------- |
 | Accessibility | Accessibility | e.g., different navigation paths for novice and experienced users.|
 | | Approval | |
 | | Authentication, User | |
