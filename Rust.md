@@ -70,7 +70,7 @@ others:
 - [opentelemetry_jaeger](https://docs.rs/opentelemetry-jaeger/latest/opentelemetry_jaeger/)
 - [tracing_jaeger](https://docs.rs/tracing-jaeger/latest/tracing_jaeger/)
 - [reactivemanifesto](https://www.reactivemanifesto.org/)
-- [Choosing a Rust web framework](https://rustworkshop.co/2024/03/07/choosing-a-rust-web-framework/)
+- [Choosing a Rust web framework](https://rustw!orkshop.co/2024/03/07/choosing-a-rust-web-framework/)
 
 TODO read:
 
@@ -347,6 +347,10 @@ cargo metadata --no-deps --format-version 1 | jq -r '.target_directory'
 | Medium project        | Explicit [[bin]] entries |
 | Microservices / teams | Cargo workspace          |
 | Monorepo              | Workspace + shared libs  |
+
+
+- TODO workspace - See adv hands on p 5,6
+
 
 ## GMP - Good manufacturing process
 

@@ -35,6 +35,12 @@ Describe installation, build and development
 
 ### Install development environment
 
+- `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash`
+- nvm install 24
+- mkdir PROJECT_DIR
+- cd PROJECT_DIR
+- npm init
+
 ### Structure of developement directory
 
 * node_modules - dependencies of our dependencies.

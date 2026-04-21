@@ -55,3 +55,24 @@ Algorithms
 - Sidewinder - buc15, p12
   - top row will be fully connected.
   - south to north travel will by trivial, because there will always be a way up, buc15, p15
+
+
+## Bevy
+
+- Wol25 - Herbert Wolverson; Advanced hands-on rust. 2025 B4.0
+
+TODO probably move to GameDevelopmentBevy.md later
+
+
+- ECS Wol23,p7
+  - Entity -  basically an identification number.
+    - Entities have one or more Components that describe them.
+  - Component - is designed for reuse.
+    - For example, a Position component that describes a character’s location on a game map may be reused by everything that needs to be placed on the map.
+  - Systems - query the ECS database and perform logic based on the results.
+    - Systems are designed to be easy to parallelize, taking advantage of the full potential of multi-core computers.
+  - Messages - may be passed between systems, allowing one system to depend upon the results of another.
+  - Resources -  act as globally shared data for your program.
+
+See diagram Wol25,p8
+
