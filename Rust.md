@@ -2,7 +2,8 @@
 
 ## Things to learn about the language
 
-- How to do unit testsRust allows us to use multiple let statements to create new
+- How to do unit tests
+- Rust allows us to use multiple let statements to create new
   variables with the same names as old variables, but we can't just assign a new value to an
   existing variable, unless that variable is mutable.
 - How to do Documentation
@@ -23,11 +24,12 @@
 
 - Arb18: Rust quick start guide
 - Bal17: Rust Essentials {Ivo Balbaert}
-- Hof19: Programming WebAssembly with Rust; Kevin Hoffman
-- Kol19: Hands-On Microservices with Rust; Denis Kolodin
-- Kai17: Mastering Rust {Vesa Kaihlavirta}
-- Wol21: Wolverson Hands-on Rust
 - Bos23: Rust atomics and locks {Mara Bos}
+- Hof19: Programming WebAssembly with Rust; Kevin Hoffman
+- Kai17: Mastering Rust {Vesa Kaihlavirta}
+- Kol19: Hands-On Microservices with Rust; Denis Kolodin
+- Mat19: Hands-On Datastructures and algorithms with rust; Claus Matzinger
+- Wol21: Wolverson Hands-on Rust
 
 #### Websites
 
@@ -625,6 +627,10 @@ In Rust, even when a data value uses heap memory, it is represented on the stack
   - So what types implement the Copy trait? You can check the documentation for the given type to be sure, but as a general rule, any group of simple scalar values can implement Copy, and nothing that requires allocation or is some form of resource can implement Copy[copy vs move](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#stack-only-data-copy).
   - The mechanics of passing a value to a function are similar to those when assigning a value to a variable. Passing a variable to a function will move or copy, just as assignment does[Ownership and functions](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#ownership-and-functions).
   - The ownership of a variable follows the same pattern every time: assigning a value to another variable moves it. When a variable that includes data on the heap goes out of scope, the value will be cleaned up by drop unless ownership of the data has been moved to another variable[Return Values and Scope](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#return-values-and-scope).
+- copy vs clone(Mat19,p54)
+  - Rust can copy or clone variables when necessary. 
+  - Copy performs a deep copy in the case of sized values;
+  - unsized values require a reference that has to be cloned instead
 
 #### ownership
 
@@ -859,6 +865,64 @@ fn sqroot<T: num::traits::Float>(r: T) -> Result<T, String> {...}
   - We assert that type T implements the trait num::traits::Float, and it ensures that the function can use all methods of the specified trait.
 
 Another way to do that: `fn sqroot<T>(r: T) -> Result<T, String> where T: Float { ... }` (Bal17,122).
+
+#### Gemini explanation of Trait/Interfaces
+
+Think of a Trait as a job description or a contract. It doesn't actually do any work itself; it just provides a list of rules. It says, "If you want to apply for this job, you must be able to perform these specific actions."
+
+Let's stick to our car analogy. We want to create a Trait (interface) for an Engine.
+
+```rust
+// This is the job description.
+// Notice there is no code inside the start function. The Trait doesn't care how the engine starts, it only cares that it can start.
+trait Engine {
+    // Anyone applying for this job MUST have a "start" action.
+    fn start(&self); 
+}
+
+// Now we need some actual objects (Structs) to do the work. Let's build two very different types of engines.
+struct GasEngine {
+    cylinders: u8,
+}
+
+struct ElectricMotor {
+    battery_level: u8,
+}
+
+// Right now, GasEngine and ElectricMotor are just plain data. We need them to "sign the contract" and prove they can do the Engine job. We do this using the impl (implement) keyword.
+// The GasEngine signs the contract:
+impl Engine for GasEngine {
+    fn start(&self) {
+        println!("Vroom! Firing up {} cylinders.", self.cylinders);
+    }
+}
+
+// The ElectricMotor signs the contract:
+impl Engine for ElectricMotor {
+    fn start(&self) {
+        println!("Hummmmm. Battery at {}%.", self.battery_level);
+    }
+}
+
+
+// Here is where the magic happens. Because both structs signed the Engine contract, you can write code that accepts anything that has the Engine Trait, without needing to know exactly what kind of engine it is.
+
+// This function doesn't care if it's Gas or Electric. 
+// It only asks: "Does it have the Engine Trait?"
+fn turn_the_key(engine: &impl Engine) {
+    println!("Turning the key...");
+    engine.start(); 
+}
+
+fn main() {
+    let my_v8 = GasEngine { cylinders: 8 };
+    let my_tesla_motor = ElectricMotor { battery_level: 100 };
+
+    // Both work perfectly!
+    turn_the_key(&my_v8);
+    turn_the_key(&my_tesla_motor);
+}
+```
 
 ### Iterators
 
@@ -1405,6 +1469,10 @@ println!("The magician's name is {}", name);
 
 - a pointer type `Box<T>`, A box is a non-copyable value. This pointer type is used to allocate objects on the heap(Bal17,p153).
 
+https://doc.rust-lang.org/book/ch15-01-box.html
+https://doc.rust-lang.org/std/boxed/struct.Box.html
+
+
 ### Reference counting `Rc<T>`
 
 (Bal17,p157)
@@ -1817,6 +1885,17 @@ let addr = matches.value_of("address")
 .or_else(|| Some(([127, 0, 0, 1], 8080).into()))
 .unwrap();
 ```
+
+## Data
+
+### Trees
+
+- Mat19, ch5.
+
+- Branching factor - The number of branches per node?
+  - binary trees have a branching factor of 2.
+- Leaves - the far ends of the tree.
+- Pruing - Cutting off branches?
 
 ## Math
 
