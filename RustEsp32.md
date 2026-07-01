@@ -25,6 +25,10 @@
 - Origin: [https://www.youtube.com/watch?v=TOAynddiu5M](https://www.youtube.com/watch?v=TOAynddiu5M)
 - [Embedded Rust on BBC Micro ](https://dev.to/cyrilmarpaud/embedded-rust-on-bbc-micro-bit-unlocking-vec-and-hashmap-2nm0)
 
+- On fedora
+  - sudo groupadd -r plugdev
+  - sudo usermod -a -G plugdev <your-username>
+
 - install rust with rustup
 - rustup update
 - rustup show
@@ -47,6 +51,7 @@
           - How do I no to choose the one ending in 'hf'?
 - Install the target
   - `rustup target add thumbv7em-none-eabihf`
+  - `rustup target add thumbv6m-none-eabi`
   - `rustup show`
 
 #### Look up required crates

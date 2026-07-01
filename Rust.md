@@ -358,8 +358,7 @@ cargo metadata --no-deps --format-version 1 | jq -r '.target_directory'
 - Struct names always use camel case()
 - Avoid 'use game1::\*;'(Bal17,p168)
   - makes it harder to see where names are bound(Bal17,p168)
-  - forward-incompatible, since new upstream exports can clash with
-    existing names.(Bal17,p168)
+  - forward-incompatible, since new upstream exports can clash with existing names.(Bal17,p168)
 - `unwrap()` - Remove before takeoff
   - In a production application and adhering to defensive coding practices, we would probably validate this instead of calling unwrap()(Hof19,p58).
 
@@ -446,28 +445,7 @@ lto = true
 - [Instrumentation-based Code Coverage](https://doc.rust-lang.org/rustc/instrument-coverage.html)
 - [Code coverage in Rust](https://blog.rng0.io/how-to-do-code-coverage-in-rust)
 
-## base info
-
-### debug
-
-- println
-  - {:} - take
-  - {:?} - raw printing
-  - {:#?} - prtty print anyt type that supports the debug trait(Wol21,35)
-
-#### Debug via vs-code
-
-[Rust in Visual Studio Code](https://code.visualstudio.com/docs/languages/rust)
-
-- requires extenstions
-  - rust-analyzer
-  - CodeLLLDB
-
-### Functions
-
-In Rust, you can also write a function inside another function (called a nested function), contrary to C or Java. This should only be used for small helper functions needed locally(Bal17,p59).
-
-### Types
+## Types
 
 - & - reference
   - Any assignment that isn’t a reference is a move(Hof19,p54).
@@ -531,7 +509,49 @@ In Rust, you can also write a function inside another function (called a nested 
 - u64 - 64 bit unsigned integer
 - usize - bit size is picked on what the CPU supports/prefers(Wol21,p79).
 
-#### String
+### Stack vs Heap allocation
+
+[The Stack and the Heap](https://doc.rust-lang.org/stable/book/ch04-01-what-is-ownership.html)
+
+### Heap allocation
+
+[Smart Pointers](https://doc.rust-lang.org/stable/book/ch15-00-smart-pointers.html)
+
+When the size of a variable can not be known at compile time, then the variable must be allocated on the heap.
+
+- Box<T>, for allocating values on the heap
+- Rc<T>, a reference counting type that enables multiple ownership
+- Ref<T> and RefMut<T>, accessed through RefCell<T>, a type that enforces the borrowing rules at runtime instead of compile time
+
+TODO when is each type used.
+
+Summary from chatgpr:
+
+- Box<T>: Single owner, heap allocation. Ownership follows normal Rust rules; borrowing is checked at compile time.
+- Rc<T>: Multiple owners (shared ownership) via reference counting. Immutable access by default; not thread-safe.
+- RefCell<T>: Single owner with interior mutability. Allows mutation through immutable references by enforcing borrow rules at runtime (panics if violated).
+
+They are often combined:
+
+- Rc<RefCell<T>>: Multiple owners and shared mutable access (runtime borrow checking).
+- Box<T>: Use when you just need heap allocation or recursive types.
+- Rc<T>: Use when multiple parts of your program need to own the same value.
+- RefCell<T>: Use when you need mutation but only have an immutable reference.
+
+#### Box<T>
+
+When to use: [Using Box<T> to Point to Data on the Heap](https://doc.rust-lang.org/stable/book/ch15-01-box.html)
+
+- When you have a type whose size can’t be known at compile time, and you want to use a value of that type in a context that requires an exact size
+  - A value of a recursive type can have another value of the same type as part of itself.
+  - the nesting of values of recursive types could theoretically continue infinitely, so Rust can’t know how much space the value needs.
+- When you have a large amount of data, and you want to transfer ownership but ensure that the data won’t be copied when you do so
+- When you want to own a value, and you care only that it’s a type that implements a particular trait rather than being of a specific type
+
+- when a box goes out of scope, it will be deallocated.
+  - The deallocation happens both for the box (stored on the stack) and the data it points to (stored on the heap).
+
+### String
 
 - does string start with substring? `string.starts_with(substring)`
 - return a formated String: `format!("[INFO]: {}", message)`
@@ -550,6 +570,27 @@ fn drop_doublequote(json_string: &str) -> String {
 ```
 
 TODO see the json spike for how to to this a different way...
+
+## base info
+
+### debug
+
+- println
+  - {:} - take
+  - {:?} - raw printing
+  - {:#?} - prtty print anyt type that supports the debug trait(Wol21,35)
+
+#### Debug via vs-code
+
+[Rust in Visual Studio Code](https://code.visualstudio.com/docs/languages/rust)
+
+- requires extenstions
+  - rust-analyzer
+  - CodeLLLDB
+
+### Functions
+
+In Rust, you can also write a function inside another function (called a nested function), contrary to C or Java. This should only be used for small helper functions needed locally(Bal17,p59).
 
 ### Error handling
 
