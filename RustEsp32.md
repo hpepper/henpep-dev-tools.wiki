@@ -20,6 +20,58 @@
 
 ## Installation
 
+### Installing for esp32
+
+#### Installing tools and environments
+
+- [ESP32 embedded Rust setup explained](https://www.youtube.com/watch?v=dxgufYRcNDg)
+- [esp-rs](https://github.com/esp-rs)
+
+
+- rustup target add riscv32imc-unknown-none-elf
+- rustup target list --installed
+- cargo install espflash
+  - It looks like the probe-rs is required for this [ESP32 embedded Rust setup explained - The tools](https://youtu.be/dxgufYRcNDg?si=M8Sog2YVAxtiwsWu&t=406)
+- cargo install esp-generate --locked
+  - TODO why locked?
+
+#### Setting up access to the board
+
+- plugin the board
+  - not all usbc cables will work.
+    - lsusb will not show the esporessif it the cable does not work.
+    - sudo dmesg | tail -40
+- lsusb | grep Espressif
+   - Bus 003 Device 031: ID 303a:1001 Espressif USB JTAG/serial debug unit
+- sudo vi /etc/udev/rules.d/99-esp32.rules
+  - SUBSYSTEMS=="usb", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", MODE="0660", GROUP="plugdev"
+- unplug and re-plugin the esp32.
+- lsusb | grep Espressif
+  - Bus 003 Device 033: ID 303a:1001 Espressif USB JTAG/serial debug unit
+  - sudo ls -la /dev/bus/usb/003/033
+    - crw-rw----. 1 root plugdev 189, 288 Jul 26 19:55 /dev/bus/usb/003/033
+
+
+#### Creating a new esp32 project wit esp-generate
+
+- [](https://github.com/esp-rs/esp-generate/blob/main/README.md)
+
+- esp-generate
+
+- specific esp32c3
+  - esp-generate --chip esp32c3 --option vscode  esp_blinker
+    - or: --chip esp32c3 -o vscode -o esp32c3-mini-1
+    - --output-path - where the project will be created.
+    - Select the module board
+      - press esc to back to main menu.
+    - press s for save
+  - cd esp_blinker
+  - vi .cargo/config.toml
+    - add `target-dir = "/tmp/test_esp32c3"` to [build]
+  - cargo run --release
+
+
+
 ### Install for micro:bit
 
 - Origin: [https://www.youtube.com/watch?v=TOAynddiu5M](https://www.youtube.com/watch?v=TOAynddiu5M)
@@ -153,7 +205,7 @@ Error: espflash::image_too_big (link)
 
 [](https://www.reddit.com/r/embedded/comments/1aqmsjo/cant_connect_esp32c3_to_wifi_no_matter_what_i_try/)
 
-####
+#### error: failed to run custom build command for cargo-embed v1.0.1
 
 
 ```text
@@ -184,3 +236,152 @@ Caused by:
 error: failed to compile `cargo-embed v1.0.1`, intermediate artifacts can be found at `/tmp/cargo-installdamEfN`.
 To reuse those artifacts with a future compilation, set the environment variable `CARGO_TARGET_DIR` to that path.
 ```
+## high level comminication protocols
+
+Zigbee	802.15.4	Battery-powered sensors or Zigbee mesh extenders	Low to Medium
+Matter over Thread	802.15.4 / IP	Standardized, cross-platform smart home setups	Medium
+MQTT	Wi-Fi	Lightweight custom C++/Arduino code integrations	Medium
+
+
+## low-level Communication protocols
+
+[Every Hardware Protocol Explained Simply in 10 Minutes!](https://www.youtube.com/watch?v=2LaiScfoYGQ)
+
+- UART - Universal Asynchronous Receiver Transmitter.
+- SPI - 
+- I2C -
+  - All devices receives the data
+  - Each device has its own unique address, 7 bits long
+    - Oled typicly has address: 0x3c
+    - time-clock typicly has address: 0x68
+- RS-232
+- One-wire
+
+### I2C
+
+- [Don't Pick the Wrong OLED! I²C and SPI Explained for Arduino & ESP32](https://www.youtube.com/watch?v=ICXznCN3NOI)
+
+- SDA - Data
+  - esp32c3- pin8
+- SCL - Clock
+  - esp32c3- pin9
+
+- Master
+  - sends START condition
+  - send 7-bit address + R/W bit.
+- Matching device responds with an ACK
+  - all other devices does not drive the data pin
+    - (I assume they still listen)
+
+### SPI
+
+[SPI Explained for Arduino & ESP32](https://youtu.be/ICXznCN3NOI?si=-uLdfRvK4vPHBzP2&t=209)
+
+TODO are these pins always the same on the c3 or are they arbitrarity selected?
+
+- CLK
+  - esp32c3- pin4
+- MOSI - Master Out Slave In
+  - esp32c3- pin6
+- MISO - Master In Slave Out
+  - esp32c3- pin5
+- A pin for each chip select line to each device.
+  - The line is low for the device you want to talk to, the other devices are high, and the high devices wont listen.
+
+An Oled display also uses 
+
+- a pin to reset the display for every time you want to start a new scetch.
+- a pin for DC - Data Command. Selects wether it the incomming data is raw pixel data or system commands.
+
+
+## Electronics projects
+
+https://espressif.github.io/esp32-c3-book-en/chapter_5/index.html
+
+
+- DC-DC Auto Buck Boost Converter 2.5V-15V To 5V
+- Matrix MAX7219 LED 8x8x4 Panel SPI Display Module
+- WS2812B RGB
+  - https://www.adafruit.com/product/1787?srsltid=AfmBOorGzARZjjaF-9efjJlMqox5WQpk8VHm2BvkwjbFkFHCLMKLWYAJ
+- DFPlayer Mini MP3 Player Module
+- Wemos D1 Mini Display 64×48 Shield
+
+## Troubleshooting
+
+### Assogmomg the port
+
+#### board keeps re-connecting
+
+2. Put the Chip into ROM Bootloader Mode
+If the flashed code crashes immediately upon boot (e.g., watchdog reset, invalid pin config, or panic), the native USB controller will crash with it and trigger a USB disconnect.
+
+Press and hold the BOOT button on the ESP32-C6 board.
+
+Press and release the RESET / EN button.
+
+Release the BOOT button.
+
+Check dmesg or run ls /dev/ttyACM*. The device should now remain steadily connected in ROM Download Mode.
+
+
+#### hangs at Connecting...
+
+```text
+ cargo run --release
+   Compiling esp_c6_home_assistant_client v0.1.0 (/home/hck/Dropbox/Sources/esp32/learning_esp32_hw/esp_c6_home_assistant_client)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.63s
+     Running `espflash flash --monitor --chip esp32c6 /tmp/esp_c6_home_assistant_client/riscv32imac-unknown-none-elf/release/esp_c6_home_assistant_client`
+[2026-08-16T11:59:51Z INFO ] Serial port: '/dev/ttyACM0'
+[2026-08-16T11:59:51Z INFO ] Connecting...
+```
+or
+
+1. Perform a Cold USB Boot
+A soft reset via buttons often preserves glitchy register states in the USB peripheral. A cold boot forces the ROM bootloader to initialize USB cleanly from power-off.
+
+Unplug the USB cable completely.
+
+Press and hold down the BOOT button.
+
+Plug the USB cable back in while continuing to hold BOOT.
+
+Release the BOOT button.
+
+Run the erase command:
+
+Bash
+espflash erase-flash --chip esp32c6 --port /dev/ttyACM0
+
+
+####
+
+
+- press the reset button
+- espflash monitor
+- press ctrl+r
+
+
+```text
+> cargo run --release
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.07s
+     Running `espflash flash --monitor --chip esp32c6 /tmp/esp_c6_home_assistant_client/riscv32imac-unknown-none-elf/release/esp_c6_home_assistant_client`
+[2026-08-16T12:10:11Z INFO ] Serial port: '/dev/ttyACM0'
+[2026-08-16T12:10:11Z INFO ] Connecting...
+[2026-08-16T12:10:12Z INFO ] Using flash stub
+Chip type:         esp32c6 (revision v0.2)
+Crystal frequency: 40 MHz
+Flash size:        4MB
+Features:          WiFi 6, BT 5
+MAC address:       14:c1:9f:e4:c9:a8
+App/part. size:    75,712/4,128,768 bytes, 1.83%
+[00:00:00] [========================================]       1/1       0x0      Verifying... OK!                                                                                                                                                                                            [00:00:00] [========================================]       1/1       0x8000   Verifying... OK!                                                                                                                                                                                            [00:00:00] [========================================]       1/1       0x10000  Verifying... OK!                                                                                                                                                                                            [2026-08-16T12:10:12Z INFO ] Flashing has completed!
+Commands:
+    CTRL+R    Reset chip
+    CTRL+C    Exit
+
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x0 (USB_BOOT)
+Saved PC:0x40800822
+wait usb download
+``` 
