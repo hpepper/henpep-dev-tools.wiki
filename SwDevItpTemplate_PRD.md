@@ -53,7 +53,8 @@ State what this PRD deliberately doesn't cover, so reviewers don't assume silenc
 Every requirement in this document follows these rules. An AI assistant generating or editing requirements here must apply them without being asked again.
 
 - **Statement shape**: `<WHO> shall <WHAT> <WHERE/WHEN> <CONSTRAINT>`. Example: "The billing service shall reject a charge above the account's credit limit within 200ms."
-- **Verb meaning**: "shall" or "must" means required. "will" states a fact or future intent, not a requirement. "should" or "may" means optional, a goal rather than a requirement. Don't mix "shall" and "must" in the same document, a reader may infer a priority difference that isn't there.
+- **Verb meaning**: "shall" means required.
+  - Do not use "shall", "will", "may".
 - **One requirement per line**: if a requirement needs "and," "or," or a second verb to state, split it into two requirements.
 - **Unique ID**: `<FEAT>-<TYPE>-<nnnnn>`, where `FEAT` identifies the feature or product area and `TYPE` is `FR` (Functional Requirement) for entries in Functional requirements or `AR` (Architectural Requirement) for entries in Non-functional requirements, for example `PLTF-FR-00001`. If a requirement changes enough to need a new discussion, give it a new ID rather than reusing the old one.
 - **Verifiable**: state it so a reviewer can point to a test, a demonstration, or an inspection that proves it's met. If you can't think of how to verify it, the wording is probably too vague or missing information.

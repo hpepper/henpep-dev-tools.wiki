@@ -23,6 +23,29 @@ So I Assume you would go from StoryCard or Requirement, through Design Docs to R
 
 ## Templates
 
+### HEADLINE
+
+- Description:
+  - DESCRIPTION
+- Requirement tag:
+  - RELATED_TAG-A
+- Option Selected:
+  - OPTION SELECTED
+- Reasoning:
+  - REASONING
+- Options:
+  - OPTION-A
+
+#### OPTION-A
+
+- Pros
+  - X
+- Cons
+  - Y
+
+[OPTIONAL kano/j diagram?]
+
+### Original design entries
 So a Design Entry would contain:
 
 * Id:
