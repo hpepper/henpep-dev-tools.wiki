@@ -1,4 +1,13 @@
-# SwDevFitpPgStage1OpportunityAssessment
+# SW Dev Fitp Pg Stage 2 Opportunity Assessment
+
+
+## Introduction
+
+### Purpose
+
+Help describe how to gather the VOC+VOB and consolidate the information and write up the business worthiness of the project.
+
+### Overview
 
 Consists of
 
@@ -10,9 +19,6 @@ TODO should it also contain the first VOC and QFD?
 
 VOC is part of this.
 
-## Introduction
-
-### Overview
 
 The purpose of this phase is to document the business worthiness of the project.
 

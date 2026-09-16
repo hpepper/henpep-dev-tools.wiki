@@ -7,6 +7,15 @@
 
 Quality isn't the absence of defects but the presence of value.
 
+## Introduction
+
+### Purpose
+
+### Vocabulary
+
+- HoQ - House of quality.
+- QFD - Quality Function Deployment
+
 ## Phase 1: The "House of Quality" customer attributes/quality characteristics matrix.
 
 See also: (Git06, ch5.5)
@@ -36,8 +45,8 @@ So this is where the "voice of the customer" represented by the product attribut
 
 Room 1 is used to identify, list, and weight primary, secondary, and tertiary "Voice of the _Stakeholder_" data and benchmark data by stakeholder segment. Examples of stakeholder segments are(Git06, ch5.5):
 
-- "Voice of the Customer" by market segment.
-- "Voice of the Employee" by employee segment (top management, middle management, supervisors, employees).
+- Voice of the Customer by market segment.
+- Voice of the Employee by employee segment (top management, middle management, supervisors, employees).
 - Voice of the Investor by investor segment.
 - Voice of the Supplier by type of supplier.
 - Voice of the Sub-Contractor by type of sub-contractor.

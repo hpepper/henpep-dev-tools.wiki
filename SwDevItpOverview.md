@@ -56,8 +56,8 @@ TODO, i think the VOC should be captured after the Opporunity assesment by befor
 | ITP        | 6SigFinancial | QFD      | xPoint | Topic                                  | DMADV                 | EndDoc                     | Description                                                     |
 | ---------- | ------------- | -------- | ------ | -------------------------------------- | --------------------- | -------------------------- | --------------------------------------------------------------- |
 | ItpPhase0  |               |          |        | SwDevFitpPgPhase0InitialCharter        | SixSigmaDmadvDefine   | InitialCharter             |                                                                 |
-| ItpPhase-  |               |          |        | ProjectHopper                          |                       | InitialFinancialEstimate   |                                                                 |
-| ItpPhase2  | Stage-        |          |        | SwDevFitpPgPhase2OpportunityAssessment | SixSigmaDmadvDefine   | SixSigmaCharterTable       | Opportunity assessment.                                         |
+| ItpPhase1  |               |          |        | ProjectHopper                          |                       | InitialFinancialEstimate   |                                                                 |
+| ItpPhase2  | Stage1        |          |        | SwDevItpPgPhase2OpportunityAssessment  | SixSigmaDmadvDefine   | SixSigmaCharterTable       | Opportunity assessment.                                         |
 |            |               |          |        |                                        |                       |                            |                                                                 |
 | ItpPhase3  |               |          | x15    | SwDevFitpPgStage1bProtoTyping          |                       |                            | Prototyping/Blitz                                               |
 | ItpPhase4  | Stage2        | QfdStp-  |        | SwDevFitpPgStage2ProductDefinition     | SixSigmaDmadvMeasure  | First part of FIP          | Market analysis and product definition.                         |
@@ -66,7 +66,7 @@ TODO, i think the VOC should be captured after the Opporunity assesment by befor
 | ItpPhase7  | Stage4        | QfdStp25 | x13    |                                        | SixSigmaDmadvDesign   | 1- part of FIP             | Design of the new product and supporting manufacturing process. |
 | ItpPhase8  | Stage5        |          |        |                                        |                       |                            |                                                                 |
 | ItpPhase9  |               |          |        |                                        | SixSigmaDmadvValidate |                            | Create buy in etc.                                              |
-| ItpPhase10 |               |          | x1-    |                                        |                       | Functional Requirements    |                                                                 |
+| ItpPhase10 |               |          | x11    |                                        |                       | Functional Requirements    |                                                                 |
 |            |               |          |        |                                        |                       | Architectural Requirenebts |                                                                 |
 | ItpPhase12 | Stage6        |          | x07    |                                        |                       |                            |                                                                 |
 
