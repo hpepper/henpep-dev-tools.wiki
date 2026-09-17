@@ -74,6 +74,8 @@ The purpose is is to get enough understanding of the project, needed to fill out
 
 Listed alphabetically to make it easier to look up, this is not the order in which to write or create the information.
 
+- Project name: Meaningful project name.
+- Expected gain: 
 - Business Case: The `[[SixSigmaDmadvDefine#Prepare_the_Opportunity_Statement][Opportunity statement]]` of SixSigmaDmadvDefine.
 - Dependency on other products: Does this product have strong dependencies on other products.
   - E.g. the need for a certain library or API to be developed. Databas Technology etc.
@@ -85,10 +87,66 @@ Listed alphabetically to make it easier to look up, this is not the order in whi
   - %X% TODO C The 4 hour work week book talked about niche production etc. should anything of that make it's way into this section.
 - Project name: Name or identifier of the project. If you can make it catchy great, it could help. A boring name is probably better than a corny name.
 - What: Process, Project, Product or Service is being changed/peddled here?
-- Vision: Describe in five sentences what this project is about, and why it should be done. See StandardParagraph.
+- Vision: Describe in five sentences what this project is about, and why it should be done. See StandardParagraph below.
   - The reason for starting the project.
 
-%X% TODO V the needs section and Dependency section could probably benefit from being merged.
+TODO V the needs section and Dependency section could probably benefit from being merged.
+
+#### Standard Paragraph
+
+Your standard paragraphs should have four to seven sentences.
+
+The introductory sentence introduces the main idea or topic.
+
+Two to five sentences form the body and should explain the idea introduced in sentence one.
+
+The final sentence concludes your thought by reiterating the original topic and the ideas presented in the body(Mat04, c7).
+
+- Sentence 1: Introduce the main idea/topic
+- Sentence 2-(n-1): explain the idea/topic.
+- Sentence n: concludes your thought by reiterating the original topic and the ideas presented in the body
+
+For example
+
+- Example: Mat04,c7
+  - Career building is a long-term activity. It requires formulating a plan that involves coordinating skills and desires.
+    - The product is 'Career building'.
+      - Looking at the conclusion it looks like 'Opportunities' is what the customer buys, 'Career building' is the tool to get it.
+    - To obtain it, you need to:
+      - formulate a plan
+      - part of formulating the plan requires: coordinate skills and desires
+        - Does the plan actually contain any other significant/key features???
+  - After you've formed the plan, you can modify it based on your circumstances. However, a big picture mindset is required to ensure that changes in the plan are not based on reactions or compulsive behavior.
+    - It looks like the 'Plan' is the key to the 'Career building'
+    - You can customize your 'plan' after you have written it. \* you can modify it based on your circumstances
+    - So we add cautions, risks. \* However, ...
+    - Big picture mindset
+    - ensure changes in plan are rational/data-driven.
+    - %X% So the 'Career building' is the Concept, the plan is the key
+  - Keeping such a perspective greatly enhances career development and opportunities.
+    - So opportunities is what the customer gets out of the product 'career building'
+      - career building leads to opportunities. (greatly enhances ... and opportunities)
+    - perspective seem to refer to 'the big picture' in the "body".
+
+- Example: We want to execute this project so that we can get comfortable living conditions.
+  - By providing/constructing 'yoD yoS' we will be able to have a comfortable area to stay when not gathering food.
+    - Protect against wind, cold, warm, wild animals
+    - Store food, without the food disapearing
+    - Protect against rain, snow, sand/dirt storms
+    - Easy to find 'home'
+    - %X% it actually seems like you have to find out what you are selling
+      - I could be selling the construction plans, in which case, 'easy to construct' would be a key point
+      - If I was selling the "house" then 'cheap' or 'cost effective' would be key points.
+      - So this means the first I have to find out is; what am I selling/producing
+        - How would that fit into to a process improvement? In the process improvement situation I would Identify the process to be improve :-)
+      - What action do I want the recipient to take, when they receive my message
+    - %T% At this point we don't concern ourselves with the possible need for the top shielding(roof) to have a slant so that rain and snow wont break it. This is something that is discovered during requirement development.
+    - Sales pitch
+      - Introduction: yoD yoS will shield you from the elements. (and from hostile creatures)
+      - Body: (How (does it work)) By constructing shielding to all sides and both downwards and upwards, (what (does it do))it is possible to avoid the effect of the elements. (embellishment)It provides protection from heat, cold, wind, downpour and dangerous creatures. (Market)Anybody can make use of this break through product.
+      - Conclusion: With a sturdy construction of the shielding, you can be safe. (a well constructed yoD yoS will keep you safe)
+  - ITP
+    - To get from Idea to Product, you need to have a path and you need to understand how to get there and why you want to go.
 
 ### Technology needs
 
@@ -225,3 +283,136 @@ Picked from the StakeHolders list.
 - Developers:
 - Business owners:
 - Regulators:
+
+## Writing the charter
+
+### Introduction
+
+#### Purpose
+
+The purpose of this document is to describe how to write a charter document.
+
+A charter can fall into improvement of one or more of the following three categories:
+
+- GrossSales.
+- ManufacturingCost.
+- GeneralAndAdministrativeExpenses.
+
+| | Debit | Credit |
+|Gross Sales| | 1100 |
+|Less: Discounts| -100 | |
+|_Net Sales After Discount (NSAD)| | 1000_ |
+|Manufacturing Cost | -450 | |
+|_Manufacturing Margin| | 550_ |
+|General & Admin Expenses | -250 | |
+|Corporate Costs | -150 | |
+|_Profit Before Tax (PBT) | | 150_ |
+|Taxes| -50 | |
+|Profit After Taxes (PAT)| | 100 |
+
+#### Scope
+
+Describe the essential parts.
+
+- What goes into the charter where.
+- The process from idea to Charter.
+
+#### Vocabulary
+
+| |_Description_|
+|Big Ys|Those metrics whose goals must be met in order for a company to prosper and survive.
+|CCr | Critical Customer Requirements. |
+|Cost of Capital| CostOfCapital: Cost of capital is the cost of releasing or borrowing the capital required to implement the improvement. It is interest lost or interest paid on the capital until the improvement has yielded benefits to repay the capital.|
+|DFSS|Design for Six Sigma.|
+|DMAIC| Define Measure Analyze Improve Control. |
+|DMADV| Define Measure Analyze Design Verify. |
+|DMADDD| Define Measure Analyze Design Digitize Draw Down. |
+|Draw-Down|The step in Digitization for Efficiency (DMADDD) where poor processes are replaced by the new, Digitized process.|
+|DSS| Digital Six Sigma.|
+|G&amp;A EXPENSES| General and Administrative expenses - A project that reduces department expenses or increases department efficiency can have a positive impact on general and administrative expenses.|
+|GROSS SALES| Any project that increases customer satisfaction, such as a new product or a product enhancement, can have a positive impact on gross sales. |
+|MANUFACTURING COST|A project that reduces part costs or makes a manufacturing process more efficient can have a positive impact on manufacturing costs.|
+|MBB| Master Black Belt.|
+|NPV| NetPresentValue. calculates the present value in "today's dollars" of the future cash inflow of a project using a minimum desired rate of return. That value is compared with the amount of money needed to implement the project|
+|NSAD|Net Sales After Discounts and Allowances|
+|PAT| Profit After Tax|
+|Payback| PaybackMethod determines the amount of time it takes for project investment to be repaid by revenues generated. Payback time = Capital investment / Anual benefits|
+|PBT| Profit Before Tax.|
+|ROI| ReturnOnInvestment. The amount of income earned from the money spent to implement the improvement. ROI = (Benefit - Investment - Investment \* CostOfCapital)/Investment|
+|RONA| ReturnonNetAssets. is a 12-month rolling metric that relates profitability to asset management. A 12-month rolling metric is a metric that is updated monthly with data from |
+|VOC| VoiceOfCustomer. The "voice of the customer" is the term used to describe the stated and unstated needs or requirements of the customer. _source: [[http://www.isixsigma.com/dictionary/Voice_Of_the_Customer_VOC-391.htm][iSixSigma]]_|
+|VOB| Voice of Buisness. The "voice of the business" is the term used to describe the stated and unstated needs or requirements of the business/shareholders. _source: [[http://www.isixsigma.com/dictionary/Voice_Of_the_Business_VOB-511.htm][iSixSigma]]_|
+|X|Factors that represent variables that affect the Ys or the results that matter.|
+
+#### References
+
+- SixSigmaCharterTable
+
+#### Charter Content overview
+
+This is an overview, please see further down for a in depth description.
+
+The entries here are listed in the order that they appear in the charter.
+
+- Dashboard: Provide an efficient way of seeing the key information for the charter.
+- Project Name: Name of the project.
+- Expected gain: See SixSigmaDmadvDefine.md
+- Project type: BlackBelt/GreenBelt/BreakThrough/Blitz; SixSigmaProjectType
+- Business unit: Business unit/department where this project belongs to.
+- Project owner: Contact for this project.
+- Start Date: Date when this project will be started.
+- Project Champion: Six Sigma Champion.
+- Completion date: Date when this projects is finished.
+- Mission Statement: Paragraph/elevator blurb on what this project is about.
+- Product: Name/Description of Process/Product that this charter covers.
+- Business Opportunity: <!-- SixSigmaDmadvDefine.md : Business Opportunity -->
+- Project Description: This is your summary of the whole project. It's the selling spiel. And the key points of the project.
+  - <!-- SixSigmaDmadvDefine.md : Project Description section -->
+- Project scope: What processes will this project be limited to? Do a core process map.
+- Project Objective: See: SixSigmaObjectives
+- Business Fit: aka. Business Case: What are the reasons for change? VOC/VOB Gaps? Are the reasons 'significant' enough to warrant major change?
+- Why should we take this project on: How will it benefit the company.
+- What is the motivation for doing this project now: Why do it now, as opposed to doing it later.
+- What are the consequences of not doing this project now: What happens if the project is not done now?
+- Is the project aligned with other business initiatives: Is this project part of a larger scheme to bring about a big change or product?
+- What will be the impact on other business units and employees:
+- Link To Grand Parent Charter Business Objective:
+- What business objectives are supported by this project:
+- BO: Business Objective.
+- Rating:
+- Comment:
+- Team Members: Team/Roles Defined: Who are the different team members and what are their roles?
+- Benefit to external customers:
+- Schedule: Project Plan: What are the milestones for applying the DSS methodology?
+- Risks: What's the probability of success and what can we do to increase it?
+- Support Required:
+- Signatures: Have the appropriate people signed off on the Charter?
+
+Objective: Establish the need for change.
+
+DefineMapProcessToBeImproved
+
+### Example 1
+
+- _Big Y:_ NPI Say/Do
+- _Little Y's:_
+  - Price &lt; 10%.
+  - Unit Volume &gt; 75%.
+  - Manufacturing cost &lt; 10%.
+  - Development cost &lt; 5%.
+- _Vital X's:_
+  - Product launch Timeliness(unit vol)
+    - Resource Management
+    - Work Allocation
+    - Specs / Requirements Management
+    - Digitized M-Gates
+  - Business Case Effectiveness (unit vol)
+    - Customer Insight Process
+    - Market Size Forecasting
+    - Commercial DOE Testing
+    - 'Do' Rescue Tools Kit
+- Goal Statement(from Customer Insight Process): Improve the accuracy of the customer insight process by 50%. (Goals should be a stretch).
+
+#### Examples of business cases
+
+- This charter is addressing the score card goal of 'Efficiency Optimization' by linking the Y for this project to Work effort.: Here the _Efficiency Optimization_ is the big Y and _Work effort_ is the vital X.
